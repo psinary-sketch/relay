@@ -949,7 +949,7 @@ def scan820(write_it):
     # ### the gate is v4.14, and v4.16 enters in the place of v4.14": v4.14 inside is read against v4.14 at the papers' HEAD, and its place after
     # ### the act is the edition of v4.15, v4.16 (set after the scan dry of 17:39:06Z read the twenty NOT AS WANTED, the line carried unset)
     EXCL_IN, EXCL_SRC = None, None   # ### b867 ((R477)(2)(ii)): "THE SOURCE OF EACH PAPER is the edition that stands inside"; no paper takes an exception
-    out('  SET BY (2)(ii): each of the two sources is the paper inside, read against itself at the papers` HEAD ; the eighteen with no key stand as they are')
+    out('  SET BY (2)(ii): the one source is the paper inside, read against itself at the papers` HEAD ; the nineteen with no key stand as they are (b867 amendment row 2, (4)(e): the Control carried, no edition)')
     for f in inside:
         b = subprocess.run(['git', '-C', CLONE, 'show', '%s:%s' % (INSIDE_AT, f)], capture_output=True).stdout
         NOW[f] = b.decode('utf-8')
@@ -966,7 +966,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 18 and len(eds) == 2   # ### b867 ((R477)(2)(ii)): two editions, eighteen standing (scratch set867.py)
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 19 and len(eds) == 1   # ### b867 ((R477)(2)(ii), amendment row 2): one edition, nineteen standing (scratch set867c.py)
     # ### b867 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -977,7 +977,7 @@ def scan820(write_it):
     # ### of (R477) has no group L), each whose anchor holds a token of the five kinds that its new text does not
     out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group F whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-F\d+$', k['id'])]   # ### b867: group F, (R477)(2)(ii) "this act's group is F ... the groups F and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-F\d+$', k['id']) and not k['paper'].endswith('THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md')]   # ### b867 amendment row 2: the Control's keys carried by (4)(e), none applied ; group F, (R477)(2)(ii) "this act's group is F ... the groups F and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:

@@ -22,7 +22,7 @@ sys.path.insert(0, T)
 import b867_keys as K
 D = os.path.join(os.path.dirname(T), 'data')
 OUT = os.path.join(D, 'b867_glossary.txt')
-N_EDS, N_STAND, N_PAPERS = 2, 18, 20
+N_EDS, N_STAND, N_PAPERS = 1, 19, 20   # ### b867 amendment row 2: the Control stands, carried by (4)(e)
 STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_22.md', '9c890c9b3dddb54b'),
             ('day1/Exhaustive_Enumeration_v3_15.md', 'b070696c4cb7e850'),
@@ -33,6 +33,7 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('day1/Silence_of_Foundations_v3_18.md', '15fb6fc0bad1ea93'),
             ('day1/Spectral_Inertness_v3_15.md', '56a53f3a92112fe6'),
             ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_24.md', 'b2884f62aa2d5387'),
+            ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md', 'b92d23287a5cf36a'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md', '636a13925c641f17'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md', '28af9d45b7a16cb7'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
@@ -96,7 +97,7 @@ def main(argv):
     W = argv == ['write']
     head = git('rev-parse', '--short=8', 'HEAD').decode('utf-8').strip()
     out = ['b867 -- (R477)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
-           ' twenty papers as they would stand inside (the two editions and the eighteen that stand); each key that writes in a Glossary read after the key,'
+           ' twenty papers as they would stand inside (the one edition and the nineteen that stand); each key that writes in a Glossary read after the key,'
            ' read at PLACE-papers HEAD %s by tools/b867_glossary.py' % head, '']
     C = []
 
@@ -155,8 +156,8 @@ def main(argv):
                 host = entry(EL_[el - 1].strip()) if el else None
                 out.append('  IN A GLOSSARY: %s %s at the source`s :%d, the edition`s :%s ; its new text found once in the edition %s ; the entries it writes, by name after the key: %s' % (
                     os.path.basename(e['new']), k['id'], ln, el if el else '-', once, '; '.join(nm) or ('a run inside the entry %s' % (host[0] if host else 'NOT READ AT THE EDITION`S LINE'))))
-    ah = [k for k in keys if re.search(r'-F\d+$', k['id'])]   # ### b867: group F, 9, and the 2 version keys
-    case(placed == len(ah) == 9 and len(unplaced) == 2 and all(re.search(r'-V\d+$', x) for x in unplaced),
+    ah = [k for k in keys if re.search(r'-F\d+$', k['id']) and k['paper'] in set(e['src'] for e in eds)]   # ### b867 amendment row 2: group F of the edition written, 2, and its 1 version key (the Control's 7 and 1 carried by (4)(e))
+    case(placed == len(ah) == 2 and len(unplaced) == 1 and all(re.search(r'-V\d+$', x) for x in unplaced),
          'each key of group F placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
     case(found_once == inside, 'each key in a Glossary: its new text found once in its edition (%d of %d), so that the names are read after the key' % (found_once, inside))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)

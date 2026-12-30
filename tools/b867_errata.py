@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""tools/b867_errata.py -- b867, (R477)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWO EDITIONS.
+"""tools/b867_errata.py -- b867, (R477)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S ONE EDITION (b867 amendment row 2: the Control carried by (4)(e), no line for it).
 
 b867's own: carried from tools/b855_errata.py by the standing carry (data/b867_carry_errata.txt; b855 -> b867, b852 -> b855, R465 -> R477,
 R462 -> R465) and set at step zero by scratch set867.py ((R477)(2)(ii), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
@@ -10,7 +10,7 @@ each control able to fail and a control not as wanted holding the whole write. N
 
   own  (R477)(9): a dated line for each edition this act writes, from b867's modules and banks (tools/b867_keys.py, tools/b867_gate.py,
        data/b867_keys.txt, data/b867_gate_read_<KEY>.txt, data/b867_author_answers.txt), the keys of group F (9) beside the version keys
-       (2), 11 in two papers; the sentence (9) names for each of the two (NINE); the deposited edition read from
+       (1), 3 in one paper, the Control's 8 carried by (4)(e); the sentence (9) names for the one (NINE); the deposited edition read from
        data/b860_deposited.txt by each paper's record (DEP860); no paper carried by (3)(c), the gate having no
        default; no line of the one global step at this act (theta none). The gate tool's keys are read from the gate tool once it stands
        (b842's defect (h)). Banks data/b867_errata.txt and .json.
@@ -56,12 +56,13 @@ THETA = ("The earlier editions gave the one global step as an argument with no s
 # ### key writes a cell of a Correspondence and no line says Status cell. Each read against (9)`s words and against the paper`s gate read before the write.
 NINE = {
     'OPP': ("In its Correspondence, the claim of row C13, which read as naming a function, now says what its statement says, that there is a test function of the class, vanishing outside [−log 1024, log 1024], at which the arithmetic side of Z has negative real part; and row C16, whose claim said located while its one declaration states a zero with real part other than 1/2 and names no place, now cites beside that declaration the statement of the same kernel at the same tag that gives the zero in a closed box, with its file and line, its claim says that the box lies to the right of the line, and its status says which statement gives which (WP-F1 and WP-F2)."),
-    'EPS': ("In §5, after the paragraph on how the law of the least negative coefficient is proved, it sets the family F_v = v ζ_K + (1 − v) L(s, ψ) with its three named members and the theorem that the principal form shows its sign last among its family: the coefficient of log F_v at p₁ is 3v − 1, negative for v below 1/3; the coefficient at p₁³p₂ is −27v(v − 1)²(3v − 1), negative for v above 1/3 other than 1; and at v = 1 no coefficient is negative; with one paragraph on what follows and on how the proof goes. At the foot of Appendix A it gives the statement again with its proof in the appendix's own steps, and the least index member by member; where the appendix restates the law, the law's name stands beside its number; the Summary takes one clause; the sentence under the Correspondence names both theorems; and the table of statements with no Lean statement and the table of the reach of each statement each take a row for the theorem (CT-F1 to CT-F7)."),
+    'EPS_STRUCK': ("In §5, after the paragraph on how the law of the least negative coefficient is proved, it sets the family F_v = v ζ_K + (1 − v) L(s, ψ) with its three named members and the theorem that the principal form shows its sign last among its family: the coefficient of log F_v at p₁ is 3v − 1, negative for v below 1/3; the coefficient at p₁³p₂ is −27v(v − 1)²(3v − 1), negative for v above 1/3 other than 1; and at v = 1 no coefficient is negative; with one paragraph on what follows and on how the proof goes. At the foot of Appendix A it gives the statement again with its proof in the appendix's own steps, and the least index member by member; where the appendix restates the law, the law's name stands beside its number; the Summary takes one clause; the sentence under the Correspondence names both theorems; and the table of statements with no Lean statement and the table of the reach of each statement each take a row for the theorem (CT-F1 to CT-F7)."),
 }
 # ### b867, (R477)(9): "saying which deposited edition the paper has (data/b860_deposited.txt)": each paper's record there, by its number,
 # ### with the version it gives; a control reads the record's version line and its file inside the gate; the edition's source, the edition
 # ### b864 entered, is not deposited, and the line says so
-DEP860 = {'OPP': (21, 'v3.23'), 'EPS': (36, 'v1.30')}
+NINE.pop('EPS_STRUCK')   # ### b867 amendment row 2: the Control takes no edition and no line; its sentence kept above as written, unused
+DEP860 = {'OPP': (21, 'v3.23')}
 
 
 
@@ -338,8 +339,8 @@ def run(mode, how):
                   % (n, '' if n == 1 else 's', R, A, key, A))
         lines.append(h + ' ' + body + ' ' + s + ' No entry is filed by this line.')
     N = len(order)
-    case(len(lines) == N == 2 and all(('of group F of part 2' in l) for l in lines),
-         'one dated line a paper (%d of 2), each naming its keys of group F' % N)
+    case(len(lines) == N == 1 and all(('of group F of part 2' in l) for l in lines),
+         'one dated line a paper (%d of 1), each naming its keys of group F' % N)
     case(sum(1 for l in lines if ' Its Glossary: ' in l) == 0 and sum(len(glossary_of(PK[k])) for k in order) == 0,
          'no line names a Glossary apart, no key of group K at this act')
     def bracket(k):
@@ -351,8 +352,8 @@ def run(mode, how):
                  and (len(ga[k]) > 2 or set(bracket(k)) == set(ga[k])) and (len(ga[k]) <= 2 or ' to ' in NINE[k][NINE[k].rindex('('):]) for k in NINE),
          '(R477)(9): the sentence of the clause for each of the two papers, each once and in its own paper`s line alone, each closing on a '
          'bracket that names its own paper`s keys of group F, the first and the last, by a range where there are more than two')
-    case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 2,
-         '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; each of the two reads its deposited edition from data/b860_deposited.txt')
+    case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 1,
+         '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; the one reads its deposited edition from data/b860_deposited.txt')
     case(sum(1 for l in lines if THETA in l) == len(C['theta']), 'the theta law said in the lines of %s and no other' % (', '.join(C['theta']) or 'none'))
     case(all(('(6)(e)' in l) == (IT[k] > 0) for k, l in zip(order, lines)), 'the papers entered on the answer say so in their lines, and no other')
     case(all(('went to no gate' in l) == (IT[k] == -1) for k, l in zip(order, lines)) and sum(1 for v in IT.values() if v == -1) == len(C['nogate']),

@@ -183,7 +183,7 @@ _EJ = [p for p in _EJ_ALL if p.get('verdict') == 'EQUAL']
 # ### b867: the twenty rows' IDs in part 2's order (tools/b867_keys.py ORDER), each b814's for the same paper (tools/b814_registry.py RIDS)
 # ### b867: the ten rows' IDs in part 2's order (tools/b867_keys.py ORDER), each b822's for the same paper (b822's dated lines of ERRATA,
 # ### :1645 to :1683, name each row); a control reads each again at HEAD
-RIDS = ('d1-8', '1.5c-24')   # ### b867: in the keys tool's order (part 2's two), each its source's row update at the papers' HEAD, read again at HEAD by the control (scratch rowfiles867.py)
+RIDS = ('d1-8',)   # ### b867 amendment row 2: the criterion paper alone, the Control carried by (4)(e) and taking no row; as before, in the keys tool's order (part 2's two), each its source's row update at the papers' HEAD, read again at HEAD by the control (scratch rowfiles867.py)
 RIDMAP = dict(zip(KT.ORDER, RIDS))
 # ### part 2 labels one key of each paper `version`, and two of A Place to Stand's (PS-V1 at its head, PS-V2 at its foot)
 NV = {}   # ### b867: the monograph takes no key at this act ((R477)(2)(ii)); one version key in each paper
@@ -274,7 +274,7 @@ def run(mode):
                                                                              for p in acc),
              '[W9]: the accepted editions bank names the control paper alone, ACCEPTED BY THE AUTHOR`S WORD [W9], read back EQUAL at its write')
     case([p['source'] for p in eds['papers']] == list(KT.ORDER) and (ACCEPTED or [p['source'] for p in eds['papers'] if p.get('verdict') == 'EQUAL'] == [s for s, _n, _r in EDS]),
-         'the editions bank names the two sources of (4), %d of them written here, each taking a block' % len(EDS))
+         'the editions bank names the two sources of (4), %d of them written here (the Control carried by (4)(e)), each taking a block' % len(EDS))
     rows = LG.update_rows(reg)
     case(all(n not in rows for _s, n, _r in EDS), 'PLANTED: REGISTRY at HEAD, without the block: the reader names no edition of this act')
     blocks, recs, named_ok, rowfiles, trows = [], [], True, set(), []
@@ -317,7 +317,7 @@ def run(mode):
         kc = kinds(pb.get('rows', []))
         # ### b867: the group in (R477)(4)(c)'s words, named where the paper holds a key of it
         gparts = [w for g, w in (
-            ('F', "group F, seven keys that enter in The Control at Discriminant −23 the theorem that the principal form shows its sign last among its family with its proof, and two that set two rows of the criterion paper's Correspondence to what their statements say, each the navigator's wording"),) if kc[g]]   # ### b867: (R477)(4)(c)'s words (scratch set867b.py):22Z refused "author`s" (a backtick possessive, odd backticks in each keys line), nothing written
+            ('F', "group F, two keys that set two rows of the criterion paper's Correspondence to what their statements say, each the navigator's wording"),) if kc[g]]   # ### b867: (R477)(4)(c)'s words (scratch set867b.py):22Z refused "author`s" (a backtick possessive, odd backticks in each keys line), nothing written
         gk = '; '.join(gparts) or 'the version keys alone'
         ek = ('**Keys applied:** %d of %d (group F %d ; version %d); '
               'the edition at part 2\'s sha256, opening %s. **By `(R477)`(4)(c):** %s; '

@@ -195,6 +195,9 @@ ORDER = ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_24.md'
          'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md')   # ### b867: part 2`s two sources in its order (data/b867_keys.txt :8 to :9), each the edition inside ((R477)(2)(ii))
 RESIDUE = ORDER[0]   # ### b782's: the planted controls read on the first paper's keys (the name kept)
 RETURNED = {}   # ### b817: no key is returned but under (4)(b)
+# ### b867 amendment row 2 ((R477)(4)(e)): the author strikes CT-F4 after the opening (data/b867_author_words_preseal.txt :5); the paper that
+# ### holds it takes no edition at this act and is carried by one line of the closing: none of its keys is applied
+STRUCK = {'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md': 'CT-F4'}
 # ### (4)(e): the files with no version in their names beside the sources (read from the papers' tree at ac4ea525 by scratch keep814.py), none edited
 # ### b817: the file with no version in its name beside each source, read from the papers' tree at f89e4d31 (the criterion paper's REGISTRY
 # ### File cell, row d1-8 at REGISTRY :90, and Index Arity's, of b815's four)
@@ -451,6 +454,11 @@ def run(mode):
             r['verdict'] = 'THE SOURCE DOES NOT CONFIRM'
             papers.append((r, None, None))
             continue
+        if src in STRUCK:
+            r['verdict'] = 'CARRIED: A KEY STRUCK BY THE AUTHOR AFTER THE OPENING ((4)(e)): %s ; NO KEY OF THE PAPER APPLIED, NO EDITION WRITTEN' % STRUCK[src]
+            r['carried'] = True
+            papers.append((r, None, None))
+            continue
         if set(k['kind'] for k in ks) & set(STOPPED):
             r['verdict'] = 'CARRIED: A SYNTHETIC ROW OF ITS KIND FAILED ((2)(ii)): %s' % ', '.join(sorted(set(k['kind'] for k in ks) & set(STOPPED)))
             r['carried'] = True
@@ -552,7 +560,7 @@ def run(mode):
            ('each key found once but those returned under (4)(d): returned under (4)(b) %s' % (
                ', '.join('%s (%s)' % (i, r['source'].split('/')[-1]) for r in res for i in r['returned_b']) or 'none'),
             all(not r['returned_b'] for r in res) and len(res) == N_PAPERS - NC),
-           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(ii) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
+           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(ii) or by (4)(e) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
             sum(1 for r in res if r['full_equal']) == N_PAPERS - NC == len(res)),
            ('the files with no version in their names beside the sources (%d), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): %s' % (
                len(KEEP), UNV0), UNV0 == 'CLEAN'),
@@ -620,7 +628,7 @@ def run(mode):
     n_eq = sum(1 for p in papers if p[0].get('verdict') == 'EQUAL')
     n_d = sum(1 for p in papers if p[0].get('verdict') == 'COMPOSED UNDER (4)(d)')
     W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP F %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
-          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(ii) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['F'], gc['V'],
+          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(ii) OR BY (4)(e) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['F'], gc['V'],
               sum(1 for r in res for x in r['rows'] if x['verdict'] == 'APPLIED'), sum(len(r['returned_b']) for r in res),
               sum(len(r['returned_d']) for r in res), n_eq, n_d, NC, sum(1 for p in papers if p[0].get('verdict') == 'DIFFERS'), sum(1 for _w, c in ctl if c), len(ctl),
               ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD')]
