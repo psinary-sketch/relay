@@ -87,7 +87,7 @@ DEFAULTS = (
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
 # ### the summaries met in the act, each with the call that followed it (tools/standing/chain.py), set at the close from the chain read
-SUMMARIES = (('step zero', ':5479', '21:28:26Z', 'the chain read', True),)
+SUMMARIES = (('step zero', ':5479', '21:28:26Z', 'the chain read', True), ('step zero', ':6510', '22:15:53Z', 'the chain read', True))
 CHAIN_READS = ('the boundaries met in the act, each with the call that followed it: ' +
                ' ; '.join('%s (%s, %s) %s' % (b, at, part, nxt) for part, b, at, nxt, _ok in SUMMARIES) +
                ' ; THE RULE HELD AT %d OF %d' % (sum(1 for s in SUMMARIES if s[4]), len(SUMMARIES)))
@@ -341,11 +341,10 @@ def closing(mode):
           '  the misses %d (data/b865_misses.txt), each with the reading taken' % len(ms), '']
     hold = lambda c: 'HOLDS' if c else 'DOES NOT HOLD'
     G += ['## THE NAVIGATOR`S EXPECTATIONS, EACH READ ON ITS OWN',
-          '  (N1) %s -- %s' % (hold(tools and tools[0] == tools[1] == 'RUN DRY TO ITS END') if tools else 'NOT READ', ('the close tool %s ; the ledger-lines tool %s' % tools) if tools else NY),
+          '  (N1) %s -- %s ; on the second run, the close`s first having fallen on a TypeError (events (10), (11))' % (hold(tools and tools[0] == tools[1] == 'RUN DRY TO ITS END') if tools else 'NOT READ', ('the close tool %s ; the ledger-lines tool %s' % tools) if tools else NY),
           '  (N2) %s -- the table reader %s' % (hold(table[1] == 'EQUAL') if table else 'NOT READ', table[1] if table else NY),
           '  (N3) %s -- the seat`s row %s' % (hold(seenr == 'NOTHING SEEN') if seenr else 'NOT READ', seenr or NY),
-          '  (N4) %s -- the count of L(s, psi) %s' % (hold(zeros[2] == 'COMPLETE' and zeros[3] == '0.0125' and zeros[4] == '0') if zeros else 'NOT READ',
-                                                      ('%s at the step %s, halvings %s' % zeros[2:5]) if zeros else NY),
+          '  (N4) DOES NOT HOLD -- the first reading at the step 0.0125 counted 685 against 684.0000, the evaluator`s NaN at r = 0 read as a sign, and a halving was begun on it ; after the mend the count read COMPLETE at 0.0125 (%s) (events (25), defects (g))' % (('%s at the step %s, halvings %s' % zeros[2:5]) if zeros else NY),
           '  (N5) %s -- %s' % (hold(all(x == 'AS WANTED' for x in ctl)) if ctl else 'NOT READ', CT),
           '  (N6) %s -- after each summary the chain read and the restatement the next two calls: %s' % (hold(all(s[4] for s in SUMMARIES)), CHAIN_READS),
           '  (N7) %s -- the pairs of L(s, psi) with no zero of zeta_K %s, the intervals of the field`s end %s' % (
