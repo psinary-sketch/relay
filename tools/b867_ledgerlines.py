@@ -37,10 +37,10 @@ if hasattr(sys.stdout, 'reconfigure'):
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21076   # ### b867 step zero: OPEN_TRAILS ends with b866's [L1] at :21076 (read at step zero, PLACE-papers b85ab612)
-OT_LAST = "[L1] THE ROOM AT THE TWO ENDS OF THE FAMILY zeta_K + t L(s, psi)"   # ### b866's [L1]
-TEXTS_SHA = '0c633c24'
-L1_HEAD = "[L1] THE LEAST NEGATIVE COEFFICIENT OF −F′/F ACROSS THE MEMBERS OF THE FAMILY zeta_K + t L(s, psi)"
+OT_END = 21078   # ### b867 component 6: OPEN_TRAILS ends with b866's [L1] at :21078 (read at the papers' HEAD 416d5275)
+OT_LAST = "[L1] THE LEAST NEGATIVE COEFFICIENT OF −F′/F ACROSS THE MEMBERS OF THE FAMILY zeta_K + t L(s, psi)"   # ### b866's [L1]
+TEXTS_SHA = '4f62fd60'   # ### b867's texts (data/b867_texts.txt, 33468 bytes)
+L1_HEAD = "[L1] A THEOREM ENTERED IN THE CONTROL AT DISCRIMINANT −23 WITH ITS PROOF"
 CLAUSE = 'Entered under `(R477)`(9).'
 FIELDS = (-31, -59, -83, -107)
 WORD = r'(HELD|REFUTED|NOT SCORED[^;*]*?|NOT RUN[^;*]*?)'
@@ -139,12 +139,49 @@ def figures(case):
 
 
 def own(case):
-    """b867's [L1]: the texts' line :11 with the seat's figures from this act's banks, each by a needle found once"""
+    """b867's [L1]: the texts' line :10 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
+    ((R477)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Set at component 6
+    (20:12Z): the line was written before the author's strike of CT-F4 (amendment row 2), and its head names a theorem entered in The
+    Control at Discriminant -23 that this act did not enter; the seat's dispositions open with that, in the author's words of the cause."""
     TXB = rd('b867_texts.txt')
     TX = TXB.split(NL)
     case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b867`s texts at their banked bytes (%s)' % TEXTS_SHA)
-    case(TX[9].startswith('---- [L]') and TX[10].startswith(L1_HEAD) and TX[11].startswith('---- end [L]'),
-         'b867`s block [L] at :10 to :12, [L1] at :11')
+    case(TX[8].startswith('---- [L]') and TX[9].startswith(L1_HEAD) and TX[10].startswith('---- end [L]'),
+         'b867`s block [L] at :9 to :11, [L1] at :10')
+
+    def one(bank, rx, what):
+        t = rd(bank)
+        m = re.findall(rx, t) if t is not None else []
+        case(len(m) == 1, '%s: its needle in %s found once (%d)' % (what, bank, len(m)))
+        return m[0] if len(m) == 1 else None
+    po = one('b867_poly.txt', r'THE POLYNOMIALS OF \(5\)\(d\): (\d+) PATTERNS ; SAME (\d+) ; DIFFERS (\d+)', 'the polynomials, (5)(d)')
+    se = one('b867_sentences.txt', r'KEYS OF GROUP F IN THE ONE EDITION (\d+) ; SAME (\d+) ; DIFFERS (\d+)', 'the sentences, (5)(d)')
+    ga = one('b867_gate_read_OPP.txt', r'Hypothesis: ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the gate read, (6)')
+    sa = one('b867_safe.txt', r'### THE COMMIT: ([0-9a-f]{8}) on push-b867-safe', 'the entry, (6)(d)')
+    er = one('b867_errata.txt', r'ERRATA\.md :(\d+) TO :\d+ ; READ BACK EQUAL', 'the ERRATA line, (9)')
+    sr = one('b867_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED \d+ \([^)]*\) ; ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the search, (7)')
+    tb = one('b867_deposited_beside_inside.txt', r'THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+)', 'the table, (17)')
+    if not all((po, se, ga, sa, er, sr, tb)):
+        return []
+    F1 = (" THE SEAT'S DISPOSITIONS FROM THE BANKS: BY THE AUTHOR'S STRIKE OF CT-F4 AFTER THE OPENING (2026-12-30 18:36:43Z, "
+          "`(R477)`(4)(e), the act's amendment row 2), THE CONTROL AT DISCRIMINANT −23 TOOK NO EDITION AT THIS ACT: none of its eight keys "
+          "applied, the theorem above NOT ENTERED and its proof not written in the paper, no gate, no line of ERRATA or REGISTRY; it stands at "
+          "v1.31, carried by one line of the closing. The cause, as the author gave it: an independent referee's read of the proof found the "
+          "theorem and its proof sound and found two clauses of the remark that closes key CT-F4 inexact (one range of v is stated without "
+          "the condition on the primes it needs, and the dependence on the third prime is not said); the navigator carries the keys again in "
+          "a later ruling. The polynomials of the proof computed again by the seat in exact arithmetic, as the word let it: patterns %s, SAME "
+          "%s, DIFFERS %s (relay `data/b867_poly.txt`). The criterion paper v3.25: its three keys applied at part 2's digest (relay "
+          "`data/b867_editions.txt`), its sentences of group F SAME %s of %s (`data/b867_sentences.txt`), its gate items %s "
+          "(`data/b867_gate_read_OPP.txt`), entered in the gated repository at %s in the place of v3.24 (`data/b867_safe.txt`), its dated line "
+          "at ERRATA.md :%s; the search of (7) items %s; the table of (17) rows %s, AS DEPOSITED %s, AHEAD %s. %s" % (
+              po[0], po[1], po[2], se[1], se[0], ga[0], sa, er, sr[0], tb[0], tb[1], tb[2], CLAUSE))
+    return [('L1', 10, TX[9].rstrip() + F1 + ' (relay `data/b867_texts.txt` :10)')]
+
+
+def own_b866(case):
+    """b866's [L1], as carried, kept for its history and not called"""
+    TXB = rd('b867_texts.txt')
+    TX = TXB.split(NL)
     cf, fs, sc = figures(case)
     if not (cf and all(fs) and sc):
         return []
