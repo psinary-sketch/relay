@@ -531,7 +531,7 @@ def k5():
         k = len(orb) - 1
         forms = FAM.reduced_forms(d)
         r = dict((f, B755.counts(f, d, N)) for f in forms)
-        agree = und = 0
+        agree = und = neg = 0
         members = list(itertools.product(K5_WEIGHTS, repeat=k))
         bad = []
         for u in members:
@@ -558,14 +558,15 @@ def k5():
                     und += 1
             hits = [n for P, n in A['polys'] if FAM.val(P, tuple(u)) < 0]    # ### least_negative_index_of's own reading, at the cached step (A)
             mine = min(hits) if hits else None
+            neg += first is not None
             if first == mine:
                 agree += 1
             else:
                 bad.append('(%s): the recursion %s, the routine %s' % (', '.join(str(x) for x in u), first, mine))
-        good = agree == len(members) and und == 0
+        good = agree == len(members) and und == 0 and 0 < neg < len(members)
         ok &= good
-        out.append('  %d: members %d (the weights 0, 1/2, 1, 3/2 at each of %d class pairs), read to n0 - 1 = %d ; the least negative index equal at %d ; signs undecided %d%s -- %s' % (
-            d, len(members), k, N, agree, und, (' ; ' + '; '.join(bad[:6])) if bad else '', 'EQUAL' if good else 'DIFFERS'))
+        out.append('  %d: members %d (the weights 0, 1/2, 1, 3/2 at each of %d class pairs), read to n0 - 1 = %d ; the least negative index equal at %d ; members with a negative coefficient below n0 by the recursion %d, with none %d (not vacuous: both kinds met) ; signs undecided %d%s -- %s' % (
+            d, len(members), k, N, agree, neg, len(members) - neg, und, (' ; ' + '; '.join(bad[:6])) if bad else '', 'EQUAL' if good else 'DIFFERS'))
     return ok, out, {}
 
 
