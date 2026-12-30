@@ -1,0 +1,246 @@
+b867 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b864_safe.py -> tools/b867_safe.py (2026-12-30T18:24:15Z)
+
+### the substitution alone (b864 -> b867, b863 -> b864, R474 -> R477, R473 -> R474); 900 lines, 87 changed
+### SHIFTED PAST WHAT EXISTS: :78 b867_safe; :117 b867_safe; :118 b867_safe; :120 b867_safe; :126 b867_safe; :128 b867_safe; :132 b867_safe; :273 b867_safe; :275 b867_safe; :639 b867_safe; :661 b867_safe
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b864_safe.py
+  +++ tools/b867_safe.py
+  @@ -2,1 +2,1 @@
+  -"""b864, (R474)(6)(d), set at its gates` close (19:22Z, the third read pushed at relay 798e0216) by the Edit tool: WORDS the three of
+  +"""b867, (R477)(6)(d), set at its gates` close (19:22Z, the third read pushed at relay 798e0216) by the Edit tool: WORDS the three of
+  @@ -5,2 +5,2 @@
+  -data/b864_gate_EPS.txt :4); the counts of (19) and (21) three. The paragraph below is b855`s carry, as it stood before:
+  -b864, (R474)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: WORDS the
+  +data/b867_gate_EPS.txt :4); the counts of (19) and (21) three. The paragraph below is b855`s carry, as it stood before:
+  +b867, (R477)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: WORDS the
+  @@ -9,1 +9,1 @@
+  -c7384bff2be8095c; relay data/b864_gate_US.txt :4), control (22) planting at its :64 and its last line as before; the counts of (19), (20)
+  +c7384bff2be8095c; relay data/b867_gate_US.txt :4), control (22) planting at its :64 and its last line as before; the counts of (19), (20)
+  @@ -24,2 +24,2 @@
+  -edition of The Exclusion Argument, v1.17 (30949 bytes, 1f6f165e51acb953; relay data/b864_gate_EXCL.txt :4); the counts of (19), (20)
+  -and (21) set to sixteen, the gate tool`s order. On the answer of (6)(e) (data/b864_put_1.json, answered 05:05:21Z, "Enter each, items
+  +edition of The Exclusion Argument, v1.17 (30949 bytes, 1f6f165e51acb953; relay data/b867_gate_EXCL.txt :4); the counts of (19), (20)
+  +and (21) set to sixteen, the gate tool`s order. On the answer of (6)(e) (data/b867_put_1.json, answered 05:05:21Z, "Enter each, items
+  @@ -28,1 +28,1 @@
+  -b864, (R474)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
+  +b867, (R477)(6)(d), set at its gates` close (18:17Z) by scratch setsafe851.py: WORDS the three whose gate reads print no item
+  @@ -30,1 +30,1 @@
+  -and (22) set to this act`s edition of The Exclusion Argument, v1.16 (29970 bytes, b0661818151bdbed; relay data/b864_gate_EXCL.txt :4);
+  +and (22) set to this act`s edition of The Exclusion Argument, v1.16 (29970 bytes, b0661818151bdbed; relay data/b867_gate_EXCL.txt :4);
+  @@ -35,1 +35,1 @@
+  -ebe55d7bb9ccecab; relay data/b864_gate_INV.txt :4); the counts of (19), (20) and (21) set to five, the gate tool`s order. The
+  +ebe55d7bb9ccecab; relay data/b867_gate_INV.txt :4); the counts of (19), (20) and (21) set to five, the gate tool`s order. The
+  @@ -40,1 +40,1 @@
+  -90fb4c1a16a90c52; relay data/b864_gate_BAL.txt :4); the counts of (19), (20) and (21) set to twelve, the gate tool`s order. The
+  +90fb4c1a16a90c52; relay data/b867_gate_BAL.txt :4); the counts of (19), (20) and (21) set to twelve, the gate tool`s order. The
+  @@ -44,1 +44,1 @@
+  -control (6) set to this act`s edition of The Silence of Foundations, v3.16 (34273 bytes, f8040f5a012ff8f9; relay data/b864_gate_SIL.txt
+  +control (6) set to this act`s edition of The Silence of Foundations, v3.16 (34273 bytes, f8040f5a012ff8f9; relay data/b867_gate_SIL.txt
+  @@ -54,1 +54,1 @@
+  -and (21) set to fifteen, the gate tool`s order. On the answer of (6)(e) (data/b864_put_1.json, answered 09:02:08Z, "Enter each, items
+  +and (21) set to fifteen, the gate tool`s order. On the answer of (6)(e) (data/b867_put_1.json, answered 09:02:08Z, "Enter each, items
+  @@ -64,1 +64,1 @@
+  -b864, (R474)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b855`s.
+  +b867, (R477)(6)(d): set by scratch mk_safe843.py: the counts of (19), (20) and (21) to seventeen; the cites at :109 and :756 b855`s.
+  @@ -66,1 +66,1 @@
+  -b864's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b864, b839 -> b855, R450 -> R474, R449 -> R465; the carried
+  +b867's own: carried from tools/b840_safe.py by scratch carry842.py (b840 -> b867, b839 -> b855, R450 -> R477, R449 -> R465; the carried
+  @@ -68,1 +68,1 @@
+  -mk_safe842.py for the 2 keys of tools/b864_gate.py whose gate reads print no item (EXH, EXCL), under (6)(d); the 18 whose gate read prints an
+  +mk_safe842.py for the 2 keys of tools/b867_gate.py whose gate reads print no item (EXH, EXCL), under (6)(d); the 18 whose gate read prints an
+  @@ -72,1 +72,1 @@
+  -b864's own: carried from tools/b855_safe.py by fold.py carry (b855 -> b864, R465 -> R474; the carried words below are b855's and
+  +b867's own: carried from tools/b855_safe.py by fold.py carry (b855 -> b867, R465 -> R477; the carried words below are b855's and
+  @@ -74,2 +74,2 @@
+  -tools/b864_gate.py whose gate reads print no item (APTS, BAL, SEVEN, PAIR, THIRD, WSC), under (6)(d); the 1 whose gate read prints an item (RES) waits on the one
+  -question of (6)(e). EW_HEAD set to (R474)(2)(ff). The controls that read one paper set to Balance and Positivity v1.0.14 (27181 bytes,
+  +tools/b867_gate.py whose gate reads print no item (APTS, BAL, SEVEN, PAIR, THIRD, WSC), under (6)(d); the 1 whose gate read prints an item (RES) waits on the one
+  +question of (6)(e). EW_HEAD set to (R477)(2)(ff). The controls that read one paper set to Balance and Positivity v1.0.14 (27181 bytes,
+  @@ -78,1 +78,1 @@
+  -tools/b864_safe.py -- b864, (R474)(6)(d) and (g): THE PAPERS OF (R474)(6) ENTERING THE GATED REPOSITORY ON ITS WORD, IN
+  +tools/b867_safe.py -- b867, (R477)(6)(d) and (g): THE PAPERS OF (R477)(6) ENTERING THE GATED REPOSITORY ON ITS WORD, IN
+  @@ -82,5 +82,5 @@
+  -b864's own: carried from tools/b837_safe.py by tools/standing/carry.py (b837 -> b864, R447 -> R474; the carried words below are b837's
+  -and earlier acts' with the act names shifted by the substitution, and stand as history) and set for the 14 keys of tools/b864_gate.py
+  -whose gate reads print no item, by scratch mk_safe839.py: WORDS holds the 14 under (6)(d) (relay data/b864_gate_read_<KEY>.txt, "## THE
+  -ITEMS: 0"); the 3 whose gate reads print an item (APTS, BAL, RES) wait on the one question of (6)(e). EW_HEAD set to the line b864`s gate writes,
+  -(R474)(2)(fc). On the answer of (6)(e) (data/b864_put_2.json, answered 13:25:48Z, "Enter each, items carried (Recommended)") the three set
+  +b867's own: carried from tools/b837_safe.py by tools/standing/carry.py (b837 -> b867, R447 -> R477; the carried words below are b837's
+  +and earlier acts' with the act names shifted by the substitution, and stand as history) and set for the 14 keys of tools/b867_gate.py
+  +whose gate reads print no item, by scratch mk_safe839.py: WORDS holds the 14 under (6)(d) (relay data/b867_gate_read_<KEY>.txt, "## THE
+  +ITEMS: 0"); the 3 whose gate reads print an item (APTS, BAL, RES) wait on the one question of (6)(e). EW_HEAD set to the line b867`s gate writes,
+  +(R477)(2)(fc). On the answer of (6)(e) (data/b867_put_2.json, answered 13:25:48Z, "Enter each, items carried (Recommended)") the three set
+  @@ -95,1 +95,1 @@
+  -b864, (R474)(2)(ds): carried from tools/b826_safe.py by tools/standing/carry.py (data/b864_carry_safe.txt; b826 -> b864, R436 -> R474)
+  +b867, (R477)(2)(ds): carried from tools/b826_safe.py by tools/standing/carry.py (data/b867_carry_safe.txt; b826 -> b867, R436 -> R477)
+  @@ -97,2 +97,2 @@
+  -this file differs from its blob at the relay's HEAD. b864's own: carried from tools/b828_safe.py (data/b864_carry_safe.txt) and set by
+  -scratch mk_safe833.py for the three keys of tools/b864_gate.py (WSC, ALP, APTS), each edition in its predecessor's place, no new entry;
+  +this file differs from its blob at the relay's HEAD. b867's own: carried from tools/b828_safe.py (data/b867_carry_safe.txt) and set by
+  +scratch mk_safe833.py for the three keys of tools/b867_gate.py (WSC, ALP, APTS), each edition in its predecessor's place, no new entry;
+  @@ -107,2 +107,2 @@
+  -ITEM AND THE AUTHOR ANSWERING THE ONE QUESTION (data/b864_put_1.json) "Enter each, items carried (Recommended)"; (6)(d) FOR APTS, ITS
+  -GATE READ PRINTING NO ITEM. b826's words, as carried: b864, (R474)(2)(dp): carried from tools/b823_safe.py; ONE KIND OF WORD AT THAT ACT,
+  +ITEM AND THE AUTHOR ANSWERING THE ONE QUESTION (data/b867_put_1.json) "Enter each, items carried (Recommended)"; (6)(d) FOR APTS, ITS
+  +GATE READ PRINTING NO ITEM. b826's words, as carried: b867, (R477)(2)(dp): carried from tools/b823_safe.py; ONE KIND OF WORD AT THAT ACT,
+  @@ -111,1 +111,1 @@
+  -standing once in data/b864_ferry.txt, carried by the seat's gate read itself, data/b864_gate_read_<KEY>.txt, whose line "## THE ITEMS: 0"
+  +standing once in data/b867_ferry.txt, carried by the seat's gate read itself, data/b867_gate_read_<KEY>.txt, whose line "## THE ITEMS: 0"
+  @@ -113,1 +113,1 @@
+  -data/b864_put_<n>.json, banked by fold.py record answers in data/b864_author_answers.txt; each key takes it at this act. A key with no word does not enter; a word under another clause is refused. The account read from the relay's own remote
+  +data/b867_put_<n>.json, banked by fold.py record answers in data/b867_author_answers.txt; each key takes it at this act. A key with no word does not enter; a word under another clause is refused. The account read from the relay's own remote
+  @@ -117,2 +117,2 @@
+  -  python -X utf8 -I -u tools/b864_safe.py selftest        the planted controls, nothing written
+  -  python -X utf8 -I -u tools/b864_safe.py branch          the act's branch push-b864-safe made at the clone's HEAD, read equal to its remote's
+  +  python -X utf8 -I -u tools/b867_safe.py selftest        the planted controls, nothing written
+  +  python -X utf8 -I -u tools/b867_safe.py branch          the act's branch push-b867-safe made at the clone's HEAD, read equal to its remote's
+  @@ -120,2 +120,2 @@
+  -  python -X utf8 -I -u tools/b864_safe.py stage KEY       KEY one of the keys of (6) with a word: the paper the gate read
+  -                                                          (data/b864_gate_<KEY>.txt, its path and digest), read at the papers' HEAD equal to its
+  +  python -X utf8 -I -u tools/b867_safe.py stage KEY       KEY one of the keys of (6) with a word: the paper the gate read
+  +                                                          (data/b867_gate_<KEY>.txt, its path and digest), read at the papers' HEAD equal to its
+  @@ -126,1 +126,1 @@
+  -  python -X utf8 -I -u tools/b864_safe.py commit KEY      the clone's commit, its subject composed here and naming no act and no person, the
+  +  python -X utf8 -I -u tools/b867_safe.py commit KEY      the clone's commit, its subject composed here and naming no act and no person, the
+  @@ -128,1 +128,1 @@
+  -  python -X utf8 -I -u tools/b864_safe.py readback KEY    after `bash tools/push_gated.sh ../Leveled-Foundations-Safe push-b864-safe`: the
+  +  python -X utf8 -I -u tools/b867_safe.py readback KEY    after `bash tools/push_gated.sh ../Leveled-Foundations-Safe push-b867-safe`: the
+  @@ -131,2 +131,2 @@
+  -                                                          repository read private; data/b864_safe.txt appended
+  -  python -X utf8 -I -u tools/b864_safe.py restore KEY     after a stage refused past its writes (b778 defect (l)): the new file removed at its
+  +                                                          repository read private; data/b867_safe.txt appended
+  +  python -X utf8 -I -u tools/b867_safe.py restore KEY     after a stage refused past its writes (b778 defect (l)): the new file removed at its
+  @@ -135,2 +135,2 @@
+  -The key enters only where the author's word for it stands once in its words bank (WORDS); each route records itself in data/b864_safe.json.
+  -Nothing deposits; the repository stays private ((R474)(15)).
+  +The key enters only where the author's word for it stands once in its words bank (WORDS); each route records itself in data/b867_safe.json.
+  +Nothing deposits; the repository stays private ((R477)(15)).
+  @@ -157,2 +157,2 @@
+  -import b864_gate as GT   # noqa: E402
+  -import b864_worklist as K   # noqa: E402
+  +import b867_gate as GT   # noqa: E402
+  +import b867_worklist as K   # noqa: E402
+  @@ -160,1 +160,1 @@
+  -ACT, NL = 'b864', '\n'
+  +ACT, NL = 'b867', '\n'
+  @@ -166,5 +166,5 @@
+  -BANK, TXT = 'data/b864_safe.json', 'data/b864_safe.txt'
+  -ANSWERS = 'data/b864_author_answers.txt'
+  -WORDSBANK = 'data/b864_author_words.txt'
+  -FERRY = 'data/b864_ferry.txt'
+  -C6C = "An edition whose gate prints no item enters on this ruling's delivery"   # ### (R474)(6)(d), once in the ferry; b864: read once in data/b864_ferry.txt by the Grep tool and by mk_safe828.py
+  +BANK, TXT = 'data/b867_safe.json', 'data/b867_safe.txt'
+  +ANSWERS = 'data/b867_author_answers.txt'
+  +WORDSBANK = 'data/b867_author_words.txt'
+  +FERRY = 'data/b867_ferry.txt'
+  +C6C = "An edition whose gate prints no item enters on this ruling's delivery"   # ### (R477)(6)(d), once in the ferry; b867: read once in data/b867_ferry.txt by the Grep tool and by mk_safe828.py
+  @@ -173,1 +173,1 @@
+  -SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of (6)(e) (data/b844_put_1.json) opened its line with it (b864 step zero: the cite the carry shifted to b855 set back)
+  +SHORTQ = {   # ### b844 defects (e): each paper's short name as the question of (6)(e) (data/b844_put_1.json) opened its line with it (b867 step zero: the cite the carry shifted to b855 set back)
+  @@ -178,2 +178,2 @@
+  -C6E = 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"'   # ### (R474)(6)(e): the answer as the answers bank holds it
+  -C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads of b864 (relay data/b864_gate_read_<KEY>.txt, its last line, each written once)
+  +C6E = 'Do the three enter the gated repository?"="Enter each, items carried (Recommended)"'   # ### (R477)(6)(e): the answer as the answers bank holds it
+  +C6L = '## THE ITEMS: 0 -- the gate prints no item; by (6)(d) it enters without a question.'   # ### once in each of the thirteen reads of b867 (relay data/b867_gate_read_<KEY>.txt, its last line, each written once)
+  @@ -181,1 +181,1 @@
+  -    # ### b864, (R474)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: the seven of part 2,
+  +    # ### b867, (R477)(6)(d), set at its gates` close (09:57Z, the seventh read pushed at relay 67303ca9) by the Edit tool: the seven of part 2,
+  @@ -184,1 +184,1 @@
+  -    # ### b864 at its gates` close (19:22Z, the third read pushed at relay 798e0216), by the Edit tool: the three of part 2 (OPP, ALP, EPS),
+  +    # ### b867 at its gates` close (19:22Z, the third read pushed at relay 798e0216), by the Edit tool: the three of part 2 (OPP, ALP, EPS),
+  @@ -186,3 +186,3 @@
+  -    'OPP': (FERRY, 'data/b864_gate_read_OPP.txt', C6C, '(6)(d)', C6L),
+  -    'ALP': (FERRY, 'data/b864_gate_read_ALP.txt', C6C, '(6)(d)', C6L),
+  -    'EPS': (FERRY, 'data/b864_gate_read_EPS.txt', C6C, '(6)(d)', C6L),
+  +    'OPP': (FERRY, 'data/b867_gate_read_OPP.txt', C6C, '(6)(d)', C6L),
+  +    'ALP': (FERRY, 'data/b867_gate_read_ALP.txt', C6C, '(6)(d)', C6L),
+  +    'EPS': (FERRY, 'data/b867_gate_read_EPS.txt', C6C, '(6)(d)', C6L),
+  @@ -217,1 +217,1 @@
+  -EARLIER = dict(GT.EARLIER)   # ### (R474)(6)(a), (d): each edition enters in its predecessor's place, its earlier edition removed
+  +EARLIER = dict(GT.EARLIER)   # ### (R477)(6)(a), (d): each edition enters in its predecessor's place, its earlier edition removed
+  @@ -224,2 +224,2 @@
+  -MASK_HEAD = '### (R474)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO'   # ### b864: tools/b864_gate.py's line 2
+  -EW_HEAD = '### (R474)(2)(ff): THE SCAN`S EXPECTATION OF THE CONTRIBUTION STATEMENT'   # ### b864: tools/b864_gate.py's line 3
+  +MASK_HEAD = '### (R477)(6)(a), (15): THE MASK ON THE CONTROL`S LOCATED ZERO'   # ### b867: tools/b867_gate.py's line 2
+  +EW_HEAD = '### (R477)(2)(ff): THE SCAN`S EXPECTATION OF THE CONTRIBUTION STATEMENT'   # ### b867: tools/b867_gate.py's line 3
+  @@ -273,1 +273,1 @@
+  -    b = A.blob('HEAD', 'tools/b864_safe.py')
+  +    b = A.blob('HEAD', 'tools/b867_safe.py')
+  @@ -275,1 +275,1 @@
+  -        die('tools/b864_safe.py DIFFERS FROM ITS BLOB AT THE RELAY`S HEAD, OR IS NOT COMMITTED')
+  +        die('tools/b867_safe.py DIFFERS FROM ITS BLOB AT THE RELAY`S HEAD, OR IS NOT COMMITTED')
+  @@ -349,2 +349,2 @@
+  -    3 December 16:48 (carried from b782); its clause (R474)(6)(d) -- the ferry, the clause's sentence, its own gate read holding a line
+  -    opening THE ITEMS: 0 -- or (R474)(6)(e) -- the answers bank or the typed words bank"""
+  +    3 December 16:48 (carried from b782); its clause (R477)(6)(d) -- the ferry, the clause's sentence, its own gate read holding a line
+  +    opening THE ITEMS: 0 -- or (R477)(6)(e) -- the answers bank or the typed words bank"""
+  @@ -367,1 +367,1 @@
+  -        return wb == FERRY and needle == C6C and line is not None and line.startswith('## THE ITEMS: 0') and carrier == 'data/b864_gate_read_%s.txt' % key
+  +        return wb == FERRY and needle == C6C and line is not None and line.startswith('## THE ITEMS: 0') and carrier == 'data/b867_gate_read_%s.txt' % key
+  @@ -387,1 +387,1 @@
+  -    return 'data/b864_gate_%s.txt' % key
+  +    return 'data/b867_gate_%s.txt' % key
+  @@ -395,2 +395,2 @@
+  -    # ### b864: tools/b864_gate.py writes the line of (R474)(6)(a)'s mask as the bank's line 2, the edition then at line 3; the edition read
+  -    # ### at line 2, or at line 3 where line 2 is that mask line and no other; b864: tools/b864_gate.py writes the line of (R474)(2)(fc)
+  +    # ### b867: tools/b867_gate.py writes the line of (R477)(6)(a)'s mask as the bank's line 2, the edition then at line 3; the edition read
+  +    # ### at line 2, or at line 3 where line 2 is that mask line and no other; b867: tools/b867_gate.py writes the line of (R477)(2)(fc)
+  @@ -602,1 +602,1 @@
+  -    # ### b864: a read-back whose remote read came back empty (rc of ls-remote not 0: github.com refused the connection, 19:58Z-19:59Z) may
+  +    # ### b867: a read-back whose remote read came back empty (rc of ls-remote not 0: github.com refused the connection, 19:58Z-19:59Z) may
+  @@ -608,1 +608,1 @@
+  -    # ### b864 (22:47Z): a read-back made before the gated push, whose remote read found the commit's own parent (the remote not yet moved),
+  +    # ### b867 (22:47Z): a read-back made before the gated push, whose remote read found the commit's own parent (the remote not yet moved),
+  @@ -639,1 +639,1 @@
+  -    L = ['', '## %s, %s, ENTERED BY (R474)(6) ON ITS WORD UNDER (R474)%s, %s, by tools/b864_safe.py (%s)' % (
+  +    L = ['', '## %s, %s, ENTERED BY (R477)(6) ON ITS WORD UNDER (R477)%s, %s, by tools/b867_safe.py (%s)' % (
+  @@ -660,2 +660,2 @@
+  -            f.write('b864 -- (R474)(6)(d) AND (e): EACH PAPER ENTERED IN THE GATED REPOSITORY <account>/%s, IN ITS PREDECESSOR`S PLACE OR ADDED, '
+  -                    'APPENDED BY tools/b864_safe.py readback%s' % (NAME, NL))
+  +            f.write('b867 -- (R477)(6)(d) AND (e): EACH PAPER ENTERED IN THE GATED REPOSITORY <account>/%s, IN ITS PREDECESSOR`S PLACE OR ADDED, '
+  +                    'APPENDED BY tools/b867_safe.py readback%s' % (NAME, NL))
+  @@ -698,2 +698,2 @@
+  -    PW = {'_P': (ANSWERS, 'data/b864_put_1.json', 'Does the planted paper enter the gated repository?"="Enter it (Recommended)"', '(6)(e)')}
+  -    PC = {'PAIR': (FERRY, 'data/b864_gate_read_PAIR.txt', C6C, '(6)(d)', '## THE ITEMS: 0. planted')}
+  +    PW = {'_P': (ANSWERS, 'data/b867_put_1.json', 'Does the planted paper enter the gated repository?"="Enter it (Recommended)"', '(6)(e)')}
+  +    PC = {'PAIR': (FERRY, 'data/b867_gate_read_PAIR.txt', C6C, '(6)(d)', '## THE ITEMS: 0. planted')}
+  @@ -701,1 +701,1 @@
+  -         'answers bank, its question banked by the composer as data/b864_put_<n>.json --, and each read once (keys now: %s)' % (
+  +         'answers bank, its question banked by the composer as data/b867_put_<n>.json --, and each read once (keys now: %s)' % (
+  @@ -704,2 +704,2 @@
+  -             (WORDS[k][3] == '(6)(d)' and WORDS[k][0] == FERRY and WORDS[k][1] == 'data/b864_gate_read_%s.txt' % k) or
+  -             (WORDS[k][3] == '(6)(e)' and WORDS[k][0] in (ANSWERS, WORDSBANK) and re.match(r'^data/b864_put_\d+\.json$', WORDS[k][1]))) for k in WORDS))
+  +             (WORDS[k][3] == '(6)(d)' and WORDS[k][0] == FERRY and WORDS[k][1] == 'data/b867_gate_read_%s.txt' % k) or
+  +             (WORDS[k][3] == '(6)(e)' and WORDS[k][0] in (ANSWERS, WORDSBANK) and re.match(r'^data/b867_put_\d+\.json$', WORDS[k][1]))) for k in WORDS))
+  @@ -714,1 +714,1 @@
+  -         and not word_ok('PAIR', text=C6C, carrier_text='## THE ITEMS: 0. planted', words={'PAIR': (FERRY, 'data/b864_gate_read_WSC.txt') + PC['PAIR'][2:]}))
+  +         and not word_ok('PAIR', text=C6C, carrier_text='## THE ITEMS: 0. planted', words={'PAIR': (FERRY, 'data/b867_gate_read_WSC.txt') + PC['PAIR'][2:]}))
+  @@ -721,1 +721,1 @@
+  -    path, n, s16 = gate_edition('EPS')   # ### b864: set at the gates` close (19:22Z) to this act`s edition of The Control at Discriminant -23, v1.31 (relay data/b864_gate_EPS.txt :4)
+  +    path, n, s16 = gate_edition('EPS')   # ### b867: set at the gates` close (19:22Z) to this act`s edition of The Control at Discriminant -23, v1.31 (relay data/b867_gate_EPS.txt :4)
+  @@ -724,1 +724,1 @@
+  -         'and the editions bank`s (103850 bytes, b92d23287a5cf36a; b864: relay data/b864_gate_EPS.txt :4, v1.31)', lambda: path == EDITIONS['EPS'] and len(ed) == n == 103850
+  +         'and the editions bank`s (103850 bytes, b92d23287a5cf36a; b867: relay data/b867_gate_EPS.txt :4, v1.31)', lambda: path == EDITIONS['EPS'] and len(ed) == n == 103850
+  @@ -741,2 +741,2 @@
+  -         and not word_ok('_P', text=STALE_WORD, carrier_text='x', words={'_P': (ANSWERS, 'data/b864_put_1.json', STALE_WORD, '(6)(e)')})
+  -         and not word_ok('_Q', text=PW['_P'][2], carrier_text='x', words={'_Q': (ANSWERS, 'data/b864_put_1.json', PW['_P'][2], '(6)(f)')}))
+  +         and not word_ok('_P', text=STALE_WORD, carrier_text='x', words={'_P': (ANSWERS, 'data/b867_put_1.json', STALE_WORD, '(6)(e)')})
+  +         and not word_ok('_Q', text=PW['_P'][2], carrier_text='x', words={'_Q': (ANSWERS, 'data/b867_put_1.json', PW['_P'][2], '(6)(f)')}))
+  @@ -808,1 +808,1 @@
+  -    def short_named(k, qt):   # ### b844 defects (e) (b864 step zero: set back from the carry's shift), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
+  +    def short_named(k, qt):   # ### b844 defects (e) (b867 step zero: set back from the carry's shift), scratch mk_safe842_short.py: the question of (6)(e) named thirteen papers by a short name
+  @@ -829,2 +829,2 @@
+  -        def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII; b864: and ö, and a title in its own case
+  -            # ### b864 (defects (o)): the question of (6)(e) named The Exclusion Argument "for Xi, Step by Step", its title's "(s)" left out;
+  +        def plain(s):   # ### the composer's questions write the minus sign and ξ in ASCII; b867: and ö, and a title in its own case
+  +            # ### b867 (defects (o)): the question of (6)(e) named The Exclusion Argument "for Xi, Step by Step", its title's "(s)" left out;
+  @@ -834,1 +834,1 @@
+  -                    and (plain(TITLES[k].split(':')[0])[:30] in plain(x['question']) or short_named(k, x['question']))]) == 1   # ### b864: plain before the cut, so the cut falls past "(s)"
+  +                    and (plain(TITLES[k].split(':')[0])[:30] in plain(x['question']) or short_named(k, x['question']))]) == 1   # ### b867: plain before the cut, so the cut falls past "(s)"
+
+### ### **CARRIED tools/b867_safe.py ; LINES 900 ; CHANGED 87 ; SHIFTED 11 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

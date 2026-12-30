@@ -1,0 +1,94 @@
+b867 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b864_errata.py -> tools/b867_errata.py (2026-12-30T18:24:15Z)
+
+### the substitution alone (b864 -> b867, b863 -> b864, R474 -> R477, R473 -> R474); 423 lines, 29 changed
+### SHIFTED PAST WHAT EXISTS: :2 b867_errata; :20 b867_errata; :402 b867_errata
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b864_errata.py
+  +++ tools/b867_errata.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b864_errata.py -- b864, (R474)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S THREE EDITIONS.
+  +"""tools/b867_errata.py -- b867, (R477)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S THREE EDITIONS.
+  @@ -4,3 +4,3 @@
+  -b864's own: carried from tools/b855_errata.py by the standing carry (data/b864_carry_errata.txt; b855 -> b864, b852 -> b855, R465 -> R474,
+  -R462 -> R465) and set at step zero by scratch set864.py ((R474)(2)(hz), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
+  -at b855's dated line for The Unconditional Surround of ξ v1.24 (read at step zero, :2562). Its form is b855's, which (R474)(9) names -- one
+  +b867's own: carried from tools/b855_errata.py by the standing carry (data/b867_carry_errata.txt; b855 -> b867, b852 -> b855, R465 -> R477,
+  +R462 -> R465) and set at step zero by scratch set864.py ((R477)(2)(hz), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
+  +at b855's dated line for The Unconditional Surround of ξ v1.24 (read at step zero, :2562). Its form is b855's, which (R477)(9) names -- one
+  @@ -11,2 +11,2 @@
+  -  own  (R474)(9): a dated line for each edition this act writes, from b864's modules and banks (tools/b864_keys.py, tools/b864_gate.py,
+  -       data/b864_keys.txt, data/b864_gate_read_<KEY>.txt, data/b864_author_answers.txt), the keys of group E (9) beside the version keys
+  +  own  (R477)(9): a dated line for each edition this act writes, from b867's modules and banks (tools/b867_keys.py, tools/b867_gate.py,
+  +       data/b867_keys.txt, data/b867_gate_read_<KEY>.txt, data/b867_author_answers.txt), the keys of group E (9) beside the version keys
+  @@ -16,1 +16,1 @@
+  -       (b842's defect (h)). Banks data/b864_errata.txt and .json.
+  +       (b842's defect (h)). Banks data/b867_errata.txt and .json.
+  @@ -20,1 +20,1 @@
+  -  python -X utf8 -I -u tools/b864_errata.py own dry|write
+  +  python -X utf8 -I -u tools/b867_errata.py own dry|write
+  @@ -40,1 +40,1 @@
+  -import b864_worklist as K   # noqa: E402
+  +import b867_worklist as K   # noqa: E402
+  @@ -54,1 +54,1 @@
+  -# ### b864, (R474)(9): the sentence of the clause for each of the three papers, each the seat`s from (9) and (4)(c) (scratch set864.py
+  +# ### b867, (R477)(9): the sentence of the clause for each of the three papers, each the seat`s from (9) and (4)(c) (scratch set864.py
+  @@ -62,1 +62,1 @@
+  -# ### b864, (R474)(9): "saying which deposited edition the paper has (data/b860_deposited.txt)": each paper's record there, by its number,
+  +# ### b867, (R477)(9): "saying which deposited edition the paper has (data/b860_deposited.txt)": each paper's record there, by its number,
+  @@ -109,1 +109,1 @@
+  -        act='b864', ruling='R474', date='2026-12-29', prose='E', entered='',
+  +        act='b867', ruling='R477', date='2026-12-29', prose='E', entered='',
+  @@ -112,3 +112,3 @@
+  -        carried=(),   # ### b864 step zero, (R474)(3)(c): a gate read has no default, no paper carried; items read from each gate read
+  -        last_rx=r'^\*\*Dated line \(2026-12-26, b855, `\(R465\)`\(9\)\) — THE UNCONDITIONAL SURROUND OF ξ v1\.24: NO DEPOSITED EDITION\.\*\*',   # ### b864 step zero: ERRATA :2562
+  -        bank='b864_errata'),
+  +        carried=(),   # ### b867 step zero, (R477)(3)(c): a gate read has no default, no paper carried; items read from each gate read
+  +        last_rx=r'^\*\*Dated line \(2026-12-26, b855, `\(R465\)`\(9\)\) — THE UNCONDITIONAL SURROUND OF ξ v1\.24: NO DEPOSITED EDITION\.\*\*',   # ### b867 step zero: ERRATA :2562
+  +        bank='b867_errata'),
+  @@ -161,1 +161,1 @@
+  -        print('%s -- (R474)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  +        print('%s -- (R477)(9): THE DATED LINES OF ERRATA, mode %s: NOT RUNNABLE: %s (%s)' % (A, mode, type(e).__name__, str(e)[:160]))
+  @@ -182,2 +182,2 @@
+  -                # ### b864, (2)(gp): part 2 heads each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  -                # ### b864 component 4: a source not inside ((2)(gp), GT.SRC_NOT_INSIDE: The Third Identity Element`s v4.15) heads its paper by
+  +                # ### b867, (2)(gp): part 2 heads each paper by its source, the edition that stands inside, which stands inside (GT.EARLIER)
+  +                # ### b867 component 4: a source not inside ((2)(gp), GT.SRC_NOT_INSIDE: The Third Identity Element`s v4.15) heads its paper by
+  @@ -203,2 +203,2 @@
+  -        # ### b864: a paper that went to no gate ((R474)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  -        # ### one stands beside the gate read, gives the items after it (data/b864_gate_read_<KEY>_amend.txt), the read banked standing
+  +        # ### b867: a paper that went to no gate ((R477)(5)(b), the builder refusing its row) reads -1; an amendment bank of (6)(b), where
+  +        # ### one stands beside the gate read, gives the items after it (data/b867_gate_read_<KEY>_amend.txt), the read banked standing
+  @@ -208,1 +208,1 @@
+  -        if key in C.get('carried', ()):   # ### b864 component 4: a paper not begun at the gate by its hour ((3)(c)) reads -2, no gate read banked
+  +        if key in C.get('carried', ()):   # ### b867 component 4: a paper not begun at the gate by its hour ((3)(c)) reads -2, no gate read banked
+  @@ -225,1 +225,1 @@
+  -        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b864: 8 places, ERRATA's form (:1459 on)
+  +        rc_, out_ = git('log', '--diff-filter=A', '--abbrev=8', '--format=%h', '--', GT.EDITIONS[k])   # ### b867: 8 places, ERRATA's form (:1459 on)
+  @@ -238,1 +238,1 @@
+  -    case('(%s, b864, `(R474)`(9))' % C['date'] not in ers,
+  +    case('(%s, b867, `(R477)`(9))' % C['date'] not in ers,
+  @@ -244,1 +244,1 @@
+  -    DEPL = io.open(os.path.join(RELAY, 'data', 'b860_deposited.txt'), encoding='utf-8').read().split(NL)   # ### b864, (R474)(9)
+  +    DEPL = io.open(os.path.join(RELAY, 'data', 'b860_deposited.txt'), encoding='utf-8').read().split(NL)   # ### b867, (R477)(9)
+  @@ -350,1 +350,1 @@
+  -         '(R474)(9): the sentence of the clause for each of the three papers, each once and in its own paper`s line alone, each closing on a '
+  +         '(R477)(9): the sentence of the clause for each of the three papers, each once and in its own paper`s line alone, each closing on a '
+  @@ -353,1 +353,1 @@
+  -         '(R474)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; each of the three reads its deposited edition from data/b860_deposited.txt')
+  +         '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; each of the three reads its deposited edition from data/b860_deposited.txt')
+  @@ -375,1 +375,1 @@
+  -    print('%s -- (R474)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b864', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('%s -- (R477)(9): THE DATED LINES OF ERRATA, mode %s, %s (%s)' % ('b867', mode, how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -402,1 +402,1 @@
+  -    bank = ['b864 -- (R474)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b864_errata.py %s write (%s)' % (
+  +    bank = ['b867 -- (R477)(9): THE %d DATED LINES (this act`s own) APPENDED TO ERRATA.md BY tools/b867_errata.py %s write (%s)' % (
+  @@ -414,1 +414,1 @@
+  -        json.dump(dict(act='b864', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+  +        json.dump(dict(act='b867', mode=mode, rows=rows, before=sha(er), after=sha(new), read_back=eq), f, indent=1, ensure_ascii=False)
+
+### ### **CARRIED tools/b867_errata.py ; LINES 423 ; CHANGED 29 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

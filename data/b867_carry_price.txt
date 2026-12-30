@@ -1,0 +1,63 @@
+b867 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b864_price.py -> tools/b867_price.py (2026-12-30T18:24:27Z)
+
+### the substitution alone (b864 -> b867, b863 -> b864, R474 -> R477, R473 -> R474); 192 lines, 17 changed
+### SHIFTED PAST WHAT EXISTS: :19 b867_price; :126 b867_price
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b864_price.py
+  +++ tools/b867_price.py
+  @@ -2,1 +2,1 @@
+  -"""b864 step zero, (R474)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b867 step zero, (R477)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -6,1 +6,1 @@
+  -b863's close beside b862's, and the seat's own estimates where no act before has priced the part in this form (the row of [S] by the
+  +b864's close beside b862's, and the seat's own estimates where no act before has priced the part in this form (the row of [S] by the
+  @@ -12,1 +12,1 @@
+  -priced first, the larger of b862's and b863's, each with its root's wait apart. Where the sum passes 4 hours, the sum is the ceiling, to
+  +priced first, the larger of b862's and b864's, each with its root's wait apart. Where the sum passes 4 hours, the sum is the ceiling, to
+  @@ -17,1 +17,1 @@
+  -Writes data/b864_price.txt and data/b864_price.json, each new.
+  +Writes data/b867_price.txt and data/b867_price.json, each new.
+  @@ -19,1 +19,1 @@
+  -  python -X utf8 -u tools/b864_price.py dry|write
+  +  python -X utf8 -u tools/b867_price.py dry|write
+  @@ -40,1 +40,1 @@
+  -ROOT_WAIT_863 = 3508        # ### b863's root's wait (data/b863_closing.txt :7)
+  +ROOT_WAIT_863 = 3508        # ### b864's root's wait (data/b864_closing.txt :7)
+  @@ -73,1 +73,1 @@
+  -OPEN = rows('b864')[0]
+  +OPEN = rows('b867')[0]
+  @@ -89,1 +89,1 @@
+  -    close863=span('b863', 14, 15),    # b863's close: the same
+  +    close863=span('b864', 14, 15),    # b864's close: the same
+  @@ -124,1 +124,1 @@
+  -L.append('b864 -- STEP ZERO, (R474)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  +L.append('b867 -- STEP ZERO, (R477)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  @@ -126,2 +126,2 @@
+  -L.append('### written by tools/b864_price.py, committed before its run, from the step rows of b855 and b862 ((3)(a), (b)), with b863`s close beside b862`s,')
+  -L.append('### each part scaled to this act`s %d editions by %d keys where its part is a paper`s or a key`s; the row of [S], (17) and its table by the seat`s own estimates; its json data/b864_price.json written by the same run.' % (NPAPERS, NKEYS))
+  +L.append('### written by tools/b867_price.py, committed before its run, from the step rows of b855 and b862 ((3)(a), (b)), with b864`s close beside b862`s,')
+  +L.append('### each part scaled to this act`s %d editions by %d keys where its part is a paper`s or a key`s; the row of [S], (17) and its table by the seat`s own estimates; its json data/b867_price.json written by the same run.' % (NPAPERS, NKEYS))
+  @@ -134,2 +134,2 @@
+  -L.append('## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b862`s and b863`s, each with its root`s wait apart; the root`s question before the closing page ((14))')
+  -L.append('  b862: %.2f h less %d s = %.2f ; b863: %.2f h less %d s = %.2f ; THE PRICE %.2f h' % (
+  +L.append('## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b862`s and b864`s, each with its root`s wait apart; the root`s question before the closing page ((14))')
+  +L.append('  b862: %.2f h less %d s = %.2f ; b864: %.2f h less %d s = %.2f ; THE PRICE %.2f h' % (
+  @@ -140,1 +140,1 @@
+  -L.append('  (2)(hz)  SZ  THE TOOLS OF b855 AND OF b863 CARRIED, SET AND RUN DRY, the READMEs tool and the levelling route searched | %.2f h (b855 %.2f, unscaled)' % (TOOLS, LIKE['tools855']['h']))
+  +L.append('  (2)(hz)  SZ  THE TOOLS OF b855 AND OF b864 CARRIED, SET AND RUN DRY, the READMEs tool and the levelling route searched | %.2f h (b855 %.2f, unscaled)' % (TOOLS, LIKE['tools855']['h']))
+  @@ -151,1 +151,1 @@
+  -L.append('## THE CEILING AND THE HOURS ((R474)(3)(a), (b), (c)): 4 hours of the clock from the opening row, the root`s wait and the wait of (6)(e) apart, each printed with its length, a pause at the author`s word outside it')
+  +L.append('## THE CEILING AND THE HOURS ((R477)(3)(a), (b), (c)): 4 hours of the clock from the opening row, the root`s wait and the wait of (6)(e) apart, each printed with its length, a pause at the author`s word outside it')
+  @@ -168,1 +168,1 @@
+  -L.append('### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (the larger of b862`s and b863`s, the waits apart), BEGUN BY HOUR %.2f ; '
+  +L.append('### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (the larger of b862`s and b864`s, the waits apart), BEGUN BY HOUR %.2f ; '
+  @@ -185,1 +185,1 @@
+  -    for name, body in (('b864_price.txt', TXT), ('b864_price.json', json.dumps(J, indent=1, ensure_ascii=False) + NL)):
+  +    for name, body in (('b867_price.txt', TXT), ('b867_price.json', json.dumps(J, indent=1, ensure_ascii=False) + NL)):
+
+### ### **CARRIED tools/b867_price.py ; LINES 192 ; CHANGED 17 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

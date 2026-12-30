@@ -1,0 +1,46 @@
+b867 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b865_table.py -> tools/b867_table.py (2026-12-30T18:24:26Z)
+
+### the substitution alone (b865 -> b867, b864 -> b865, R475 -> R477, R474 -> R475); 225 lines, 11 changed
+### SHIFTED PAST WHAT EXISTS: :2 b867_table; :15 b867_ledgerlines; :19 b867_table; :20 b867_table; :42 b867_ledgerlines; :82 b867_table; :209 b867_table
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 0)
+  :4 MOVED b865 defects (j) (the source line cited b864 defects (j))
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b865_table.py
+  +++ tools/b867_table.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b865_table.py -- b865, (R475)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  +"""tools/b867_table.py -- b867, (R477)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  @@ -4,1 +4,1 @@
+  -The reader b864 drew its table with (scratch table864.py, b864 defects (j); [C] (nj)), committed here with its act read from
+  +The reader b865 drew its table with (scratch table864.py, b865 defects (j); [C] (nj)), committed here with its act read from
+  @@ -14,2 +14,2 @@
+  -beside a table named by --beside (default data/b864_deposited_beside_inside.txt), row by row, EQUAL or DIFFERS with each row that differs,
+  -its foot in the form tools/b865_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  +beside a table named by --beside (default data/b865_deposited_beside_inside.txt), row by row, EQUAL or DIFFERS with each row that differs,
+  +its foot in the form tools/b867_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -u tools/b865_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  -  python -X utf8 -u tools/b865_table.py dry      the table printed, nothing written
+  +  python -X utf8 -u tools/b867_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  +  python -X utf8 -u tools/b867_table.py dry      the table printed, nothing written
+  @@ -40,1 +40,1 @@
+  -MONO_BASE = 'f35f3f15'   # ### the gated head before b864 entered its three editions, the base b864's table read the monograph's log from
+  +MONO_BASE = 'f35f3f15'   # ### the gated head before b865 entered its three editions, the base b865's table read the monograph's log from
+  @@ -42,1 +42,1 @@
+  -import b865_ledgerlines as LL   # noqa: E402
+  +import b867_ledgerlines as LL   # noqa: E402
+  @@ -82,1 +82,1 @@
+  -    P('%s -- (R475)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b865_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    P('%s -- (R477)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b867_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -197,1 +197,1 @@
+  -    beside = argv[argv.index('--beside') + 1] if '--beside' in argv else 'data/b864_deposited_beside_inside.txt'
+  +    beside = argv[argv.index('--beside') + 1] if '--beside' in argv else 'data/b865_deposited_beside_inside.txt'
+  @@ -209,1 +209,1 @@
+  -    L = ['%s -- (R475)(2)(ic): THE TABLE READER`S YIELD BESIDE %s (tools/b865_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+  +    L = ['%s -- (R477)(2)(ic): THE TABLE READER`S YIELD BESIDE %s (tools/b867_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+
+### ### **CARRIED tools/b867_table.py ; LINES 225 ; CHANGED 11 ; SHIFTED 7 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
