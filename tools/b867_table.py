@@ -145,7 +145,12 @@ def draw():
                     P('  the deposited file at the head: %s' % ('THE SAME' if sha == dsha else 'ITS DIGEST MOVED'))
                 else:
                     word = 'AHEAD'
-                    betw = [g for g in eds if vkey(g) > vkey(fname)]
+                    # ### b867 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
+                    # ### read from every file of the stem added in the gated history to HEAD, not from HEAD's tree alone (row 21 named
+                    # ### v3.25 and not v3.24, entered at b864)
+                    rc_a, la = git(GATED, 'log', '--diff-filter=A', '--format=', '--name-only', 'HEAD')
+                    hist = sorted(set(g for g in la.split() if g.endswith('.md') and re.sub(r'_v\d+(_\d+)*\.md$', '', g) == stem), key=vkey)
+                    betw = [g for g in hist if vkey(g) > vkey(fname) and vkey(g) <= vkey(top)]
 
                     def by(g):
                         rc, lg = git(GATED, 'log', '--format=%h', '--diff-filter=A', 'HEAD', '--', g)
@@ -153,7 +158,7 @@ def draw():
                         acts = [a for a, s in SAFES if h and h in s]
                         return ('entered at the gated %s, by %s (data/%s_safe.txt)' % (h, acts[0], acts[0])) if acts else 'entered at the gated %s, the act not read' % h
                     P('  BETWEEN, IN ORDER: ' + ' ; '.join('%s (%s)' % (g, by(g)) for g in betw))
-                    moved_papers.append(r['head'].split(':')[0])
+                    moved_papers.append('%s (%s)' % (r['head'].split(':')[0], {1: 'one edition past', 2: 'two editions past', 3: 'three editions past'}.get(len(betw), '%d editions past' % len(betw))))
         else:
             fl = r['lines'][1] if len(r['lines']) > 1 else ''
             mf = re.match(r'(\S+\.md) ; (\d+) bytes', fl)
@@ -163,7 +168,7 @@ def draw():
             P('  STANDS SINCE: the monograph`s file %s inside at %s, %s since %s ; sha256 %s' % (
                 mfile, ghead, 'UNCHANGED' if not lg.strip() else 'CHANGED', MONO_BASE, hashlib.sha256(b).hexdigest()[:16] if b else 'NOT READ'))
             P('  OF THE COPIES IT HOLDS, THE PAPERS SINCE MOVED: ' + (' ; '.join(moved_papers) if moved_papers else 'none') +
-              ' -- each one edition past the edition deposited, inside the gate (an act); the monograph`s own text not changed')
+              ' -- each past the edition deposited by the count beside it, inside the gate (an act); the monograph`s own text not changed')
             word = 'AS DEPOSITED' if not lg.strip() else 'AHEAD'
         cnt[word] += 1
         P('  THE ROW: %s' % word)
