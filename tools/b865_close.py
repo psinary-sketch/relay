@@ -156,6 +156,15 @@ def foot0(name):
     return C.foot(name) if os.path.isfile(os.path.join(D, name)) else 'NOT WRITTEN: data/%s' % name
 
 
+def reg_verdict():
+    # ### the registration gate prints its verdict as a VERDICT line, not a foot (b865 events (37)); read once by its own needle
+    p = os.path.join(D, 'b865_reg_gate.txt')
+    if not os.path.isfile(p):
+        return 'NOT WRITTEN: data/b865_reg_gate.txt'
+    v = [l.split(':', 1)[1].strip() for l in io.open(p, encoding='utf-8').read().split('\n') if l.strip().startswith('VERDICT') and ':' in l]
+    return ('%s (its VERDICT line)' % v[0]) if len(v) == 1 else 'VERDICT LINES %d, NOT READ' % len(v)
+
+
 def jl0(name, default):
     p = os.path.join(D, name)
     return json.load(io.open(p, encoding='utf-8')) if os.path.isfile(p) else default
@@ -309,7 +318,7 @@ def closing(mode):
          '  THE SEARCH OF THE ENDS TOOL (data/b865_ends_search.txt, NOT AS WANTED as it fell, ast.walk read as a listing ; mended, data/b865_ends_search_2.txt): ' + foot0('b865_ends_search_2.txt'),
          '  ITS DRY RUN (data/b865_ends_dry.txt): ' + foot0('b865_ends_dry.txt'),
          '  BY (17)(a), THE REGISTRATION (data/b865_registrations.txt): %s ; its gate (data/b865_reg_gate.txt): %s ; the push that carries it: %s' % (
-             ('BANKED ; ' + seenr) if seenr else NY, foot0('b865_reg_gate.txt'),
+             ('BANKED ; ' + seenr) if seenr else NY, reg_verdict(),
              ('relay %s at %s' % (reg_push[0]['commit'][:8], reg_push[0]['at'])) if reg_push else 'NOT YET'),
          '  BY (17)(c), THE CONTROLS (data/b865_controls.txt): %s' % CT,
          '  BY (17)(d), THE ZEROS BELOW 445 (data/b865_zeros.txt): %s' % ZE,
