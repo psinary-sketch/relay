@@ -219,7 +219,8 @@ def closing(mode):
             'the control of the forecast OUTSIDE': (('USED: OUTSIDE' if fc[3] == 'OUTSIDE' else 'NOT USED: AS WANTED') if fc else 'NOT YET: ' + NY),
             'a field the routine does not decide': (('USED at %s' % ' ; '.join('%s %s' % (s, undec[s]) for s in und_any)) if und_any else
                                                     'NOT USED: no field not decided' if all(st.values()) else 'NOT YET: ' + NY),
-            'a field at which the routine raises': ('READ IN data/b868_fields.txt: the fields not decided carry their cause' if all(st.values()) else 'NOT YET: ' + NY),
+            'a field at which the routine raises': (('NOT USED: no field raised, no row of the unit files carries an error' if not any('THE ERROR ' in ln for ln in (C.rd('b868_fields.txt') or '').split(NL))
+                                                     else 'USED: the fields whose rows carry THE ERROR in data/b868_fields.txt') if all(st.values()) else 'NOT YET: ' + NY),
             'a figure of part 3 not returned at T-4': (('USED at %s' % miss4 if miss4 != 'NONE' else 'NOT USED: each figure of part 3 returned at T-4') if miss4 else 'NOT YET: ' + NY),
             'a carried tool not set in the half hour': (('NOT USED: both run dry at step zero' if tools[0] == tools[1] == 'RUN DRY TO ITS END' else
                                                          'USED: %s ; %s' % tools) if tools else 'NOT YET: ' + NY)}
@@ -246,13 +247,13 @@ def closing(mode):
         ('(R401)(2)(aa)', 'NO LINE QUOTED THAT HOLDS A ZERO`S FIGURE', 'USED: no value of a function computed and no zero located ; no zero of the control printed ; this page screened'),
         ('(R402)(2)(ac)', '[U3] AND THE EIGHT LETTERS', 'USED: carried unchanged'),
         ('(R403)(2)(ae)', 'THE CONTINUATION AFTER A STOP', 'NOT USED: no stop'),
-        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED: as (R478)(2)(im)'),
+        ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED, NOT KEPT AT ONE PART: as (R478)(2)(im) and defects (c)'),
         ('(R404)(2)(t)', 'THE DELETE, NAMED', 'NOT USED: no repository, branch, tag, release or draft deleted'),
         ('(R405)(2)(ah)', 'STEP ZERO WHOLE', 'USED: whole at %s, before component 1`s first write' % stepzero_end[11:]),
-        ('(R478)(2)(il)', 'THE TOOLS', 'USED: the ledger-lines tool and the close carried by the standing carry under this act`s name from b867 (the route carries from the act before alone), set from (R478) and run dry at step zero (%s) ; the routine (%s) ; the fields tool written ; the searches by the syntax tree (%s) ; the fields tool run dry first (%s) ; each committed before its run, a dry run counted as a run ; NOT RUN: %s' % (
+        ('(R478)(2)(il)', 'THE TOOLS', 'USED: the ledger-lines tool and the close carried by the standing carry under this act`s name from b867 (the route carries from the act before alone), set from (R478) and run dry at step zero (%s) ; the routine (%s) ; the fields tool written ; the searches by the syntax tree (%s) ; the fields tool run dry after the searches, as (17)(b) orders them (%s, its one FAIL its own check of the search bank`s absence, defects (a)) ; each committed before its run, a dry run counted as a run ; NOT RUN: %s' % (
             ' ; '.join(tools) if tools else NY, routine[3] if routine else NY,
-            ' ; '.join('%s %s' % (t, srch[t][4] if srch[t] else NY) for t in TOOLS2), dry[0] if dry else NY, NOT_RUN)),
-        ('(R478)(2)(im)', 'THE PARTS', 'USED: (17)(a), the two tools and the controls, the control of the forecast, the four sets and the score, each with its bank committed, its step row and the relay pushed and read back before the next'),
+            ' ; '.join('%s %s' % (t, srch[t][4] if srch[t] else NY) for t in TOOLS2), (dry if isinstance(dry, str) else dry[0]) if dry else NY, NOT_RUN)),
+        ('(R478)(2)(im)', 'THE PARTS', 'USED, NOT KEPT AT ONE PART: (17)(a), the two tools and the controls and the control of the forecast each with its bank committed, its step row and the relay pushed and read back before the next (relay 9adefdf6, 781e4618) ; the four sets, the score and the ledger-lines banks committed (relay 8cce226e, 6e139c2d) and NOT pushed before the root`s question, which cited them ; pushed after the author`s answer and read back at 49b1af9a (defects (c), events (23))'),
         ('(R478)(2)(in)', 'THE REPEATS RESTATED ; THE CHAIN READ AND THE RESTATEMENT AFTER EACH SUMMARY', 'USED: restated at step zero and after each summary ; the root`s question put through the composer before this page'),
         ('(R478)(3)(f)', 'THE HOOK, ITS TWO CONTROLS', 'USED at step zero: %s (data/b868_hook_mask_control.txt)' % ('AS WANTED' if hk and 'NOT AS WANTED' not in hk else 'NOT AS WANTED' if hk else NY)),
     )
