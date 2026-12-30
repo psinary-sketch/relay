@@ -148,7 +148,7 @@ def draw():
                     # ### b867 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
                     # ### read from every file of the stem added in the gated history to HEAD, not from HEAD's tree alone (row 21 named
                     # ### v3.25 and not v3.24, entered at b864)
-                    rc_a, la = git(GATED, 'log', '--diff-filter=A', '--format=', '--name-only', 'HEAD')
+                    rc_a, la = git(GATED, 'log', '--no-renames', '--diff-filter=A', '--format=', '--name-only', 'HEAD')   # ### an entry reads as a rename (R098) without --no-renames
                     hist = sorted(set(g for g in la.split() if g.endswith('.md') and re.sub(r'_v\d+(_\d+)*\.md$', '', g) == stem), key=vkey)
                     betw = [g for g in hist if vkey(g) > vkey(fname) and vkey(g) <= vkey(top)]
 
