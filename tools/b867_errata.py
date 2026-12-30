@@ -108,7 +108,7 @@ INFO = {
 CFG = {
     'own': dict(
         act='b867', ruling='R477', date='2026-12-30', prose='F', entered='',
-        keys_sha='f71d6abd2faa4150', n_keys=11, groups=dict(F=9, V=2),
+        keys_sha='f71d6abd2faa4150', n_keys=3, groups=dict(F=2, V=1),   # ### b867 mend after its dry of 19:52:03Z: part 2_keys reads the papers of the order alone, the one edition`s keys (part 2 holds 11, F 9 and V 2; the Control`s 8 carried by (4)(e))
         order=None, items=None, nogate=(), theta=(), ed=None,
         carried=(),   # ### b867 step zero, (R477)(3)(c): a gate read has no default, no paper carried; items read from each gate read
         last_rx=r'^\*\*Dated line \(2026-12-29, b864, `\(R474\)`\(9\)\) — THE CONTROL AT DISCRIMINANT −23 v1\.31: ITS DEPOSITED EDITION IS v1\.30\.\*\*',   # ### b867 step zero: ERRATA :2568
@@ -259,7 +259,7 @@ def run(mode, how):
             vl8 = DEPL[sec8[0] + 1] if len(sec8) == 1 else ''
             fl8 = DEPL[sec8[0] + 2] if len(sec8) == 1 else ''
             src8 = os.path.basename(GT.EARLIER[key])
-            dep8 = src8.replace('_' + version(src8)[1:].replace('.', '_') + '.md', '_' + depv8[1:].replace('.', '_') + '.md')
+            dep8 = src8.replace('_' + version(src8).replace('.', '_') + '.md', '_' + depv8.replace('.', '_') + '.md')   # ### b867 mend after its dry of 19:52:03Z: the names end _v3_24.md, the v kept
             case(len(sec8) == 1 and vl8.startswith('  version %s ;' % depv8) and 'published 2026-12-27' in vl8
                  and ('inside the gate at f35f3f15: %s ;' % dep8) in fl8 and dep8 != src8 and version(src8) != depv8,
                  '%s: data/b860_deposited.txt record %d gives the version %s, published 2026-12-27, and its file %s ; this edition`s source %s (%s) is not that version' % (key, rec, depv8, dep8, src8, version(src8)))
@@ -346,11 +346,11 @@ def run(mode, how):
     def bracket(k):
         m = re.search(r'\(([^()]*)\)\.$', NINE[k])
         return re.findall(r'[A-Z]{2}-F\d+', m.group(1)) if m else []
-    ga = dict((k, sorted((i for i, _d in PK[k] if group(i) == 'E'), key=lambda i: int(re.search(r'\d+$', i).group()))) for k in order)
+    ga = dict((k, sorted((i for i, _d in PK[k] if group(i) == 'F'), key=lambda i: int(re.search(r'\d+$', i).group()))) for k in order)
     case(set(NINE) == set(order) and all(sum(1 for l in lines if NINE[k] in l) == 1 and NINE[k] in lines[order.index(k)] for k in NINE)
          and all(bracket(k) and set(bracket(k)) <= set(ga[k]) and bracket(k)[0] == ga[k][0] and bracket(k)[-1] == ga[k][-1]
                  and (len(ga[k]) > 2 or set(bracket(k)) == set(ga[k])) and (len(ga[k]) <= 2 or ' to ' in NINE[k][NINE[k].rindex('('):]) for k in NINE),
-         '(R477)(9): the sentence of the clause for each of the two papers, each once and in its own paper`s line alone, each closing on a '
+         '(R477)(9): the sentence of the clause for the one paper, once and in its own paper`s line alone, closing on a '
          'bracket that names its own paper`s keys of group F, the first and the last, by a range where there are more than two')
     case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 1,
          '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; the one reads its deposited edition from data/b860_deposited.txt')
