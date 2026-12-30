@@ -98,7 +98,7 @@ DEFAULTS = (   # ### (R476)(11) and the block's defaults
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
 # ### the summaries met in the act, each with the call that followed it (tools/standing/chain.py), set at the close from the chain read
-SUMMARIES = (('step zero', ':8680', '01:30:55Z', 'the chain read', True),)
+SUMMARIES = (('step zero', ':8680', '01:30:55Z', 'the chain read', True), ('step zero', ':9427', '02:10:38Z', 'the chain read', True))
 CHAIN_READS = ('the boundaries met in the act, each with the call that followed it: ' +
                ' ; '.join('%s (%s, %s) %s' % (b, at, part, nxt) for part, b, at, nxt, _ok in SUMMARIES) +
                ' ; THE RULE HELD AT %d OF %d' % (sum(1 for s in SUMMARIES if s[4]), len(SUMMARIES)))
@@ -172,7 +172,10 @@ def closing(mode):
     rw = ([w for w in W if w['header'] == ROOT_HEADER] or [None])[-1]
     apart = (rw['wait'] or 0.0) if rw else 0.0
     run_h = C.hours(OPENING, now) - apart / 3600.0
-    close_h = C.hours(OPENING, begun)
+    # ### the root's wait falls before the close ((14): the question put before the closing page), so it is set apart from the close's
+    # ### hour as from the page's ((3)(a)); the hour of the clock is printed beside it (mended at the close: the carried form read the clock alone)
+    close_clock_h = C.hours(OPENING, begun)
+    close_h = close_clock_h - apart / 3600.0
     close_kept = close_h <= CLOSE_BY_H
     hr_ = lambda xs: ('%s (hour %.2f)' % (xs[0][11:], C.hours(OPENING, xs[0]))) if xs else 'NOT YET'
     NY = 'NOT YET WRITTEN'
@@ -261,8 +264,9 @@ def closing(mode):
              CLOSE_BY_H, at_h(CLOSE_BY_H)[11:]),
          '### this page at %s, hour %.2f of the clock, %.2f with the waits set apart ; PAUSED 0.00.' % (now, C.hours(OPENING, now), run_h),
          '### THE HOURS: step zero whole at %s (hour %.2f) ; (17)(a) first committed at %s ; component 2 first at %s ; component 3 first at %s ; '
-         'the close begun at %s (hour %.2f), %s.' % (stepzero_end[11:], C.hours(OPENING, stepzero_end), hr_(c1), hr_(c2), hr_(c3), begun[11:], close_h,
-                                                     'KEPT' if close_kept else 'PASSED'),
+         'the close begun at %s (hour %.2f with the root`s wait apart, %.2f of the clock), %s.' % (
+             stepzero_end[11:], C.hours(OPENING, stepzero_end), hr_(c1), hr_(c2), hr_(c3), begun[11:], close_h, close_clock_h,
+             'KEPT' if close_kept else 'PASSED'),
          '### THE WAITS, EACH COUNTED ONCE AND SET APART: %s' % waits_line, '',
          '## (1) b865 AT ITS WEIGHT AND THE CORRIGENDUM (data/b866_corrigendum.txt)',
          '  ' + (C.foot('b866_corrigendum.txt') if os.path.isfile(os.path.join(D, 'b866_corrigendum.txt')) else NY), '',
