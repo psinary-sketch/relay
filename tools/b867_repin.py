@@ -1,6 +1,6 @@
-"""b867 (R477)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS AND THE SEVENTEEN PAPERS THAT STAND. b867's own: carried from
+"""b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS AND THE EIGHTEEN PAPERS THAT STAND. b867's own: carried from
 tools/b855_repin.py by the standing carry (data/b867_carry_repin.txt) and set at step zero by scratch set855.py ((R477)(2), (5)(a)):
-N_EDS 3, the seventeen papers with no key at their digests inside (the gated repository at f35f3f15), the label, and is_named a row
+N_EDS 2, the eighteen papers with no key at their digests inside (the gated repository at 5245fb3a), the label, and is_named a row
 reading otherwise than SAME with no exception ("THE RE-PIN READER ... reads no row GONE"); b855's paragraphs, as carried:
 b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b867's own ((R477)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS
 ACT ... their counts set to 20 papers"): carried from tools/b840_repin.py by scratch carry842.py (data/b867_carry_repin.txt; b840 -> b867,
@@ -113,7 +113,7 @@ PP = _WL.PP   # ### b867: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b867_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 3   # ### b867 ((R477)(2)(hz), (5)(a)): the three editions written, each EQUAL to part 2; the count, the label and the seventeen that stand set (scratch set864.py)
+N_EDS = 2   # ### b867 ((R477)(2)(ii), (5)(a)): the two editions written, each EQUAL to part 2; the count, the label and the eighteen that stand set (scratch set867.py)
 STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_22.md', '9c890c9b3dddb54b'),
             ('day1/Exhaustive_Enumeration_v3_15.md', 'b070696c4cb7e850'),
@@ -123,6 +123,7 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_21.md', '144a9f36cd71acca'),
             ('day1/Silence_of_Foundations_v3_18.md', '15fb6fc0bad1ea93'),
             ('day1/Spectral_Inertness_v3_15.md', '56a53f3a92112fe6'),
+            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_24.md', 'b2884f62aa2d5387'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md', '636a13925c641f17'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md', '28af9d45b7a16cb7'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
@@ -130,7 +131,7 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'),
             ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_24.md', 'c7384bff2be8095c'),
             ('day1/Third_Identity_Element_v4_19.md', '8a735d58002b90f1'),
-            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b867 ((R477)(2)): the seventeen papers with no key, at their digests inside f35f3f15 (scratch inside864.py)
+            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b867 ((R477)(2)): the eighteen papers with no key, at their digests inside 5245fb3a (scratch inside867.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b867_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -138,7 +139,7 @@ if ACC:
     EDS = [e for e in json.load(io.open('D:/relay/data/b867_editions_accepted.json', encoding='utf-8'))['papers']
            if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
     N_EDS = 1
-LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE THREE EDITIONS AND THE SEVENTEEN PAPERS THAT STAND'   # ### b867
+LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE TWO EDITIONS AND THE EIGHTEEN PAPERS THAT STAND'   # ### b867
 SFX = '_accepted' if ACC else ''
 # ### b867 component 2: the first bank (18:58Z) read the controls NOT AS WANTED on the carried pin of v0.63 alone, the rows not read; it
 # ### stands as written, and the run after the pin is set to v0.64 (the tag b862 cut at 80f6d356, README.md alone changed since v0.63,
@@ -174,8 +175,8 @@ def papers(B):
             sys.exit('### %s AT %s NOT AT THE EDITIONS BANK`S DIGEST -- NOTHING READ' % (e['edition'], PP_REV))
         t = raw.decode('utf-8')
         out.append(('EDITION', e['edition'], B.title_of(t) or e['edition'], t))
-    # ### b867, (R477)(5)(a): "the seventeen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
-    # ### of the copy inside (the gated repository at f35f3f15, as b855's closing lists them)
+    # ### b867, (R477)(5)(a): "the eighteen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
+    # ### of the copy inside (the gated repository at 5245fb3a, as b855's closing lists them)
     for f, d in STANDING:
         raw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, f))
         if raw is None or not hashlib.sha256(raw).hexdigest().startswith(d):
@@ -464,7 +465,7 @@ def main(argv):
                     H += ['        ' + x for x in (d['cited_stmt'] or ['(absent)'])]
                     H.append('      AT THE NEWEST TAG %s (%s :%s):' % (d['newest'], d['new_path'], d['new_line']))
                     H += ['        ' + x for x in d['new_stmt']]
-        # ### b867 (R477)(2)(hz), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
+        # ### b867 (R477)(2)(ii), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
         # ### reader: a row of the source whose declarations (by their names; its label where it names none) stand in no row of its edition;
         # ### one disposition GONE a row, B3 of the monograph wanted. b867 mend before its bank: the dry of 02:36:49Z matched by the label
         # ### cell alone and read the rows of Paths whose label is a section, renumbered by the keys ((2)), as leaving (GONE 11, named 10);
@@ -492,7 +493,7 @@ def main(argv):
                     left.append(d)
                     allrows.append(d)
                     H.append('  LEFT BY A KEY | %s :%d, the source`s line | %s | %s | %s %s | GONE | %s' % (e['source'].split('/')[-1], ln, c[0], d['full'], k0, r0,
-                             'WANTED, NO ITEM ((2)(hz))' if not is_named(d) else 'NAMED, AN ITEM ((2)(hz))'))
+                             'WANTED, NO ITEM ((2)(ii))' if not is_named(d) else 'NAMED, AN ITEM ((2)(ii))'))
         H.append('  ### THE ROWS THAT LEAVE BY A KEY: %d ; wanted %d ; named %d' % (len(left), sum(1 for d in left if not is_named(d)), sum(1 for d in left if is_named(d))))
         if alpo:
             H += ['', '## THE ROWS OF A TABLE THE BUILDER`S READER DOES NOT READ (six cells, no Kernel and tag cell): each named, no disposition written']
@@ -524,7 +525,7 @@ def main(argv):
     H.append('### ### **b867 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
         'AS WANTED' if cok else 'NOT AS WANTED', len(rows), len(allrows), cnt.get('SAME', 0), cnt.get('MOVED', 0), cnt.get('STATEMENT DIFFERS', 0),
         cnt.get('GONE', 0), cnt.get('UNREAD', 0), len(other), len(alpo), len(named), 'HOLDS' if held else 'DOES NOT HOLD'))
-    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the three editions and the seventeen papers that stand')
+    text = (NL.join(H) + NL).replace('THE NINETEEN EDITIONS', LABEL).replace('the nineteen editions', LABEL.lower() if ACC else 'the two editions and the eighteen papers that stand')
     if argv == ['bank']:
         with io.open('D:/relay/data/b867_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(text)

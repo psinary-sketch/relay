@@ -7,9 +7,9 @@ prints each name that stands twice in the Glossary, by the comparison with a lea
 planted pair printed as one name standing twice: none is wanted. Where a key of this act writes in a Glossary, the entry's name is read
 after the key. A name that stands twice is an item of that paper's gate by (6)(b)."
 
-WHAT IS SET FROM b855's TOOL (scratch set864.py): the twenty are the three editions of part 2 (data/b867_keys.txt) at the
-papers' HEAD, and the seventeen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the seventeen of
-tools/b867_repin.py's STANDING); the keys of group E placed by their item, the 3 version keys unplaced; each key whose place falls
+WHAT IS SET FROM b855's TOOL (scratch set867.py): the twenty are the two editions of part 2 (data/b867_keys.txt) at the
+papers' HEAD, and the eighteen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the eighteen of
+tools/b867_repin.py's STANDING); the keys of group F placed by their item, the 2 version keys unplaced; each key whose place falls
 in its source's Glossary printed with the names of the entries its new text writes, read after the key ((5)(e), (2)). The reading of
 a Glossary line, norm() and twice() are b855's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
 The foot: PAPERS n ; EDITIONS n ; STANDING n ; TWICE n ; THE KEYS IN A GLOSSARY n ; NO ENTRY RELAY COMPARED ; CONTROLS n OF n ; the reading of (5)(e).
@@ -22,7 +22,7 @@ sys.path.insert(0, T)
 import b867_keys as K
 D = os.path.join(os.path.dirname(T), 'data')
 OUT = os.path.join(D, 'b867_glossary.txt')
-N_EDS, N_STAND, N_PAPERS = 3, 17, 20
+N_EDS, N_STAND, N_PAPERS = 2, 18, 20
 STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_22.md', '9c890c9b3dddb54b'),
             ('day1/Exhaustive_Enumeration_v3_15.md', 'b070696c4cb7e850'),
@@ -32,6 +32,7 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS_v2_0_21.md', '144a9f36cd71acca'),
             ('day1/Silence_of_Foundations_v3_18.md', '15fb6fc0bad1ea93'),
             ('day1/Spectral_Inertness_v3_15.md', '56a53f3a92112fe6'),
+            ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_24.md', 'b2884f62aa2d5387'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md', '636a13925c641f17'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md', '28af9d45b7a16cb7'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
@@ -39,7 +40,7 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'),
             ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_24.md', 'c7384bff2be8095c'),
             ('day1/Third_Identity_Element_v4_19.md', '8a735d58002b90f1'),
-            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### (R477)(2), the seventeen that take no key, as tools/b867_repin.py has them (scratch inside864.py, inside f35f3f15)
+            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### (R477)(2), the eighteen that take no key, as tools/b867_repin.py has them (scratch inside867.py, inside 5245fb3a)
 TWO = ()   # ### (R477)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
 
 
@@ -95,7 +96,7 @@ def main(argv):
     W = argv == ['write']
     head = git('rev-parse', '--short=8', 'HEAD').decode('utf-8').strip()
     out = ['b867 -- (R477)(5)(e): THE GLOSSARIES AFTER THE KEYS, each name standing twice by the comparison with the article taken off, over the'
-           ' twenty papers as they would stand inside (the three editions and the seventeen that stand); each key that writes in a Glossary read after the key,'
+           ' twenty papers as they would stand inside (the two editions and the eighteen that stand); each key that writes in a Glossary read after the key,'
            ' read at PLACE-papers HEAD %s by tools/b867_glossary.py' % head, '']
     C = []
 
@@ -154,9 +155,9 @@ def main(argv):
                 host = entry(EL_[el - 1].strip()) if el else None
                 out.append('  IN A GLOSSARY: %s %s at the source`s :%d, the edition`s :%s ; its new text found once in the edition %s ; the entries it writes, by name after the key: %s' % (
                     os.path.basename(e['new']), k['id'], ln, el if el else '-', once, '; '.join(nm) or ('a run inside the entry %s' % (host[0] if host else 'NOT READ AT THE EDITION`S LINE'))))
-    ah = [k for k in keys if re.search(r'-E\d+$', k['id'])]   # ### b867: group E, 9, and the 3 version keys
-    case(placed == len(ah) == 9 and len(unplaced) == 3 and all(re.search(r'-V\d+$', x) for x in unplaced),
-         'each key of group E placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
+    ah = [k for k in keys if re.search(r'-F\d+$', k['id'])]   # ### b867: group F, 9, and the 2 version keys
+    case(placed == len(ah) == 9 and len(unplaced) == 2 and all(re.search(r'-V\d+$', x) for x in unplaced),
+         'each key of group F placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
     case(found_once == inside, 'each key in a Glossary: its new text found once in its edition (%d of %d), so that the names are read after the key' % (found_once, inside))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)
     held = ntw == 0 and all(C)

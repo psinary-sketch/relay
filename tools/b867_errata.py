@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""tools/b867_errata.py -- b867, (R477)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S THREE EDITIONS.
+"""tools/b867_errata.py -- b867, (R477)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S TWO EDITIONS.
 
 b867's own: carried from tools/b855_errata.py by the standing carry (data/b867_carry_errata.txt; b855 -> b867, b852 -> b855, R465 -> R477,
-R462 -> R465) and set at step zero by scratch set864.py ((R477)(2)(hz), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
-at b855's dated line for The Unconditional Surround of ξ v1.24 (read at step zero, :2562). Its form is b855's, which (R477)(9) names -- one
-dated line a paper, the deposited edition read from the paper's own section and from REGISTRY, the keys of group E counted beside the version
+R462 -> R465) and set at step zero by scratch set867.py ((R477)(2)(ii), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
+at b864's dated line for The Control at Discriminant −23 v1.31 (read at step zero, :2568). Its form is b855's, which (R477)(9) names -- one
+dated line a paper, the deposited edition read from the paper's own section and from REGISTRY, the keys of group F counted beside the version
 keys, the sentence of (9) for the paper (NINE, the seat's from (9) and (4)(c)), the gate's items and the route of entry said, no entry filed,
 each control able to fail and a control not as wanted holding the whole write. No Glossary entry is written at this act.
 
   own  (R477)(9): a dated line for each edition this act writes, from b867's modules and banks (tools/b867_keys.py, tools/b867_gate.py,
-       data/b867_keys.txt, data/b867_gate_read_<KEY>.txt, data/b867_author_answers.txt), the keys of group E (9) beside the version keys
-       (3), 12 in three papers; the sentence (9) names for each of the three (NINE); the deposited edition read from
+       data/b867_keys.txt, data/b867_gate_read_<KEY>.txt, data/b867_author_answers.txt), the keys of group F (9) beside the version keys
+       (2), 11 in two papers; the sentence (9) names for each of the two (NINE); the deposited edition read from
        data/b860_deposited.txt by each paper's record (DEP860); no paper carried by (3)(c), the gate having no
        default; no line of the one global step at this act (theta none). The gate tool's keys are read from the gate tool once it stands
        (b842's defect (h)). Banks data/b867_errata.txt and .json.
@@ -51,17 +51,17 @@ LEVEL_CURRENCY = re.compile(r'currency → wave \([^)]*\)')
 HEAD_ONLY = ('OPP',)
 THETA = ("The earlier editions gave the one global step as an argument with no support named; what this edition says is that the step is "
          "argued on three supports, with the row of the determination at SIDE-lv-conservation v0.19.0.")
-# ### b867, (R477)(9): the sentence of the clause for each of the three papers, each the seat`s from (9) and (4)(c) (scratch set864.py
-# ### at step zero), each closing on a bracket that names its own paper`s keys of group E by the first and the last (a control below); no
+# ### b867, (R477)(9): the sentence of the clause for each of the two papers, each the seat`s from (9) and (4)(c) (scratch set867.py
+# ### at step zero), each closing on a bracket that names its own paper`s keys of group F by the first and the last (a control below); no
 # ### key writes a cell of a Correspondence and no line says Status cell. Each read against (9)`s words and against the paper`s gate read before the write.
 NINE = {
-    'OPP': ("In its paragraph on how the inequality was located, the seven instructions are each named by its object, in the names and the order of the paper's own Glossary at its entry Instruction, before the sentence that they are a closed list; and in its paragraph on the control, after the words that the proof of the sign uses no zero, it says how the sign is reached: the test is the autocorrelation of an explicit cubic spline with integer data, each constant of the arithmetic side is bounded on a rational interval, and the sign is a comparison of rational numbers (WP-E1 and WP-E2)."),
-    'ALP': ("At the head of its Section 4 one sentence and a table of three rows set the route as one outside account divides it in seven parts, the step at the control last, each cell of the third column pointing to the place of the section that proves it; in its section on the accounts by others one paragraph sets the account of Zhou, Terzopoulos and Wu, says what of it was read, and says that it is the one account read that names a function at which the conclusion is false, with its reference line; and the sentence of Section 9 on the readings by others and the row of the table of statements with no Lean statement on those readings are set to agree with it (AL-E1 to AL-E5)."),
-    'EPS': ("In §5, after the paragraph that gives 48 as the least index with a negative coefficient, one paragraph sets beside that index the windows on which the control's form is negative, by a computation on a finite family that the Alpöge paper's §7 gives, and says nothing of ζ; and its Placement takes one line for the Alpöge paper, which that paragraph cites (CT-E1 and CT-E2)."),
+    'OPP': ("In its Correspondence, the claim of row C13, which read as naming a function, now says what its statement says, that there is a test function of the class, vanishing outside [−log 1024, log 1024], at which the arithmetic side of Z has negative real part; and row C16, whose claim said located while its one declaration states a zero with real part other than 1/2 and names no place, now cites beside that declaration the statement of the same kernel at the same tag that gives the zero in a closed box, with its file and line, its claim says that the box lies to the right of the line, and its status says which statement gives which (WP-F1 and WP-F2)."),
+    'EPS': ("In §5, after the paragraph on how the law of the least negative coefficient is proved, it sets the family F_v = v ζ_K + (1 − v) L(s, ψ) with its three named members and the theorem that the principal form shows its sign last among its family: the coefficient of log F_v at p₁ is 3v − 1, negative for v below 1/3; the coefficient at p₁³p₂ is −27v(v − 1)²(3v − 1), negative for v above 1/3 other than 1; and at v = 1 no coefficient is negative; with one paragraph on what follows and on how the proof goes. At the foot of Appendix A it gives the statement again with its proof in the appendix's own steps, and the least index member by member; where the appendix restates the law, the law's name stands beside its number; the Summary takes one clause; the sentence under the Correspondence names both theorems; and the table of statements with no Lean statement and the table of the reach of each statement each take a row for the theorem (CT-F1 to CT-F7)."),
 }
 # ### b867, (R477)(9): "saying which deposited edition the paper has (data/b860_deposited.txt)": each paper's record there, by its number,
-# ### with the version it gives; a control reads the record's version line and its file inside the gate, the edition's source
-DEP860 = {'OPP': (21, 'v3.23'), 'ALP': (35, 'v1.23'), 'EPS': (36, 'v1.30')}
+# ### with the version it gives; a control reads the record's version line and its file inside the gate; the edition's source, the edition
+# ### b864 entered, is not deposited, and the line says so
+DEP860 = {'OPP': (21, 'v3.23'), 'EPS': (36, 'v1.30')}
 
 
 
@@ -106,11 +106,11 @@ INFO = {
 }
 CFG = {
     'own': dict(
-        act='b867', ruling='R477', date='2026-12-29', prose='E', entered='',
-        keys_sha='83cf896d2c0b5fcd', n_keys=12, groups=dict(E=9, V=3),
+        act='b867', ruling='R477', date='2026-12-30', prose='F', entered='',
+        keys_sha='f71d6abd2faa4150', n_keys=11, groups=dict(F=9, V=2),
         order=None, items=None, nogate=(), theta=(), ed=None,
         carried=(),   # ### b867 step zero, (R477)(3)(c): a gate read has no default, no paper carried; items read from each gate read
-        last_rx=r'^\*\*Dated line \(2026-12-26, b855, `\(R465\)`\(9\)\) — THE UNCONDITIONAL SURROUND OF ξ v1\.24: NO DEPOSITED EDITION\.\*\*',   # ### b867 step zero: ERRATA :2562
+        last_rx=r'^\*\*Dated line \(2026-12-29, b864, `\(R474\)`\(9\)\) — THE CONTROL AT DISCRIMINANT −23 v1\.31: ITS DEPOSITED EDITION IS v1\.30\.\*\*',   # ### b867 step zero: ERRATA :2568
         bank='b867_errata'),
 }
 
@@ -258,14 +258,16 @@ def run(mode, how):
             vl8 = DEPL[sec8[0] + 1] if len(sec8) == 1 else ''
             fl8 = DEPL[sec8[0] + 2] if len(sec8) == 1 else ''
             src8 = os.path.basename(GT.EARLIER[key])
+            dep8 = src8.replace('_' + version(src8)[1:].replace('.', '_') + '.md', '_' + depv8[1:].replace('.', '_') + '.md')
             case(len(sec8) == 1 and vl8.startswith('  version %s ;' % depv8) and 'published 2026-12-27' in vl8
-                 and ('inside the gate at f35f3f15: %s ;' % src8) in fl8 and version(src8) == depv8,
-                 '%s: data/b860_deposited.txt record %d gives the version %s, published 2026-12-27, and the file inside the gate %s, this edition`s source' % (key, rec, depv8, src8))
+                 and ('inside the gate at f35f3f15: %s ;' % dep8) in fl8 and dep8 != src8 and version(src8) != depv8,
+                 '%s: data/b860_deposited.txt record %d gives the version %s, published 2026-12-27, and its file %s ; this edition`s source %s (%s) is not that version' % (key, rec, depv8, dep8, src8, version(src8)))
             h = '**Dated line (%s) — %s %s: ITS DEPOSITED EDITION IS %s.**' % (lab, title_h, v, depv8)
             body = ('%s %s (`%s`, the papers\' %s) is written by part 2\'s keys of `(%s)`; its deposited edition is %s, published on 27 December 2026, '
-                    'the edition this one follows, as relay `data/b860_deposited.txt` gives it at its record %d.' % (title, v, path, ED, R, depv8, rec))
+                    'as relay `data/b860_deposited.txt` gives it at its record %d; the edition this one follows, %s, entered the gated repository at b864 '
+                    'and is not deposited.' % (title, v, path, ED, R, depv8, rec, version(src8)))
         elif depv:
-            hs = [j for j, l in enumerate(PL) if l == DEP_HEAD]
+
             j = hs[0] if len(hs) == 1 else None
             sect = []
             if j is not None:
@@ -336,21 +338,21 @@ def run(mode, how):
                   % (n, '' if n == 1 else 's', R, A, key, A))
         lines.append(h + ' ' + body + ' ' + s + ' No entry is filed by this line.')
     N = len(order)
-    case(len(lines) == N == 3 and all(('of group E of part 2' in l) for l in lines),
-         'one dated line a paper (%d of 3), each naming its keys of group E' % N)
+    case(len(lines) == N == 2 and all(('of group F of part 2' in l) for l in lines),
+         'one dated line a paper (%d of 2), each naming its keys of group F' % N)
     case(sum(1 for l in lines if ' Its Glossary: ' in l) == 0 and sum(len(glossary_of(PK[k])) for k in order) == 0,
          'no line names a Glossary apart, no key of group K at this act')
     def bracket(k):
         m = re.search(r'\(([^()]*)\)\.$', NINE[k])
-        return re.findall(r'[A-Z]{2}-E\d+', m.group(1)) if m else []
+        return re.findall(r'[A-Z]{2}-F\d+', m.group(1)) if m else []
     ga = dict((k, sorted((i for i, _d in PK[k] if group(i) == 'E'), key=lambda i: int(re.search(r'\d+$', i).group()))) for k in order)
     case(set(NINE) == set(order) and all(sum(1 for l in lines if NINE[k] in l) == 1 and NINE[k] in lines[order.index(k)] for k in NINE)
          and all(bracket(k) and set(bracket(k)) <= set(ga[k]) and bracket(k)[0] == ga[k][0] and bracket(k)[-1] == ga[k][-1]
                  and (len(ga[k]) > 2 or set(bracket(k)) == set(ga[k])) and (len(ga[k]) <= 2 or ' to ' in NINE[k][NINE[k].rindex('('):]) for k in NINE),
-         '(R477)(9): the sentence of the clause for each of the three papers, each once and in its own paper`s line alone, each closing on a '
-         'bracket that names its own paper`s keys of group E, the first and the last, by a range where there are more than two')
-    case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 3,
-         '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; each of the three reads its deposited edition from data/b860_deposited.txt')
+         '(R477)(9): the sentence of the clause for each of the two papers, each once and in its own paper`s line alone, each closing on a '
+         'bracket that names its own paper`s keys of group F, the first and the last, by a range where there are more than two')
+    case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 2,
+         '(R477)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; each of the two reads its deposited edition from data/b860_deposited.txt')
     case(sum(1 for l in lines if THETA in l) == len(C['theta']), 'the theta law said in the lines of %s and no other' % (', '.join(C['theta']) or 'none'))
     case(all(('(6)(e)' in l) == (IT[k] > 0) for k, l in zip(order, lines)), 'the papers entered on the answer say so in their lines, and no other')
     case(all(('went to no gate' in l) == (IT[k] == -1) for k, l in zip(order, lines)) and sum(1 for v in IT.values() if v == -1) == len(C['nogate']),
