@@ -129,14 +129,14 @@ def own(case):
 
     fe = one('b865_field.txt', RX_FIELD, 'the field`s end, (17)(d)')
     fa = one('b865_far.txt', RX_FAR, 'the far end, (17)(e)')
-    sc = one('b865_scores.txt', RX_SCORE, 'the score, (17)(f)')
+    sc = one('b865_scores_2.txt', RX_SCORE, 'the score, (17)(f)')   # ### the second score bank, the outcome cut from [P](11) (b865 defects (h))
     if not all([fe, fa, sc]):
         return []
     F1 = (" THE SEAT'S FIGURES FROM THE BANKS: at the field's end, births %s, the room %s on the negative side and %s on the positive, the median "
           "of |t*| %s, below 1e-2 %s and below one hundredth of the median %s, the control of the forecast %s (relay `data/b865_field.txt`); at "
           "the far end, pairs %s, births %s, the room %s on the negative side and %s on the positive, the median of |u*| %s, below 1e-3 %s, "
           "below 1e-2 %s, below M/1000 %s, below M/100 %s and below M/40 %s (relay `data/b865_far.txt`); the six: (i) %s, (ii) %s, (iii) %s, "
-          "(iv) %s, (v) %s, (vi) %s; the outcome: %s (relay `data/b865_scores.txt`). %s" % (
+          "(iv) %s, (v) %s, (vi) %s; the outcome: %s (relay `data/b865_scores_2.txt`). %s" % (
               fe[0], fe[1], fe[2], fe[3], fe[4], fe[5], fe[6], fa[0], fa[1], fa[2], fa[3], fa[4], fa[5], fa[6], fa[7], fa[8], fa[9],
               sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6].strip(), CLAUSE))
     return [('L1', 9, TX[8].rstrip() + ' ' + F1 + ' (relay `data/b865_texts.txt` :9)')]

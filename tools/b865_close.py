@@ -221,7 +221,7 @@ def closing(mode):
     ctl = soft('b865_controls.txt', LL.RX_CONTROLS)
     fe = soft('b865_field.txt', LL.RX_FIELD)
     fa = soft('b865_far.txt', LL.RX_FAR)
-    sc = soft('b865_scores.txt', LL.RX_SCORE)
+    sc = soft('b865_scores_2.txt', LL.RX_SCORE)   # ### the second score bank (b865 defects (h))
     lo = jl0('b865_ledgerlines.json', {})
     hk = C.rd('b865_hook_control.txt') if os.path.isfile(os.path.join(D, 'b865_hook_control.txt')) else ''
     hr = [l for l in lines_of('b865_hook_refusals.txt') if l.strip() and not l.startswith('#')]
@@ -315,7 +315,7 @@ def closing(mode):
          '  BY (17)(d), THE ZEROS BELOW 445 (data/b865_zeros.txt): %s' % ZE,
          '  BY (17)(d), THE FIELD`S END (data/b865_field.txt): %s' % FE,
          '  BY (17)(e), THE FAR END (data/b865_far.txt): %s' % FA,
-         '  BY (17)(f), THE SCORE (data/b865_scores.txt): %s' % SC,
+         '  BY (17)(f), THE SCORE (data/b865_scores_2.txt ; the first, data/b865_scores.txt, kept as it fell, its sentence retyped with code marks): %s' % SC,
          '  WHAT WAS PRINTED THAT THE REGISTRATION DOES NOT SCORE: the rooms below heights 20, 50, 100 and 200 with the slope, and the spacing of the ten least births` parents (data/b865_far.txt), named as unscored',
          '  THIS ACT`S LEDGER LINE ((9)): %s' % (' ; '.join('[%s] ENTERED, OPEN_TRAILS.md :%d' % (r['key'], r['ot_line']) for r in lo.get('rows', [])) or 'NOT ENTERED: ' + foot0('b865_ledgerlines.txt')),
          '  NO LINE OF ERRATA, NO REGISTRY ROW, NO LINE OF FINDINGS: none written at this act',

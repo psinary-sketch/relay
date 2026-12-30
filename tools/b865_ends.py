@@ -35,7 +35,7 @@ Each call keeps to BUDGET seconds of work and is resumed by the next from its un
   python -X utf8 -u tools/b865_ends.py field           the field's end and the control of the forecast (data/b865_field.txt)
   python -X utf8 -u tools/b865_ends.py far_units       ends(L(s, psi), zeta_K) below 445, into the unit files, resumed
   python -X utf8 -u tools/b865_ends.py far             the far end (data/b865_far.txt)
-  python -X utf8 -u tools/b865_ends.py score           the six by [P](11) (data/b865_scores.txt)
+  python -X utf8 -u tools/b865_ends.py score           the six by [P](11) (data/b865_scores_2.txt, the first bank kept as it fell)
 """
 import ast
 import io
@@ -536,7 +536,8 @@ def controls():
 
 # ================================================================================ THE SCORE
 def score():
-    if rd('%s_scores.txt' % ACT):
+    out_name = '%s_scores_2.txt' % ACT   # ### the first score's bank kept as it fell (the sentence retyped with code marks), this one after the mend
+    if rd(out_name):
         print('### the scores banked')
         return 0
     fe = re.findall(LL.RX_FIELD, rd('%s_field.txt' % ACT))
@@ -561,9 +562,17 @@ def score():
     f = float
     tests = (f(rn) > 2e-4 and f(rp) > 2e-4, int(b3) <= 2, int(b2) < 20, int(m1000) == 0, int(m100) <= 4, int(m40) < 10)
     words = [cause.split(',')[0] if cause else ('HELD' if t else 'REFUTED') for t in tests]
-    SENT = {'held': ('THE SIX HELD: below height 445 the family loses zeros from the line less readily at the end that is one primitive L-function than at the end that is a product of two; the least parameter at which it does so is larger at that end by the ratio of the rooms the banks give.'),
-            'refuted': ('ONE OR MORE REFUTED: at that statement the far end shows the counts or the room forecast for the field`s end`s law; zeros of one primitive function approach each other below height 445 more freely than the model allows, and the reading is filed as refuted, as the two refuted forecasts of 20 November were.'),
-            'outside': 'THE CONTROL OUTSIDE: the model does not give the field`s end where the answer can be checked; the far end is reported with no score.'}
+    p11 = [l for l in rd('%s_registrations.txt' % ACT).split(NL) if l.startswith('[P](11) ')]
+    assert len(p11) == 1, '[P](11) not found once in the registration bank'
+    p11 = p11[0]
+    def take(rx):
+        m = re.findall(rx, p11)
+        assert len(m) == 1, rx
+        return m[0]
+    # ### each outcome's sentence cut from [P](11) as banked at its label, word for word (b865 defects (h))
+    SENT = {'held': take(r'(THE SIX HELD: .*?)(?= ONE OR MORE REFUTED:)'),
+            'refuted': take(r'(ONE OR MORE REFUTED: .*?)(?= THE CONTROL OUTSIDE:)'),
+            'outside': take(r'(THE CONTROL OUTSIDE: .*?)(?= NOT COMPLETE, A CONTROL)')}
     if cause and 'CONTROL OUTSIDE' in cause:
         outcome = SENT['outside']
     elif cause:
@@ -578,7 +587,7 @@ def score():
     L += ['  %s -> %s' % (n, w) for n, w in zip(names, words)]
     L += ['## the ratio of the rooms, the far end`s to the field`s, negative side %.2f, positive side %.2f' % (f(rn) / f(fe[1]), f(rp) / f(fe[2]))]
     L += ['', LL.FOOT_SCORE.format(s1=words[0], s2=words[1], s3=words[2], s4=words[3], s5=words[4], s6=words[5], outcome=outcome)]
-    bank('%s_scores.txt' % ACT, L)
+    bank(out_name, L)
     return 0
 
 
