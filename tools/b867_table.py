@@ -205,8 +205,19 @@ def main(argv):
     if mode == 'dry':
         print('DRY, NOTHING WRITTEN')
         return 0
-    with io.open(os.path.join(D, '%s_deposited_beside_inside.txt' % ACT), 'x', encoding='utf-8', newline=NL) as fh:
-        fh.write(NL.join(out) + NL)
+    tb = os.path.join(D, '%s_deposited_beside_inside.txt' % ACT)
+    if os.path.exists(tb):
+        # ### b867 mend (20:08Z): the run of 20:06:32Z wrote the table and stopped at the comparison (FOOT_TABLE absent from the ledger-lines
+        # ### tool); a later run reads the table it wrote where the new drawing is the same but for its first line (the time), and writes nothing over it
+        old = io.open(tb, encoding='utf-8').read().split(NL)
+        new = (NL.join(out) + NL).split(NL)
+        if old[1:] != new[1:]:
+            sys.exit('### THE TABLE BANK STANDS AND THIS DRAWING DIFFERS FROM IT BEYOND ITS FIRST LINE -- NOTHING WRITTEN')
+        print('### THE TABLE BANK STANDS, THIS DRAWING THE SAME BUT FOR ITS FIRST LINE: READ, NOT WRITTEN AGAIN')
+        out = old[:-1] if old and old[-1] == '' else old
+    else:
+        with io.open(tb, 'x', encoding='utf-8', newline=NL) as fh:
+            fh.write(NL.join(out) + NL)
     a = blocks(out)
     b = blocks(io.open(os.path.join(RELAY, beside), encoding='utf-8').read().split(NL))
     diff = sorted(set(a) | set(b))

@@ -58,6 +58,9 @@ FOOT_FIELD = ("### ### **THE FIELD AT {d}: PRIMES {primes} ; n0 {n0} ({row}) ; M
               "BETWEEN -1 AND 0 {met10} ; SIGNS UNDECIDED {und} ; MEMBERS OTHER THAN t = 2 WITH NO NEGATIVE COEFFICIENT BELOW n0 {late}.**")
 FOOT_SCORE = "### ### **THE SCORE: -31 {s1} ; -59 {s2} ; -83 {s3} ; -107 {s4} ; THE OUTCOME: {outcome}**"
 SEEN_ROW = "THE SEAT'S ACCOUNT OF WHAT IT HAS SEEN: {seen}"
+# ### b867 component 5: the table reader`s foot of (R477)(17), b865`s form (tools/b865_ledgerlines.py :56, :63), beside b864`s table as (17) orders
+FOOT_TABLE = "### ### **THE TABLE READER: ROWS {rows} ; BESIDE data/b864_deposited_beside_inside.txt {verdict}.**"
+RX_TABLE = r'### ### \*\*THE TABLE READER: ROWS (\d+) ; BESIDE data/b864_deposited_beside_inside\.txt (EQUAL|DIFFERS[^*]*)\.\*\*'
 LIST = r'([0-9][0-9, ]*|NONE)'
 RX_TOOLS = r'### ### \*\*THE TWO TOOLS AT STEP ZERO: THE CLOSE TOOL (RUN DRY TO ITS END|NOT SET[^;*]*) ; THE LEDGER-LINES TOOL (RUN DRY TO ITS END|NOT SET[^;*]*)\.\*\*'
 RX_SEARCH = (r'### ### \*\*THE SEARCH OF THE MEMBERS TOOL: NETWORK (\d+) ; A PROCESS OR A SEND (\d+) ; A REMOTE, ZENODO OR A URL (\d+) ; '
