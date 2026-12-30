@@ -101,7 +101,8 @@ DEFAULTS = (   # ### (R478)(11) and the block's defaults
     ('the host`s restart flag', 'an event, the act going on ([W6])', 'NOT USED: the flag read at each commit, none set'),
 )
 # ### the summaries met in the act, each with the call that followed it (tools/standing/chain.py), set at the close from the chain read
-SUMMARIES = (('step zero', ':14821', '21:28:53Z', 'the chain read, then the restatement', True),)
+SUMMARIES = (('step zero', ':14821', '21:28:53Z', 'the chain read, then the restatement', True),
+             ('component 1', ':15725', '22:13:27Z', 'the chain read, then the restatement', True))
 CHAIN_READS = ('the boundaries met in the act, each with the call that followed it: ' +
                ' ; '.join('%s (%s, %s) %s' % (b, at, part, nxt) for part, b, at, nxt, _ok in SUMMARIES) +
                ' ; THE RULE HELD AT %d OF %d' % (sum(1 for s in SUMMARIES if s[4]), len(SUMMARIES)))
