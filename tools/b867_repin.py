@@ -482,9 +482,13 @@ def main(argv):
             stx = sraw.decode('utf-8') if sraw else ''
             etx = [x for _w, f_, _ti, x in P if f_ == e['edition']][0]
             ekeys = set(rowkey(c) for _h, trs, _p in B.tables(etx) for _l, c in trs)
+            # ### b867 component 2 mend (19:18Z): the dry of 19:17:44Z read C16 as leaving, its names gaining a second declaration by
+            # ### WP-F2 ((2)(ii): "matches the rows of each edition to its predecessor's by label, no label moving at this act"); a row
+            # ### of the source stays where its label stands in its edition, or its names do
+            elabels = set(c[0] for _h, trs, _p in B.tables(etx) for _l, c in trs)
             for _h, trs, _p in B.tables(stx):
                 for ln, c in trs:
-                    if rowkey(c) in ekeys:
+                    if rowkey(c) in ekeys or c[0] in elabels:
                         continue
                     pr = B.parse_row(c)
                     kr = list(pr[0]) if pr else []
