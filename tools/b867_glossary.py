@@ -112,7 +112,7 @@ def main(argv):
     case(entry('**Exhaustive** — x') == ('Exhaustive', 'x', 'dash') and entry('| Exhaustive | x |') == ('Exhaustive', 'x', 'table') and entry('- **Exhaustive.** x') == ('Exhaustive', 'x', 'list'),
          'PLANTED FORMS: the dash, the table and the list read as entries named Exhaustive')
     t = io.open(os.path.join(D, 'b867_keys.txt'), encoding='utf-8').read()
-    eds = K.parse(t)[0]   # ### b867: part 2 alone, no part 3 at this act
+    eds = [e for e in K.parse(t)[0] if e['src'] not in K.STRUCK]   # ### b867: part 2 alone, no part 3 at this act ; mend of 19:26Z: the paper carried by (4)(e) (K.STRUCK) takes no edition and is read as it stands, among STANDING
     papers = [('EDITION', e['new'], git('show', 'HEAD:' + e['new'])) for e in eds]
     for f, d in STANDING:
         raw = git('cat-file', '-p', 'HEAD:' + f)
