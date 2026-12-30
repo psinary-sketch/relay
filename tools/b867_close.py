@@ -442,7 +442,7 @@ def closing(mode):
              CEIL_H, at_h(CEIL_H)[11:], CLOSE_BY_H, at_h(CLOSE_BY_H)[11:], close_h, 'KEPT' if close_h <= CLOSE_BY_H else 'NOT KEPT', run_h, apart),
          '', '## THE COUNT OF (10)',
          '  b866`s leftovers by (1): its last push capture and the appends to this act`s scan bank TAKEN at the opening row ; its late letter (e) ENTERED (data/b866_defects.txt, relay a3c1914d).',
-         '  THE KEYS OF PART 2: %s in %s papers (group F %s ; version %s) ; APPLIED %s ; returned under (4)(b) %s, under (4)(d) %s ; the Control`s 8 CARRIED by (4)(e) (data/b867_editions.txt).' % (ed if ed else (NY,) * 8),
+         '  THE KEYS OF PART 2: %s in %s papers (group F %s ; version %s) ; APPLIED %s ; returned under (4)(b) %s, under (4)(d) %s ; editions equal to part 2 %s ; the Control`s 8 CARRIED by (4)(e) (data/b867_editions.txt).' % (ed if ed else (NY,) * 8),
          '  EACH SOURCE EQUAL TO ITS COPY INSIDE: 20 of 20 EQUAL, the two sources among them (event (8), (N8)).',
          '  THE COMPOSITION AGAINST ITS DIGEST: the criterion paper EQUAL to part 2 (40566 bytes, sha256 555a02e21dce0195) ; the Control NOT COMPOSED, struck.',
          '  THE EDITIONS: WRITTEN %s OF %s, read back EQUAL %s ; the Control NOT WRITTEN, ITS CAUSE the strike (amendment row 2).' % (wr if wr else (NY,) * 3),
