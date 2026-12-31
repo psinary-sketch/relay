@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-"""b870_prints.py -- (R480)(4)(i), (2)(eh), (14) (b832's head below kept as it carried it: (R442)(5), (2)(eb), (4), (14)): THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG, STANDING WHOLE, ITS
+"""b870_prints.py -- SET AT b870 STEP ZERO ((R480)(2)(ir), (4)(c), (4)(g), (5)(a), (15)), in b810's form (tools/b810_prints.py): THE CONTROL
+THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG SET FOR THIS ACT TO THE ONE FILE OF (4)(c), .github/workflows/build-module.yml (EDITABLE),
+and no wider one, its base v0.64 at 80f6d356; no file added or removed, no Lean file, no line of the print list, no README, lakefile,
+manifest or toolchain file. `differ` at the commit to be brought to main prints the files differing before the push of (4)(g), and is read
+again for (5)(a); a second file differing: main is not moved. It stands whole again at the act's close. The text below, b832's as carried,
+names the earlier acts' allowance, which this setting replaces.
+
+b870_prints.py -- (R480)(4)(i), (2)(eh), (14) (b832's head below kept as it carried it: (R442)(5), (2)(eb), (4), (14)): THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG, STANDING WHOLE, ITS
 ALLOWANCE THE PRINT LIST AND THE LIST OF IMPORTS ((2) of (R439) as (R440)(2)(eb) carries it: "THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG stands whole: the print
 list and the list of imports are its allowance"; (14): "No file of the kernel that stands at v0.62 is edited beyond its print list and its list
 of imports, and the workflow file is not edited"), AND THE PRINTS BEFORE THE LEDGER LINE ((5)(ii)): (i) THE FILES THAT DIFFER BETWEEN v0.62 AND
@@ -42,21 +49,18 @@ import b870_worklist as K   # noqa: E402
 
 ACT = 'b870'
 EF = 'D:/SIDE-explicit-formula'
-BASE, BASE_TAG = 'ec8ac850', 'v0.62'
+BASE, BASE_TAG = '80f6d356', 'v0.64'   # ### SET AT b870 step zero ((R480)(4)(c)): the commit of v0.64 and main's head, the branch cut there
 Z = 'SIDEExplicitFormula/Schema/ZQ/'
-FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]
-FILES_B829 = [p for k, p, _part, _beside in K.NEW_LEAN_FILES_B829 if k == EF]   # ### b829's four, admitted at their dc7a3fed blobs alone ((R440)(5)(ii))
-B829_HEAD = 'dc7a3fed'   # ### the head b829 left on the branch of the build ((R440)(2), (5)(ii))
-FILES_B830 = [p for k, p, _part, _beside in K.NEW_LEAN_FILES_B830 if k == EF]   # ### b830's four, admitted at their 8ba2ccd0 blobs alone (b832)
-B830_HEAD = '8ba2ccd0'   # ### the head b830 left on the branch of the build (b832 step zero)
-C = 'SIDEExplicitFormula/Schema/Field23/Psi/'   # ### (3)(e): the folder of the act's new files, beside b829's four and b825's three files of Schema/Field23/
-ALLOWED_MODIFIED = ('print_targets.txt', 'SIDEExplicitFormula.lean')   # ### (2)(eb), (14): the print list and the kernel's list of imports, the allowance
+FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]   # ### b870: NEW_LEAN_FILES () -- no file added at this act ((R480)(15))
+C = 'SIDEExplicitFormula/Schema/Field23/Psi/'
+ALLOWED_MODIFIED = ()   # ### SET AT b870 ((R480)(15)): no line of the print list and no Lean file is in a commit; the one file of (4)(c) alone, EDITABLE below
 CHAIN = (Z + 'Fam*.lean', Z + 'Family.lean', Z + 'EF/Fam*.lean', Z + 'Criterion/*.lean')   # ### the family's files and the criterion's (b813's Criterion/), read at the base and the tip under Schema/ZQ
 SIX = (('familyBody_of_a_one_b_one', 'EF/FamMain.lean'), ('familyBody_of_a_one_b_zero', 'EF/FamMainB0.lean'),
        ('familyBody_of_represents_one', 'EF/FamMainAll.lean'), ('familyBody_of_shape', 'EF/FamMain.lean'),
        ('familyBody_control_two_one_one', 'EF/FamMainAll.lean'), ('famC_control', 'EF/FamCoeffControl.lean'))   # ### b808's six ((R418)(4)(e), [T](5)), read word for word at v0.62 and at the head ((R440)(14))
 WF = '.github/workflows/build-module.yml'
-MAIN = 'ec8ac850'   # ### the kernel's main at the act's start (b830 step zero: equal to its tracking ref and to v0.62's commit), the workflow file at the base therefore main's
+EDITABLE = (WF,)   # ### SET AT b870 ((R480)(2)(ir), (4)(c), (15)): THE ONE FILE, and no other
+MAIN = '80f6d356'   # ### the kernel's main at the act's start (b870 step zero: equal to its tracking ref and to v0.64's commit)
 OUT_DIFF = os.path.join(D, 'b870_files_differ.txt')
 NL = '\n'
 
@@ -69,35 +73,21 @@ def git(*a):
 
 
 def editable(p):
-    """(2)(eb), (14): no file standing at v0.62 is editable; the allowance is ALLOWED_MODIFIED alone, read in differ_rows."""
-    return False
+    """SET AT b870 ((R480)(4)(c), (15)): the one file of (4)(c) alone is editable."""
+    return p in EDITABLE
 
 
-def differ_rows(st, wf_main=False, b829_same=(), b830_same=None):
-    """st: [(status, path)]; returns (rows, refusals): a file added that is not one of the act's named new files, a file modified that
-    is not the print list or the list of imports, or any removed file, refuses the branch's continuation ((2)(eb), (5)(ii), (14)); one of b829's
-    four added is admitted only where it stands in `b829_same`, the paths whose blob at the tip is their blob at dc7a3fed ((R440)(5)(ii)). MENDED FORWARD at component 3, before
-    any run against a tip: (5)(i) names a third allowance, "the workflow file as main holds it"; the workflow file is admitted where
-    `wf_main` is true, that is where its blob at the tip equals its blob at the kernel's main MAIN, and refused otherwise."""
+def differ_rows(st):
+    """SET AT b870 in b810's form: st: [(status, path)]; returns (rows, refusals): any file but the one file of (4)(c) modified, or any file
+    added or removed, refuses the move of main ((R480)(4)(g): "where a second file differs main is not moved")."""
     rows, ref = [], []
-    if b830_same is None:
-        b830_same = tuple(FILES_B830)   # ### b832: a call that names no blob reading admits b830's four as read elsewhere
     for s, p in st:
-        if s == 'A' and p in FILES_B830:
-            ok = p in b830_same
-            rows.append((s, p, 'NEW AT v0.62, ONE OF b830`S FOUR OF Psi/, ITS BLOB THE SAME AS AT %s' % B830_HEAD if ok else 'NEW AT v0.62, ONE OF b830`S FOUR OF Psi/, DIFFERING FROM ITS BLOB AT %s' % B830_HEAD))
-        elif s == 'A' and p in FILES_B829:
-            ok = p in b829_same
-            rows.append((s, p, 'NEW AT v0.62, ONE OF b829`S FOUR OF Psi/, ITS BLOB THE SAME AS AT %s' % B829_HEAD if ok else 'NEW AT v0.62, ONE OF b829`S FOUR OF Psi/, DIFFERING FROM ITS BLOB AT %s' % B829_HEAD))
+        if s == 'M':
+            ok = editable(p)
+            rows.append((s, p, ('STANDS AT %s, THE ONE FILE OF (4)(c)' % BASE_TAG) if ok else ('STANDS AT %s AND DIFFERS, NOT THE ONE FILE OF (4)(c)' % BASE_TAG)))
         elif s == 'A':
-            ok = p in FILES
-            rows.append((s, p, 'NEW, ONE OF THE ACT`S NAMED NEW FILES OF Psi/' if ok else 'NEW, NOT ONE OF THE ACT`S NAMED NEW FILES'))
-        elif s == 'M' and p == WF and wf_main:
-            ok = True
-            rows.append((s, p, 'STANDS AT %s AND DIFFERS AS THE KERNEL`S MAIN %s HOLDS IT, THE BLOB THE SAME AT BOTH ((5)(i)`S ALLOWANCE)' % (BASE_TAG, MAIN)))
-        elif s == 'M':
-            ok = p in ALLOWED_MODIFIED
-            rows.append((s, p, ('STANDS AT %s, THE ALLOWANCE (THE PRINT LIST OR THE LIST OF IMPORTS)' % BASE_TAG) if ok else ('STANDS AT %s AND DIFFERS, OUTSIDE THE ALLOWANCE' % BASE_TAG)))
+            ok = False
+            rows.append((s, p, 'NEW, NOT THE ONE FILE OF (4)(c)'))
         else:
             ok = False
             rows.append((s, p, 'STANDS AT %s, STATUS %s' % (BASE_TAG, s)))
@@ -160,11 +150,8 @@ def cmd_differ(mode, tip):
     wf_main_blob = git('rev-parse', '%s:%s' % (MAIN, WF)).strip()
     wf_base = git('rev-parse', '%s:%s' % (base, WF)).strip()
     wf_same = wf_tip == wf_main_blob
-    blob = lambda r, p: subprocess.run(['git', '-C', EF, 'rev-parse', '-q', '--verify', '%s:%s' % (r, p)], capture_output=True, text=True).stdout.strip()
-    b829_same = tuple(p for p in FILES_B829 if blob(tip, p) and blob(tip, p) == blob(B829_HEAD, p))
-    b830_same = tuple(p for p in FILES_B830 if blob(tip, p) and blob(tip, p) == blob(B830_HEAD, p))
-    rows, ref = differ_rows(st, wf_same, b829_same, b830_same)
-    b829_st = [x for x in st if x[1] not in b829_same and x[1] not in b830_same]   # ### the rows as read less b829's four at their blobs, so each plant is read alone
+    rows, ref = differ_rows(st)
+    b829_st = list(st)   # ### b870: the rows as read, each plant read beside them
     ctl = [('Family.lean edited caught', bool(differ_rows(b829_st + [('M', Z + 'Family.lean')])[1])),
            ('FamLattice.lean edited caught', bool(differ_rows(b829_st + [('M', Z + 'FamLattice.lean')])[1])),
            ('FamLatticeB0.lean edited caught', bool(differ_rows(b829_st + [('M', Z + 'FamLatticeB0.lean')])[1])),
@@ -182,11 +169,15 @@ def cmd_differ(mode, tip):
            ('a Fam file of the chain edited caught (EF/FamMain.lean)', bool(differ_rows(b829_st + [('M', Z + 'EF/FamMain.lean')])[1])),
            ('a file of Schema/Wide edited caught (HalfScale.lean)', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Wide/HalfScale.lean')])[1])),
            ('Schema/Config.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Config.lean')])[1])),
-           ('the workflow file edited caught', bool(differ_rows(b829_st + [('M', '.github/workflows/build-module.yml')])[1])),
-           ('the workflow file differing from main`s caught', bool(differ_rows([('M', WF)], False)[1])),
-           ('the workflow file as main holds it admitted', not differ_rows([('M', WF)], True)[1]),
-           ('a second workflow file admitted with main`s blob caught', bool(differ_rows([('M', '.github/workflows/planted.yml')], True)[1])),
-           ('the workflow at v0.62 read the same as main`s (main at the tag at step zero)', wf_base == wf_main_blob),
+           ('the one file of (4)(c) edited admitted', not differ_rows([('M', WF)])[1]),
+           ('a second workflow file edited caught', bool(differ_rows([('M', WF), ('M', '.github/workflows/planted.yml')])[1])),
+           ('a new workflow file caught', bool(differ_rows([('A', '.github/workflows/planted.yml')])[1])),
+           ('the workflow file removed caught', bool(differ_rows([('D', WF)])[1])),
+           ('README.md edited caught ((15): no README)', bool(differ_rows([('M', WF), ('M', 'README.md')])[1])),
+           ('lakefile.toml edited caught', bool(differ_rows([('M', 'lakefile.toml')])[1])),
+           ('lake-manifest.json edited caught', bool(differ_rows([('M', 'lake-manifest.json')])[1])),
+           ('lean-toolchain edited caught', bool(differ_rows([('M', 'lean-toolchain')])[1])),
+           ('the workflow at v0.64 read the same as main`s (main at the tag at step zero)', wf_base == wf_main_blob),
            ('ClassChar.lean edited caught ((3)(e): b825`s files not edited)', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/ClassChar.lean')])[1])),
            ('Duplication.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/Duplication.lean')])[1])),
            ('FamSide.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/FamSide.lean')])[1])),
@@ -196,16 +187,10 @@ def cmd_differ(mode, tip):
            ('Schema/Instances.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Instances.lean')])[1])),
            ('GRHWeil.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/GRHWeil.lean')])[1])),
            ('a file of Criterion/ edited caught (Criterion.lean)', bool(differ_rows(b829_st + [('M', Z + 'Criterion/Criterion.lean')])[1])),
-           ('a new file in Psi/ not named caught', bool(differ_rows(b829_st + [('A', C + 'Planted.lean')])[1])),
-           ('the print list and the list of imports edited admitted', not differ_rows([('M', 'print_targets.txt'), ('M', 'SIDEExplicitFormula.lean')])[1]),
-           ('the act`s six named new files admitted', len(FILES) == 6 and all(p.startswith(C) for p in FILES) and not differ_rows([('A', p) for p in FILES])[1]),
-           ('four of them admitted where (c) and (d) are not begun', not differ_rows([('A', p) for p in FILES[:4]])[1]),
-           ('b830`s four at their 8ba2ccd0 blobs admitted', len(FILES_B830) == 4 and not differ_rows([('A', p) for p in FILES_B830], False, (), tuple(FILES_B830))[1]),
-           ('one of b830`s four altered caught', bool(differ_rows([('A', p) for p in FILES_B830], False, (), tuple(FILES_B830[1:]))[1])),
-           ('b830`s four read at the tip the same as at 8ba2ccd0', len(b830_same) == 4),
-           ('b829`s four at their dc7a3fed blobs admitted', len(FILES_B829) == 4 and not differ_rows([('A', p) for p in FILES_B829], False, tuple(FILES_B829))[1]),
-           ('one of b829`s four altered caught ((5)(ii))', bool(differ_rows([('A', p) for p in FILES_B829], False, tuple(FILES_B829[1:]))[1])),
-           ('b829`s four read at the tip the same as at dc7a3fed', len(b829_same) == 4),
+           ('a new file in Psi/ caught', bool(differ_rows(b829_st + [('A', C + 'Planted.lean')])[1])),
+           ('the print list edited caught ((15): no line of the print list)', bool(differ_rows([('M', 'print_targets.txt')])[1])),
+           ('the list of imports edited caught', bool(differ_rows([('M', 'SIDEExplicitFormula.lean')])[1])),
+           ('no new Lean file named for the act ((15))', len(FILES) == 0),
            ('the rows as read passed', not ref)]
     f0, f1 = chain_files(base), chain_files(tip)
     d0, d1 = decls(base, f0), decls(tip, f1)
@@ -213,19 +198,19 @@ def cmd_differ(mode, tip):
     new = sorted(n for n in d1 if n not in d0)
     s0, s1 = statements(base), statements(tip)
     same = [a is not None and a == b for a, b in zip(s0, s1)]
-    ctl += [('a name of v0.62 planted absent caught', bool([n for n in list(d0) + ['planted_name_b870'] if n not in d1])),
-            ('each of the six found at v0.62', all(a is not None for a in s0)),
+    ctl += [('a name of v0.64 planted absent caught', bool([n for n in list(d0) + ['planted_name_b870'] if n not in d1])),
+            ('each of the six found at v0.64', all(a is not None for a in s0)),
             ('a statement planted altered caught', s0[0] is not None and (s0[0] + ' ') != s1[0])]
     cok = sum(1 for _w, o in ctl if o)
     num = git('diff', '--numstat', '--no-renames', base, tip)
     add = sum(int(x.split('\t')[0]) for x in num.split(NL) if x.strip() and x.split('\t')[0].isdigit())
     rem = sum(int(x.split('\t')[1]) for x in num.split(NL) if x.strip() and x.split('\t')[1].isdigit())
     fam_same = git('rev-parse', '%s:%sFamily.lean' % (base, Z)).strip() == git('rev-parse', '%s:%sFamily.lean' % (tip, Z)).strip()
-    L = ['b870 -- (R480)(4)(i): THE FILES THAT DIFFER BETWEEN %s (%s) AND THE COMMIT TO BE TAGGED, THE HEAD OF THE BRANCH OF THE BUILD %s, WITH THE NAMES AND THE SIX STATEMENTS (tools/b870_prints.py)'
+    L = ['b870 -- (R480)(4)(g), (5)(a): THE FILES THAT DIFFER BETWEEN %s (%s) AND THE COMMIT TO BE BROUGHT TO MAIN %s, WITH THE NAMES AND THE SIX STATEMENTS (tools/b870_prints.py)'
          % (BASE_TAG, base[:8], tip[:8]), '',
-         '### git diff --name-status --no-renames %s %s in SIDE-explicit-formula, read only; the allowance of (2)(eb) and (14): the print list and' % (base[:8], tip[:8]),
-         '### the kernel`s list of imports modified, the named new files of Field23/Psi/ added, b829`s four at their dc7a3fed blobs and b830`s at their 8ba2ccd0 blobs, no other file differing and none removed.',
-         '### A file outside the allowance differing, a file removed, a name of %s absent, or one of the six statements not the same: no run is sent, no tag is cut and the closing says so ((R480)(4)(i)).' % BASE_TAG, '',
+         '### git diff --name-status --no-renames %s %s in SIDE-explicit-formula, read only; the allowance of (4)(c) and (15): the one file' % (base[:8], tip[:8]),
+         '### .github/workflows/build-module.yml modified, no other file differing, none added and none removed.',
+         '### A second file differing, a file added or removed, a name of %s absent, or one of the six statements not the same: MAIN IS NOT MOVED ((R480)(4)(g)); no tag is cut at this act.' % BASE_TAG, '',
          '## THE CONTROLS, BEFORE THE ROWS']
     L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
     L += ['', '## (i) THE FILES']
@@ -245,7 +230,7 @@ def cmd_differ(mode, tip):
           'Family.lean unaltered %s ; CONTROLS %d OF %d AS WANTED' % (len(rows), sum(1 for r in rows if r[0] == 'A'), sum(1 for r in rows if r[1] not in ref),
                                                                      len(ref), (' (%s)' % ', '.join(ref)) if ref else '', len(absent), sum(same),
                                                                      'YES' if fam_same else 'NO', cok, len(ctl)),
-          '## THE VERDICT: %s' % ('NO FILE STANDING AT v0.62 DIFFERS BEYOND THE ALLOWANCE: THE RUN FROM SOURCE MAY BE SENT AT %s ((R480)(4)(i))' % tip[:8] if ok else 'A FILE STANDING AT v0.62 DIFFERS BEYOND THE ALLOWANCE, OR A NAME OR A STATEMENT, OR A CONTROL: NO RUN IS SENT AND NO TAG IS CUT ((R480)(4)(i))')]
+          '## THE VERDICT: %s' % ('THE ONE FILE OF (4)(c) DIFFERS AND NO OTHER: MAIN MAY BE MOVED TO %s ((R480)(4)(g)), NO TAG CUT' % tip[:8] if ok else 'A SECOND FILE DIFFERS, OR A NAME OR A STATEMENT, OR A CONTROL: MAIN IS NOT MOVED ((R480)(4)(g))')]
     t = NL.join(L) + NL
     print(t)
     if cok != len(ctl):

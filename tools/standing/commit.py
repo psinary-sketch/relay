@@ -395,6 +395,18 @@ v1.40.30, (R465)(17)(a), as the author's answer of 2026-12-26T17:10:51Z amends i
   "no push is forced"). fold/record.tpl's STEP_REPOS takes the three kernels in its one line. No refusal's code is changed. Its control
   (tools/b855_repair_controls.py ROUTE) plants a kernel's clone and its bare remote and reads the tag refused before its push, made after it,
   refused again, and refused for a name or a kernel the table does not give; and reads b841's openings unmoved.
+v1.40.31, (R480)(2)(ir), (4)(c), (4)(g), (15): THE KERNEL ROUTE FOR b870, THE WORKFLOW'S FILE EDITED AND MAIN MOVED FORWARD, NO TAG.
+  KERNEL_ACTS and FF_ACTS named no b870, so the act's branch, its commit of the workflow's file and the forward move of main were refused
+  before anything was read. (15): "THE HOLD THAT NO KERNEL IS WRITTEN TO, for the commits of (4)(c) on the act's branch of
+  SIDE-explicit-formula and for the forward move of its main by (4)(g), and for nothing else in that kernel or in any other". b870 opens
+  SIDE-explicit-formula alone in KERNEL_ACTS and in FF_ACTS (main brought forward by tools/push_gated.sh from the act's branch with no tag,
+  the clone's own main following the remote's after the push); the other kernels stay closed for b870, and NOCOMMIT_ACTS, PUSHTO_ACTS,
+  TAG_ACTS, RDELETE_ACTS, FORCED_DELETES and CONTINUED_BRANCHES name nothing for it ((15) "NO TAG IS CUT, MOVED OR DELETED; no branch is
+  removed, no push is forced and no pushed commit is rewritten"). No refusal's code is changed. Its control (tools/b870_repair_controls.py
+  ROUTE) reads b870 open for SIDE-explicit-formula alone, the other kernels refused for it, a tag refused for it, and the earlier openings
+  unmoved. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG is set in this commit to the one file of (4)(c),
+  .github/workflows/build-module.yml, and no wider one, its base v0.64 at 80f6d356 (tools/b870_prints.py EDITABLE, (2)(ir)), read before
+  the move of (4)(g); it stands whole again at the act's close.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -468,6 +480,7 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b831': ('SIDE-explicit-formula',),   # ### v1.40.26, (R441)(2) "It writes, builds and prints in SIDE-explicit-formula and in no other kernel": the new files of (4) in Schema/Field23/Psi/ on the branch of the build push-b829-psi continued from 8ba2ccd0 (CONTINUED_BRANCHES), the kernel's print list and, where one is needed, its list of imports ((4), (14)); no tag and main not written ((2), (5)(iv)), so no row in FF_ACTS
                'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(2) "It builds and prints in SIDE-explicit-formula and in no other kernel": the run from source at push-b829-psi's head 4a5ce557, the tag v0.63 of (4)(iv) and main brought forward to it by tools/push_gated.sh; no file of the kernel edited ((14))
                'b855': ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer'),   # ### v1.40.30, (R465)(17)(a) and the author's answer of 2026-12-26T17:10:51Z: in each one commit changing no Lean file, toolchain file, manifest or workflow, and one tag
+               'b870': ('SIDE-explicit-formula',),   # ### v1.40.31, (R480)(15): "for the commits of (4)(c) on the act's branch of SIDE-explicit-formula and for the forward move of its main by (4)(g), and for nothing else in that kernel or in any other": the one workflow file on push-b870-*; no tag
                'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(15) "The one kernel this act writes is SIDE-lv-conservation, on the branch of (2)(fi)": the new file of (3)(e) on push-b841-determination cut from v0.18.0, the print list and, where one is needed, the list of imports ((4)(d)), the tag v0.19.0 of (6)
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
@@ -505,7 +518,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b825': ('SIDE-explicit-formula',),   # ### v1.40.23, (R435)(5): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b832': ('SIDE-explicit-formula',),   # ### v1.40.27, (R442)(4)(iv): "AFTER THE TAG'S PUSH the clone's own main is brought forward by the standing route before the root route is read"
            'b841': ('SIDE-lv-conservation',),   # ### v1.40.29, (R451)(6): "main is moved by fast-forward to the branch's head", the clone's own main following the remote's after that push
-           'b855': ('SIDE-kernel', 'SIDE-grh-transfer')}   # ### v1.40.30, (R465)(17)(a): the two whose main equals the cited tag, main moved by the gated push with the new tag, the clone's own main following the remote's after it
+           'b855': ('SIDE-kernel', 'SIDE-grh-transfer'),   # ### v1.40.30, (R465)(17)(a): the two whose main equals the cited tag, main moved by the gated push with the new tag, the clone's own main following the remote's after it
+           'b870': ('SIDE-explicit-formula',)}   # ### v1.40.31, (R480)(4)(g): "After the push the remote's main is read back and the clone's own main stands at it" -- no tag
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
