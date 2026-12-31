@@ -1,0 +1,312 @@
+{
+ "act": "b869",
+ "at": "2026-12-31T01:33:42Z",
+ "pp_head": "aa690bffc1670abe0bf055bea4732229e38fd984",
+ "part2_sha256": "f6d193ac6981232c21edf15870dc12a4017cdcf9e71758233fd322129c7fadda",
+ "controls": [
+  [
+   "part 2 at its delivered bytes (30859 bytes, sha256 f6d193ac6981232c; wanted 30859, f6d193ac6981232c)",
+   true
+  ],
+  [
+   "part 2 parsed: 1 edition lines, 1 heads, 10 keys, 1 kinds, ids unique within each paper True (an id standing in two papers: none), text outside the keys and heads 0 characters",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key given the first key`s id reads NOT unique within its paper (True)",
+   true
+  ],
+  [
+   "the papers in (4)`s order (part 2`s): the edition lines IN ORDER, the heads IN ORDER",
+   true
+  ],
+  [
+   "each paper`s keys as its edition line counts them (10/10)",
+   true
+  ],
+  [
+   "each source at the papers` HEAD aa690bff at part 2`s size and sha256, no CR, clean in the tree: 1 of 1",
+   true
+  ],
+  [
+   "each edition`s name absent at HEAD and in the tree: 1 of 1",
+   true
+  ],
+  [
+   "each key found once but those returned under (4)(d): returned under (4)(b) none",
+   true
+  ],
+  [
+   "THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: 1 of 1 (carried by (2)(io) or by (4)(e) 0)",
+   true
+  ],
+  [
+   "the files with no version in their names beside the sources (15), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): CLEAN",
+   true
+  ],
+  [
+   "(4)(a): the act`s date by its opening row 2026-12-31 (the host clock`s 2026-12-31), part 2`s version lines 2026-12-31",
+   true
+  ],
+  [
+   "the version keys, 1 of N_VERSION 1: dated 2026-12-31, the new as each edition`s name and above the source`s, the old as the source`s name (OK 1)",
+   true
+  ],
+  [
+   "the author`s identifiers, the account and a host`s address: no count risen from source to edition (5 read, never printed; risen 0)",
+   true
+  ],
+  [
+   "the card`s screens: no edition flags more lines than its source (0/0)",
+   true
+  ],
+  [
+   "PLANTED: one character added to a NEW of the first paper`s first key moves the composition off part 2`s digest (True)",
+   true
+  ],
+  [
+   "PLANTED: the first paper`s second key with its anchor lengthened is returned with count 0 (True)",
+   true
+  ],
+  [
+   "part 2`s keys by group, read from their ids: G 9, V 1 ; part 2`s head: G 9, V 1",
+   true
+  ],
+  [
+   "PLANTED GROUPS: the first key`s id given the letter X reads the groups off part 2`s head (True)",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE between two blank lines takes the blank after it",
+   true
+  ],
+  [
+   "SYNTHETIC: REMOVE-LINE in a run of lines takes its line alone",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a line followed by a blank line goes after a blank line",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER a table row goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-AFTER the last row of a table, a blank line after it, goes straight after it",
+   true
+  ],
+  [
+   "SYNTHETIC: INSERT-BEFORE goes straight before",
+   true
+  ],
+  [
+   "SYNTHETIC: PARAGRAPH-AFTER adds a blank line and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: APPEND-TO-LINE adds a space and NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE with two lines of NEW",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-LINE whose anchor is the opening of one line, its new text that line whole (IB-Q3`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind falls back to a run inside one line",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART across lines",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose new text holds line ends (PS-L13`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: REPLACE-PART whose anchor runs over several lines with a table, its new text the heading after it (group N`s form)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor not in the text is returned with count 0 (count 0, wanted 0)",
+   true
+  ],
+  [
+   "SYNTHETIC: an anchor found more than once is returned with its count (count 3, wanted 3)",
+   true
+  ],
+  [
+   "SYNTHETIC: a line kind opening two lines is returned (count 3, wanted 3)",
+   true
+  ],
+  [
+   "PLANTED VERSION: three parts, the new above the old, dated 2026-12-31, read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a major step in two parts (v3.0 to v4.0) read OK (True)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW dated the day before read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a new version not above the old read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: a NEW not the edition`s name read NOT OK (False)",
+   true
+  ],
+  [
+   "PLANTED VERSION: no version key read NOT OK (False)",
+   true
+  ]
+ ],
+ "papers": [
+  {
+   "source": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md",
+   "edition": "phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_32.md",
+   "keys": 10,
+   "named_keys": 10,
+   "src_bytes": 103850,
+   "src_sha": "b92d23287a5cf36abb01bb7d7bec89101156f15a434632d4758e7fcb07064729",
+   "src_confirmed": true,
+   "src_clean": true,
+   "edition_absent": true,
+   "want_bytes": 124284,
+   "want_sha": "1ffcf23c3bf7b02f6e089683b11962efaac025d159344792c2137552f694b933",
+   "full_bytes": 124284,
+   "full_sha": "1ffcf23c3bf7b02f6e089683b11962efaac025d159344792c2137552f694b933",
+   "full_returned": [],
+   "full_equal": true,
+   "returned_only": null,
+   "comp_bytes": 124284,
+   "comp_sha": "1ffcf23c3bf7b02f6e089683b11962efaac025d159344792c2137552f694b933",
+   "comp_lines": 720,
+   "src_lines": 635,
+   "rows": [
+    {
+     "id": "CT-G1",
+     "kind": "REPLACE-PART",
+     "at": 14,
+     "count": 1,
+     "line": 15,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G2",
+     "kind": "REPLACE-PART",
+     "at": 18,
+     "count": 1,
+     "line": 243,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G3",
+     "kind": "REPLACE-PART",
+     "at": 38,
+     "count": 1,
+     "line": 356,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G4",
+     "kind": "REPLACE-PART",
+     "at": 42,
+     "count": 1,
+     "line": 405,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G5",
+     "kind": "REPLACE-PART",
+     "at": 112,
+     "count": 1,
+     "line": 600,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G6",
+     "kind": "REPLACE-PART",
+     "at": 116,
+     "count": 1,
+     "line": 626,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G7",
+     "kind": "REPLACE-PART",
+     "at": 122,
+     "count": 1,
+     "line": 629,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G8",
+     "kind": "REPLACE-PART",
+     "at": 127,
+     "count": 1,
+     "line": 647,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-G9",
+     "kind": "REPLACE-PART",
+     "at": 132,
+     "count": 1,
+     "line": 687,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    },
+    {
+     "id": "CT-V1",
+     "kind": "REPLACE-PART",
+     "at": 137,
+     "count": 1,
+     "line": 7,
+     "how": "run",
+     "ctx": "",
+     "verdict": "APPLIED"
+    }
+   ],
+   "returned": [],
+   "returned_d": [],
+   "returned_b": [],
+   "ids_src": 0,
+   "ids_comp": 0,
+   "ids_risen": 0,
+   "screens_src": 0,
+   "screens_comp": 0,
+   "version_ok": true,
+   "version_keys": 1,
+   "verdict": "EQUAL",
+   "read_back": true,
+   "source_unchanged": true,
+   "written_at": "2026-12-31T01:33:42Z"
+  }
+ ]
+}
