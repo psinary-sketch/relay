@@ -1,0 +1,40 @@
+b870 -- STEP ZERO, (R480)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (2026-12-31T05:34:23Z)
+
+### written by tools/b870_price.py, committed before its run, from the step rows of b832 and of b810 ((2)(ir), (3)(a), (b)); the parts neither act had by the
+### seat`s estimates, each named; its json data/b870_price.json written by the same run. No dispatch is sent and no module built by this tool.
+
+## THE SPANS READ
+  close832   b832 rows 24 to 27, 13:32:52 to 13:43:45, 0.18 h (21b55a5d to 4ac3b3b8)
+  cmp810     b810 rows 38 to 39, 11:15:13 to 11:17:08, 0.03 h (91e216f3 to 4ff114b1)
+  edit810    b810 rows 15 to 16, 07:15:04 to 07:33:11, 0.30 h (0fa3c8fb to 36284676)
+  ledger810  b810 rows 42 to 44, 11:23:45 to 11:27:53, 0.07 h (20912766 to 5f3457fe)
+  ledger832  b832 rows 22 to 23, 12:56:46 to 12:58:35, 0.03 h (329ad8d7 to 8dccf9ef)
+  move810    b810 rows 39 to 41, 11:17:08 to 11:21:31, 0.07 h (4ff114b1 to 03fe3cbb)
+  rst810     b810 rows 36 to 38, 11:07:57 to 11:15:13, 0.12 h (4c718fb9 to 91e216f3)
+  src832     b832 rows 7 to 19, 09:26:59 to 12:49:14, 3.37 h (9d96e57c to 5317194a)
+  the seat`s estimates: rest_sz 0.40 h ; saves_again 0.10 h ; trial_rst 0.25 h ; trial_src 0.45 h
+
+## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b832`s close and b810`s priced close; the root`s question before the closing page ((14)), its wait apart
+  b832 banked: 0.18 h ; b810 priced: 0.60 h ; THE PRICE 0.60 h
+
+## THE PARTS, IN THE ORDER OF (3)(c)
+  (3)        SZ  STEP ZERO SPENT 1.05 h to this table ; THE REST OF STEP ZERO 0.40 h (the seat`s estimate) | 1.45 h
+  (4)(b)-(d) C1  THE EDIT STATED, THE BRANCH, THE ONE COMMIT, THE DIFFERENCE WHOLE | 0.30 h (b810 0.30)
+  (4)(e)     C1  THE TRIAL, FROM SOURCE AND RESTORED, ON A SMALL TARGET | 0.70 h (the seat`s estimates 0.45 and 0.25)
+  (4)(g)     C2  THE MOVE OF MAIN BY THE ONE FILE, THE FILES DIFFERING FIRST, NO TAG | 0.07 h (b810 0.07)
+  (5)(b)     C2  THE RUN FROM SOURCE AT MAIN THAT SAVES, IN THE BACKGROUND | 3.37 h (b832`s run 198.2 min ; b832`s span 3.37 h ; the larger)
+  (5)(c)(d)  C3  ITS READ AND THE COMPARISON OF THE PRINTS | 0.03 h (b810 0.03)
+  (5)(e)     C3  THE RESTORED RUN, ITS ROW, SEND AND READ | 0.12 h (b810 0.12)
+  (6)        C3  THE LIST OF SAVES READ AGAIN | 0.10 h (the seat`s estimate)
+  (9)        C4  [L1] TO OPEN_TRAILS, read back at the papers` remote | 0.07 h (the larger of b832 0.03 and b810 0.07)
+  (10)(14)   C4  THE CLOSE | 0.60 h
+
+## THE CEILING AND THE HOURS ((R480)(3)(a), (b), (c)): 8 hours of the clock from the opening row, the root`s wait apart, a pause at the author`s word outside it
+  the opening row 31e9c3f0 at 2026-12-31T04:31:17Z ; the 8 hours end at 2026-12-31T12:31:17Z with no pause and the wait apart ; THE HOURS PAUSED TO THIS TABLE 0.00
+  THE SUM: 6.81 h, WITHIN
+  THE CEILING TAKEN: 8.00 h, to 2026-12-31T12:31:17Z
+    THE RUN FROM SOURCE OF (5)(b): priced to begin at hour 2.52, 2026-12-31T07:02:29Z ; TO BE BEGUN BY HOUR 3.00, 2026-12-31T07:31:17Z ((3)(c)) -- INSIDE
+    ITS RETURN: priced at hour 5.89, 2026-12-31T10:24:41Z ; THE HOUR BY WHICH IT MUST RETURN for (5)(c) to (5)(e) to be made at this act: hour 7.08, 2026-12-31T11:36:05Z
+    THE HOUR THE CLOSE MUST BEGIN: hour 7.40, 2026-12-31T11:55:17Z (with no pause and the wait apart; a pause or the wait moves it by its own length)
+
+### ### **THE PRICE: STEP ZERO SPENT 1.05 h ; THE CLOSE 0.60 h, BEGUN BY HOUR 7.40 ; THE RUN FROM SOURCE 3.37 h, BEGUN BY HOUR 3.00 (PRICED AT 2.52), BACK BY HOUR 7.08 ; THE SUM 6.81 h AGAINST 8 h ; THE CEILING 8.00 h ; THE ROOT`S WAIT APART ; PAUSED 0.00 h ; THE DISPATCH CAP 6**
