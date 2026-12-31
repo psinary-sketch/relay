@@ -133,8 +133,11 @@ def soft(name, rx):
 RX_INSIDE = r'### ### \*\*INSIDE AT 2cffb4e9: PAPERS (\d+) ; EQUAL TO THEIR BLOBS AT THE PAPERS` HEAD (\d+) ; THE SOURCE OF PART 2 (EQUAL|NOT EQUAL)\.\*\*'   # ### data/b869_inside.txt
 RX_CARRY = r'(?m)^### ### \*\*.*?\*\*$'
 RX_DRY = r'(?m)^  DRY (tools/b869_[a-z]+\.py): (RUN DRY TO ITS END|NOT TO ITS END[^\n]*|SET AT [^\n]*)$'   # ### data/b869_tools_dry.txt, a row a tool (scratch tooldry869.py)
-RX_HOOK = r'(\d+) OF (\d+) AS WANTED'
-RX_MASK = r'(AS WANTED|NOT AS WANTED)'
+# ### b869 at the close (02:46Z), by the Edit tool: the two needles set at step zero read their banks more than once each (the hook bank's
+# ### "35 OF 35 AS WANTED" stands at :42 and the mask bank's AS WANTED at :9 and :12), so soft() printed NOT YET WRITTEN for banks that stand
+# ### since the opening row (relay dbf3d7bd); each now anchored to its bank's own foot line, found once (data/b869_defects.txt (i))
+RX_HOOK = r'(?m)^### ### \*\*CASES (\d+) ; AS WANTED (\d+) ; REFUSAL KINDS [A-Z,]+ ; ALLOWED CASES \d+ ; ALL AS WANTED (?:True|False)\*\*$'
+RX_MASK = r'(?m)^### ### \*\*THE TWO CONTROLS AND THE STANDING CONTROL: (AS WANTED|NOT AS WANTED) ; PROFILE FORMS IN THIS BANK \d+\.\*\*$'
 
 
 def table_words(name):
