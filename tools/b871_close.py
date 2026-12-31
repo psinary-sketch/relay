@@ -306,8 +306,20 @@ def saves_readings():
 
 
 def decls():
+    """every declaration of the bank's section (i), by its file head and its row '  [n] <keyword> <name> -- :a-:b' (b871 mend after the first dry:
+    the citable items' form alone named 19 names, and a name of the seat's that is no citable item read NOT FOUND)"""
     S = C.rd('b871_statements.txt') if has('b871_statements.txt') else ''
-    return dict((n, (f, ln)) for n, f, ln in re.findall(LL.RX_DECL, S))
+    out = dict((n, (f, ln)) for n, f, ln in re.findall(LL.RX_DECL, S))
+    cur = None
+    for l in S.split('## (i) EVERY DECLARATION', 1)[-1].split(NL) if '## (i) EVERY DECLARATION' in S else []:
+        m = re.match(r'^### (SIDEExplicitFormula/\S+\.lean) -- ', l)
+        if m:
+            cur = m.group(1)
+            continue
+        m = re.match(r'^  \[\d+\] (?:theorem|def|lemma|abbrev|noncomputable def|structure|instance) (\S+) -- :(\d+)-:\d+$', l)
+        if m and cur:
+            out.setdefault(m.group(1), (cur, m.group(2)))
+    return out
 
 
 def closing(mode):
@@ -328,8 +340,9 @@ def closing(mode):
     ask = rw['ask'] if rw else None
     run_to_q = C.hours(OPENING, ask) if ask else C.hours(OPENING, now)
     run_h = C.hours(OPENING, now) - wait / 3600.0
-    added = [x.split() for x in C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b871_close.py').split(NL) if x.strip()]
-    begun = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(added[0][0]))) if added else now   # ### the last commit of this tool, before its run
+    # ### the close begun at the scans of the close, its first run (the time in the scans bank's head), else now (a dry before the close)
+    sch = re.search(r'\((\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ); tools/b871_close.py scans\)', (lines_of(SCANS + '.txt') or [''])[0])
+    begun = sch.group(1) if sch else now
     bad_rows = [(b['repo'], c[:8], s) for b in backs for c, s in b['rows'] if s not in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN')]
     bad_k = [(c[:8], s) for c, s in krows if s == 'NOT AT THE REMOTE']
     reads, sends = dispatches()
@@ -358,7 +371,7 @@ def closing(mode):
              OPENING, CEIL_H, CEIL_END, CLOSE_BY),
          '### this page at %s, hour %.2f of the clock, %.2f with the root`s wait set apart.' % (now, C.hours(OPENING, now), run_h),
          '### THE HOURS ((10)), EACH APART: run to the root`s question %.2f ; paused 0.00 (no pause asked) ; the root`s wait %s ; the close begun at %s (hour %.2f), '
-         'the last commit of this tool before its run.' % (
+         'the scans of the close, its first run.' % (
              run_to_q, ('%.0f s (%.2f h), asked %s, answered %s' % (wait, wait / 3600.0, rw['ask'], rw['end'])) if rw and rw['end'] else 'NOT ANSWERED AT THIS PAGE',
              begun, C.hours(OPENING, begun)),
          '### THE WAITS ON THE RUNS, each from its send to its read row (no opening run from source was sent, so none is set apart by (3)(a)): ' + ' ; '.join(
