@@ -471,8 +471,8 @@ def closing(mode):
           '  THE SEAT`S PRICE FOR A GROUP NOT BUILT: 0.40 h each of (4)(d) and (4)(e), from b871`s groups (a) and (b) at 0.30 to 0.45 h each from commit to read',
           '  THE TOOLS NAMED NOT RUN: ' + NOT_RUN,
           '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
-    summaries = ('the summaries met, each with the two calls that followed it (data/b871_events.txt (10), (17), (18), (24)): :26909 HELD ; :27892 HELD ; '
-                 ':28957 HELD, a row written before the chain read ; :30121 HELD, edits before the chain read (events (24))')
+    summaries = ('the summaries met, each with the two calls that followed it (data/b871_events.txt (10), (17), (18), (24), (25)): :26909 HELD ; :27892 HELD ; '
+                 ':28957 HELD, a row written before the chain read ; :30121 HELD, edits before the chain read (events (24)) ; :30665 HELD')
     papers = ('USED: the ledger line in one papers commit under the record close`s phase, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
     dd = dict(papers=papers, summaries=summaries)
@@ -516,7 +516,7 @@ def closing(mode):
               (run or {}).get('run'), (run or {}).get('verdict'), len(runf['restarts']) if runf else '-', '%.1f' % bmin if bmin is not None else '-', foot('b871_print_comparison.txt')[:200]),
           '  (N9) %s -- the tag %s at the remote %s ; main at the remote %s' % ('HOLDS' if tag_cut and (kr.get('main') or '').startswith(TIP) else 'DOES NOT HOLD', TAG,
                                                                              (kr.get('tag') or 'ABSENT')[:8], (kr.get('main') or 'UNREAD')[:8]),
-          '  (N10) DOES NOT HOLD -- the chain read and the restatement`s Write were the next two calls at :26909 and :27892 ; at :28957 a row was written first (events (18)), and at :30121 '
+          '  (N10) DOES NOT HOLD -- the chain read and the restatement`s Write were the next two calls at :26909, :27892 and :30665 ; at :28957 a row was written first (events (18)), and at :30121 '
           'edits and reads came first (events (24))',
           '  (N11) %s -- the page at hour %.2f of %.0f ; questions but the root`s %d ; commits not at their remote: %s ; kernel commits not under a remote head: %s ; the scans: %s' % (
               'HOLDS' if run_h <= CEIL_H and nq == 0 and not bad_rows and hits_bank and ' HOST FORMS 0 ' in hits_bank[-1] and 'FERRY HITS 0 ' in hits_bank[-1] else 'DOES NOT HOLD',
