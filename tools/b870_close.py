@@ -72,7 +72,7 @@ TOOLS = (   # ### (2)(ir): each tool, the act it comes from, how it was carried,
     ('tools/b870_worklist.py', 'b869', 'the route of the act before', 'data/b870_carry_worklist.txt', 'read by the standing tools'),
     ('tools/b870_address_scan.py', 'b869', 'the route of the act before', 'data/b870_carry_address_scan.txt', 'run at each commit by the one-call tool'),
     ('tools/b870_prepaths.py', 'b869', 'the route of the act before', 'data/b870_carry_prepaths.txt', 'run at step zero'),
-    ('tools/b870_saves.py', 'NEW', 'written under this act`s name by (3)(e)', '-', 'committed at 4e5ec75a before its first run ; GET alone'),
+    ('tools/b870_saves.py', 'no act (THE NEW TOOL)', 'none, written under this act`s name by (3)(e)', 'no carry bank', 'committed at 4e5ec75a before its first run ; GET alone'),
 )
 NOT_RUN = ('the keys tool, the registry tool, the re-pin reader, the builder, the Glossaries, the gate tools, the entry, the tool for ERRATA, the plan, '
            'the table tool, the records tool, the READMEs tool and the levelling route ((2)(ir): "NO TOOL OF A PAPERS ACT IS RUN")')
@@ -238,9 +238,9 @@ def dispatches():
 def kernel_backs():
     steps = C.jl('%s_steps.json' % ACT)['rows']
     kc = [r['commit'] for r in steps if r['repo'] == 'SIDE-explicit-formula']
-    r = subprocess.run(['git', '-C', EF, 'ls-remote', 'origin', 'refs/heads/main', 'refs/heads/%s' % BRANCH, 'refs/tags/%s' % V064], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', EF, 'ls-remote', 'origin', 'refs/heads/main', 'refs/heads/%s' % BRANCH, 'refs/tags/%s^{}' % V064], capture_output=True, text=True)
     rem = dict((l.split()[1], l.split()[0]) for l in (r.stdout or '').split(NL) if len(l.split()) == 2)
-    rm, rb, rt = rem.get('refs/heads/main'), rem.get('refs/heads/%s' % BRANCH), rem.get('refs/tags/%s' % V064)
+    rm, rb, rt = rem.get('refs/heads/main'), rem.get('refs/heads/%s' % BRANCH), rem.get('refs/tags/%s^{}' % V064)   # ### the tag peeled: its commit, not its object
     rows = []
     for c in kc:
         at = [n for n, x in (('main', rm), (BRANCH, rb)) if x and subprocess.run(['git', '-C', EF, 'merge-base', '--is-ancestor', c, x], capture_output=True).returncode == 0]
@@ -397,7 +397,7 @@ def closing(mode):
     for n in sorted(sends):
         s, r = sends[n], reads.get(n)
         G.append('    dispatch %d, %s, licence %s, sent %s at %s, built %s, the restore %s, the save %s: %s' % (
-            n, s['item'], s.get('licence'), s['at'], s.get('at_ref'), (s.get('sha') or '')[:8], s.get('restore'), s.get('save'),
+            n, s['item'], ('data/b870_ferry.txt :%s' % (s.get('licence') or {}).get('line')) if isinstance(s.get('licence'), dict) else s.get('licence'), s['at'], s.get('at_ref'), (s.get('sha') or '')[:8], s.get('restore'), s.get('save'),
             ('run %s, %s, run %s min' % (r['run'], r['verdict'], r.get('run_min'))) if r else 'run %s NOT READ AT THIS PAGE' % s.get('run')))
         if r:
             f = SB.run_facts(int(r['run']), SB.ACT_DIR)
@@ -405,7 +405,8 @@ def closing(mode):
             G.append('      the parts: %s ; chunks %d ; stops %d ; restarts %d ; ended stopped %d ; LOW %s MB ; %s' % (
                 ' | '.join(f['parts']) or 'one part', f['chunks'], len(f['stops']), len(f['restarts']), len(f['ended']), f['low'], (f['completed'] or ['no COMPLETED line'])[-1]))
             G += ['        ' + x for x in f['stops'] + f['restarts']]
-    G += ['  THE FILES DIFFERING BEFORE THE MOVE OF MAIN (data/b870_files_differ.txt): ' + foot('b870_files_differ.txt'),
+    G += ['  THE FILES DIFFERING BEFORE THE MOVE OF MAIN (data/b870_files_differ.txt, its foot its COUNT and VERDICT lines): ' + (
+        ' | '.join(l[3:].strip() for l in lines_of('b870_files_differ.txt') if l.startswith(('## THE COUNT', '## THE VERDICT'))) or 'NOT YET WRITTEN'),
           '  THE MOVE OF MAIN ((4)(g)): ' + (('MADE: ' + foot('b870_main_move.txt')) if has('b870_main_move.txt') else 'NOT MADE'),
           '  THE FILES DIFFERING OF (5)(a) (data/b870_files_since_v063.txt): ' + foot('b870_files_since_v063.txt')]
     G += ['    ' + l.strip() for l in lines_of('b870_files_since_v063.txt') if re.match(r'^  [AMDR] ', l)]
