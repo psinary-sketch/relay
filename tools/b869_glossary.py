@@ -150,7 +150,13 @@ def main(argv):
             unplaced.extend([] if ln else [k['id']])
             if sgl and ln and sgl[0] + 1 <= ln <= sgl[1]:
                 inside += 1
-                nm = [entry(x.strip())[0] for x in k['new'].split('\n') if entry(x.strip())]
+                nm_all = [entry(x.strip())[0] for x in k['new'].split('\n') if entry(x.strip())]
+                # ### b869 mend after its dry of 01:50Z: the new text carries the entry it anchors on (v1.31 :603, The field's functions), which stood
+                # ### in the source's Glossary; an entry written is a name of the new text that the source's Glossary does not hold ((5)(e), one entry)
+                src_names = set(norm(entry(sL[j - 1].strip())[0]) for j in range(sgl[0] + 1, sgl[1] + 1) if entry(sL[j - 1].strip()))
+                nm = [x for x in nm_all if norm(x) not in src_names]
+                carried_ = [x for x in nm_all if norm(x) in src_names]
+                out.append('  CARRIED IN THE KEY`S NEW TEXT, STANDING IN THE SOURCE`S GLOSSARY BEFORE THE KEY (not written by it): %s' % ('; '.join(carried_) or 'none'))
                 once = (etx.count(k['new']) == 1) if k['new'] else True
                 found_once += 1 if once else 0
                 el = (etx[:etx.find(k['new'])].count('\n') + 1) if (k['new'] and k['new'] in etx) else None
