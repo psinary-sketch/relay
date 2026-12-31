@@ -1,0 +1,89 @@
+b870 -- COMPONENT 1, (R480)(4)(b): THE EDIT OF .github/workflows/build-module.yml STATED BEFORE IT IS MADE (scratch wfedit870.py, from the blob at 80f6d356, sha256 86e3100c1a45b549, 454 lines)
+
+THE EDIT, IN ONE PARAGRAPH. The one file of (4)(c) takes a fifth input, save, a choice of off and on with off its default, beside the restore and the planted input, and reaches the job as an environment line in the planted input's form, which gives off where the input is absent; a value other than on or off is refused with the two refusals before it, before any build ([T](1)(i)). The two conditions of the look-up of the key and of the save widen their term inputs.restore == 'on' to the restore on or the save on, the planted input off as before, so that a run with the restore off and the save on, after a build that completed under the hold, looks its key up and saves where the key is not held ([T](1)(ii)); with the restore off the look-up restores nothing. No line of the step that builds under the hold (:176 to :351) changes, so a run with the restore off and the save off is as it was and neither restores nor saves ([T](1)(iii)); with the restore on each step is as it was whatever the save reads, the widened term being true there already ([T](1)(iv)). The sentence at :16 to :17 stands; the head comment gains ten lines that open "From b870", after :43, and no line of it is written again ([T](1)(v)). The print step's test at :395 to :402 becomes a test in the Python the build step already calls (:268): a line is taken where each of its characters is a letter by Unicode's tables (str.isalpha), a digit (str.isdigit), the underscore, the prime or the dot, and refused otherwise, a space within, a control character, a quote mark, a sign of the shell's or of Lean's grammar among the refused; a refused line is written to out/axioms_refused.txt as now; before it reads the list the step tests itself over the three names of print_targets.txt :358, :359 and :2192, to be taken, and five lines to be refused (a space within, a quote mark, a hash sign, a bracket, a semicolon), each verdict a line of out/print_selftest.txt, and where a line to be refused is taken it writes no name and says so ([T](1)(vi)). The record of the cache gains one line for the save input beside the restore's at :142, every line it has kept ([T](1)(vii)). Nothing else changes: the hold of 2,560 MB, the cap of six restarts, the parts of four modules, the runner, the limit of 300 minutes, the permissions, the planted input and each step after the print step ([T](1)(viii)).
+
+## (v) after :43, the head comment
+  AS IT WILL STAND: # From b870 ((R480)(4), [T](1)(i) to (vii)): a fifth input, save, "off" where it is absent. With the restore off and the save on, the build
+  AS IT WILL STAND: # runs from source as above, in its parts, under the same hold, the same cap and the same logger, and after a build that completed under
+  AS IT WILL STAND: # the hold the kernel's build directory is saved to the runner's cache under the key read once above, where that key is not yet held: the
+  AS IT WILL STAND: # look-up of the key and the save run where the restore is on or the save is on, the planted input off. With the restore on every step is
+  AS IT WILL STAND: # as before, whatever the save input reads. A run with the restore off and the save off neither restores nor saves, as before, and a run
+  AS IT WILL STAND: # a tag is cut on carries the restore off and the save off. The cache's record gains the save input's line. The print step takes a line
+  AS IT WILL STAND: # made of letters of any script, digits, the underscore, the prime and the dot, by a test in the Python the build step already calls,
+  AS IT WILL STAND: # which reads a letter by Unicode's own tables whatever the runner's locale, and refuses any other line as before; before it reads the
+  AS IT WILL STAND: # list it tests itself over fixed strings, three names of print_targets.txt to be taken and five lines to be refused, each verdict a line
+  AS IT WILL STAND: # of out/print_selftest.txt; where a line that is to be refused is taken, no name is written to the scratch file and the step says so.
+
+## (i) after :70, the inputs
+  AS IT WILL STAND:       save:
+  AS IT WILL STAND:         description: "on: after a build that completed under the hold, save the kernel's own build directory to the runner's cache where its key is not yet held, with the restore off a run from source that saves; off, its value where absent"
+  AS IT WILL STAND:         required: false
+  AS IT WILL STAND:         type: choice
+  AS IT WILL STAND:         options:
+  AS IT WILL STAND:           - "off"
+  AS IT WILL STAND:           - "on"
+  AS IT WILL STAND:         default: "off"
+
+## (i) after :85, the environment of the job
+  AS IT WILL STAND:       SAVE: ${{ inputs.save || 'off' }}
+
+## (i) after :105, the refusals before any build
+  AS IT WILL STAND:           case "$SAVE" in
+  AS IT WILL STAND:             on|off) ;;
+  AS IT WILL STAND:             *) echo "save refused: $SAVE"; exit 2 ;;
+  AS IT WILL STAND:           esac
+
+## (vii) after :142, the record of the cache
+  AS IT WILL STAND:           echo "save input: $SAVE" >> out/cache_kernel.txt
+
+## (ii) :362, the look-up of the key
+  AS IT STANDS:         if: always() && inputs.restore == 'on' && inputs.planted != 'on' && steps.built.outputs.ok == 'true'
+  AS IT WILL STAND:         if: always() && (inputs.restore == 'on' || inputs.save == 'on') && inputs.planted != 'on' && steps.built.outputs.ok == 'true'
+
+## (ii) :371, the save
+  AS IT STANDS:         if: always() && inputs.restore == 'on' && inputs.planted != 'on' && steps.built.outputs.ok == 'true' && steps.probe.outputs.cache-hit != 'true'
+  AS IT WILL STAND:         if: always() && (inputs.restore == 'on' || inputs.save == 'on') && inputs.planted != 'on' && steps.built.outputs.ok == 'true' && steps.probe.outputs.cache-hit != 'true'
+
+## (vi) :395 to :402, the print step's test
+  AS IT STANDS:           while IFS= read -r n || [ -n "$n" ]; do
+  AS IT STANDS:             n=$(printf '%s' "$n" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  AS IT STANDS:             [ -z "$n" ] && continue
+  AS IT STANDS:             case "$n" in
+  AS IT STANDS:               *[!A-Za-z0-9_.\']*) echo "print target refused: $n" >> out/axioms_refused.txt; continue ;;
+  AS IT STANDS:             esac
+  AS IT STANDS:             echo "#print axioms $n" >> out/Axioms.lean
+  AS IT STANDS:           done < print_targets.txt
+  AS IT WILL STAND:           python3 - > out/print_step_log.txt 2>&1 <<'PRINTS' || echo "the print step's test exited non-zero, see out/print_step_log.txt" >> out/axioms_refused.txt
+  AS IT WILL STAND:           import io
+  AS IT WILL STAND:           def taken(n):
+  AS IT WILL STAND:               return n != '' and all(c.isalpha() or c.isdigit() or c in "_'." for c in n)
+  AS IT WILL STAND:           TAKE = ('SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub', 'SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re', 'SIDEExplicitFormula.Schema.DetectorDrops.γ0')
+  AS IT WILL STAND:           REFUSE = ('Planted.a b', 'Planted.a"b', 'Planted.a#b', 'Planted.a[b]', 'Planted.a;b')
+  AS IT WILL STAND:           st = io.open('out/print_selftest.txt', 'w', encoding='utf-8', newline='\n')
+  AS IT WILL STAND:           wrong = 0
+  AS IT WILL STAND:           for n in TAKE:
+  AS IT WILL STAND:               st.write('to be taken %s: %s\n' % (n, 'TAKEN, AS WANTED' if taken(n) else 'REFUSED, NOT AS WANTED'))
+  AS IT WILL STAND:           for n in REFUSE:
+  AS IT WILL STAND:               wrong += taken(n)
+  AS IT WILL STAND:               st.write('to be refused %r: %s\n' % (n, 'TAKEN, NOT AS WANTED' if taken(n) else 'REFUSED, AS WANTED'))
+  AS IT WILL STAND:           lines = io.open('print_targets.txt', encoding='utf-8', errors='replace').read().replace('\r', '').split('\n')
+  AS IT WILL STAND:           names, refused = [], []
+  AS IT WILL STAND:           for n in lines:
+  AS IT WILL STAND:               n = n.strip()
+  AS IT WILL STAND:               if not n:
+  AS IT WILL STAND:                   continue
+  AS IT WILL STAND:               (names if taken(n) else refused).append(n)
+  AS IT WILL STAND:           with io.open('out/axioms_refused.txt', 'a', encoding='utf-8', newline='\n') as fh:
+  AS IT WILL STAND:               for n in refused:
+  AS IT WILL STAND:                   fh.write('print target refused: %s\n' % n)
+  AS IT WILL STAND:           if wrong:
+  AS IT WILL STAND:               st.write('NO NAME WRITTEN: a line that is to be refused was taken by the test, so no name of the list is written to out/Axioms.lean\n')
+  AS IT WILL STAND:           else:
+  AS IT WILL STAND:               with io.open('out/Axioms.lean', 'a', encoding='utf-8', newline='\n') as fh:
+  AS IT WILL STAND:                   for n in names:
+  AS IT WILL STAND:                       fh.write('#print axioms %s\n' % n)
+  AS IT WILL STAND:           st.write('THE LIST: names taken %d ; refused %d ; written %d\n' % (len(names), len(refused), 0 if wrong else len(names)))
+  AS IT WILL STAND:           st.close()
+  AS IT WILL STAND:           PRINTS
+
+### ### **THE EDIT STATED: 8 PLACES, LINES ADDED 58, REMOVED 10 ; THE BUILD STEP :176 TO :351 UNCHANGED ; THE NEW FILE 502 LINES, sha256 575cf677bb0e34a4.**
