@@ -1,24 +1,30 @@
 # -*- coding: utf-8 -*-
-"""b871_route_check.py -- (R481)(5): THE ROUTE CHECK, by one tool under this act's name, carried from tools/b831_route_check.py and
-committed before its run, which reads the new files and writes one bank, data/b871_route_check.txt.
+"""b871_route_check.py -- (R481)(5)(a): THE ROUTE CHECK, by one tool under this act's name, carried from tools/b831_route_check.py
+(data/b871_carry_route_check.txt) and WRITTEN AGAIN for this act's five readings, committed before its run; it reads the new files and
+writes one bank, data/b871_route_check.txt.
 
-(5) as the ruling gives it: (i) each sum over zeros is over psiConfig, and no statement has a term at 0 or 1; (ii) for [T](3), the family's
-famZq_explicitFormula at the control is cited in the file's head; (iii) for [T](4), the statement's hypotheses printed.
-
-THE READING (b831's, unchanged in kind). Each new file of tools/b871_worklist.py NEW_LEAN_FILES is read at a named commit of the kernel's
-branch (git show <sha>:<path>, read only); a file not standing at that commit is printed NOT AT THIS COMMIT. Comments are blanked before the
-code is read. THE HYPOTHESES of a theorem are its binder groups between its name and the colon of its statement at bracket depth 0.
-THE STATEMENT of a theorem is its text from `theorem` to the first `:=`, whitespace collapsed.
-(i)(a) A SUM OVER ZEROS in a statement is an occurrence of `famZeroSide (`, `∑' ρ` or `∑ ρ ∈`; the statement reads YES where it names
-`psiConfig`. (i)(b) A TERM AT 0 OR 1 in a statement is an occurrence of `poleTerm`, `Hfn k 0`, `Hfn k 1`, `famHfn_zero_eq` or
-`famHfn_one_eq`; every hit is printed. The one statement the ruling names beside the criterion, the field's side (`field23_psi_sides`,
-(R481)(4)(d) "the arithmetic sides at the field ... and this one"), carries the field's pole term by the ruling's own word and is printed
-apart; the verdict of (i)(b) is over every other statement.
-(ii) Formula.lean's head (its first block comment) names `famZq_explicitFormula`. (iii) psi_criterion's binder groups and statement.
-
-THE CONTROL, run before every reading and printed: a synthetic file whose one theorem sums over another configuration with a pole term must
-read NO at (i)(a) and one hit at (i)(b), and the same with psiConfig and no pole term YES and none; a head without the citation must read NO.
-A control NOT AS WANTED stops the run with nothing written.
+(5)(a) as the ruling gives it: for each new theorem, its name, its file and line and its hypotheses as the file binds them, each printed;
+and, of the new files together, five readings:
+  (R1) WHETHER THE CRITERION of [T](2)(iv) (`three_criterion`) or the statement beside the control of [T](2)(v) (`three_beside_control`)
+       binds a hypothesis or an edge: YES with the line, or NO.
+  (R2) WHETHER THE PRODUCT LEMMA of [T](1)(v) (`famJoin_productLemma`) binds a hypothesis other than its two configurations and a count
+       for each (a binder of type FamConfig, a real constant, or famHCount of one of them): YES with the line, or NO.
+  (R3) WHETHER THE CONTROL'S VERDICT IS CALLED BY NAME, `fam_criterion_control` or `controlFailureExists`, in the code of a proof (comments
+       blanked), and proved a second time nowhere (no new theorem's statement holds the control's inequality with no such call in its
+       proof): YES with the line, or NO.
+  (R4) WHETHER ANY NEW STATEMENT ASSERTS THAT A ZERO EXISTS of psiLam, of zeta or of a Dirichlet L-function: a statement with `∃` that
+       names psiLam, riemannZeta, LFunction or a configuration of them (field23Config, zetaWeilConfig, chiWeilConfig, psiConfig,
+       threeConfig): YES with the line, or NO.
+  (R5) WHETHER THE FILE OF (4)(d) HOLDS A NUMERAL OF THE BOX: the numerals of the corners' definitions in Schema/ZQ/OffZero/Box.lean are
+       read at the same commit inside this tool and never printed; the file of (4)(d), comments included, is searched for each:
+       YES with the line and the numeral not printed, or NO; the file not at the commit: NOT AT THIS COMMIT.
+THE READING (b831's helpers, unchanged): each new file of tools/b871_worklist.py NEW_LEAN_FILES is read at a named commit of the kernel's
+branch (git show <sha>:<path>, read only); comments are blanked before the code is read; the hypotheses of a theorem are its binder groups
+between its name and the colon of its statement at bracket depth 0; its statement is its text from `theorem` to the first `:=`.
+THE CONTROLS, run before every reading and printed, each planted: a criterion with a hypothesis reads YES and one with none NO (R1); a
+product lemma with a further hypothesis reads YES and one with two configurations and two counts NO (R2); a proof calling the verdict by
+name reads YES and one with the name in a comment alone NO (R3); a statement `∃ s, psiLam s = 0` reads YES and one with no `∃` NO (R4);
+a planted numeral of a planted box found and a file with none clean (R5). A control NOT AS WANTED stops the run with nothing written.
 
   python -X utf8 -u tools/b871_route_check.py dry <sha>     prints the bank, writes nothing
   python -X utf8 -u tools/b871_route_check.py write <sha>   writes data/b871_route_check.txt (whole, by a scratch name moved over it)
@@ -37,99 +43,147 @@ from b831_route_check import strip_comments, theorems, statement   # noqa: E402
 
 EF = 'D:/SIDE-explicit-formula'
 FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]
+BOX = 'SIDEExplicitFormula/Schema/ZQ/OffZero/Box.lean'
+BOXFILE = 'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean'
 OUT = os.path.join(D, 'b871_route_check.txt')
-SUMS = ("famZeroSide (", "∑' ρ", "∑ ρ ∈")
-POLES = ('poleTerm', 'Hfn k 0', 'Hfn k 1', 'famHfn_zero_eq', 'famHfn_one_eq')
-APART = ('field23_psi_sides',)
+CRIT = ('three_criterion', 'three_beside_control')
+PROD = 'famJoin_productLemma'
+VERDICT = ('fam_criterion_control', 'controlFailureExists')
+ZERO_OF = ('psiLam', 'riemannZeta', 'LFunction', 'field23Config', 'zetaWeilConfig', 'chiWeilConfig', 'psiConfig', 'threeConfig')
+CORNERS = ('x0', 'x1', 'y0', 'y1')
+
+
+def prod_extra(groups):
+    """The binder groups of the product lemma other than configurations, real constants and a count of one of them."""
+    out = []
+    for g in groups:
+        body = g.strip()[1:-1]
+        if ':' not in body:
+            out.append(g)
+            continue
+        ty = body.split(':', 1)[1].strip()
+        if ty in ('FamConfig', 'ℝ') or re.fullmatch(r'famHCount \S+ \S+', ty):
+            continue
+        out.append(g)
+    return out
+
+
+def calls(code, names):
+    """[(line, name)] for each name in the code (comments blanked) outside a statement: on a line after a `:=` or `by`."""
+    hits = []
+    for i, l in enumerate(code.split('\n'), 1):
+        for n in names:
+            if re.search(r'(?<![\w.])(?:[\w.]*\.)?%s(?![\w])' % re.escape(n), l) and not re.match(r'\s*theorem\s', l):
+                hits.append((i, n))
+    return hits
+
+
+def zero_exists(st):
+    return '∃' in st and any(re.search(r'(?<![\w])%s(?![\w])' % z, st) for z in ZERO_OF)
+
+
+def box_numerals(box_text):
+    """The numerals of the corners' definitions, read and never printed."""
+    nums = set()
+    for l in strip_comments(box_text).split('\n'):
+        if re.match(r'\s*(noncomputable\s+)?def\s+(%s)\b' % '|'.join(CORNERS), l):
+            for m in re.findall(r'\d+(?:\.\d+)?', l.split(':=', 1)[-1] if ':=' in l else l):
+                nums.add(m)
+    return nums
+
+
+def box_hits(text, nums):
+    """[(line)] where a numeral of the box stands in the file, comments included; the numeral not returned."""
+    hits = []
+    for i, l in enumerate(text.split('\n'), 1):
+        toks = set(re.findall(r'\d+(?:\.\d+)?', l))
+        if toks & nums:
+            hits.append(i)
+    return hits
 
 
 def read_file(text):
-    """[(name, line, groups, statement, sums YES/NO/None, pole hits)] for each theorem of the code."""
     code = strip_comments(text)
-    res = []
-    for name, line, groups in theorems(text):
-        st = statement(code, name)
-        has_sum = any(s in st for s in SUMS)
-        res.append((name, line, groups, st, (('YES' if 'psiConfig' in st else 'NO') if has_sum else None),
-                    [p for p in POLES if p in st]))
-    return res
-
-
-def head(text):
-    m = re.match(r'\s*/-(.*?)-/', text, re.S)
-    return m.group(1) if m else ''
-
-
-CONTROL_BAD = '''theorem ctl_bad (k : ℝ → ℂ) : famZeroSide (otherConfig hE) k = poleTerm k := by
-  rfl
-'''
-CONTROL_GOOD = '''-- poleTerm in a comment alone
-theorem ctl_good (k : ℝ → ℂ) : famZeroSide (psiConfig hE) k = 0 := by
-  rfl
-'''
+    return code, [(name, line, groups, statement(code, name)) for name, line, groups in theorems(text)]
 
 
 def control():
-    b, g = read_file(CONTROL_BAD), read_file(CONTROL_GOOD)
-    h0 = 'famZq_explicitFormula' in head('/- a head with no citation -/\ntheorem x : True := trivial\n')
-    h1 = 'famZq_explicitFormula' in head('/- cites famZq_explicitFormula -/\n')
-    ok = (len(b) == 1 and b[0][4] == 'NO' and b[0][5] == ['poleTerm'] and len(g) == 1 and g[0][4] == 'YES' and g[0][5] == []
-          and not h0 and h1)
-    return ok, ('THE CONTROL: another configuration with a pole term read sums %s, poles %r (want NO, [poleTerm]) ; psiConfig with the '
-                'pole in a comment read sums %s, poles %r (want YES, []) ; a head without the citation %s, with it %s (want NO, YES) -- %s') % (
-        b[0][4] if b else None, b[0][5] if b else None, g[0][4] if g else None, g[0][5] if g else None,
-        'YES' if h0 else 'NO', 'YES' if h1 else 'NO', 'AS WANTED' if ok else 'NOT AS WANTED')
+    rows = []
+    _c, a = read_file('theorem three_criterion (h : True) : True := trivial\n')
+    _c, b = read_file('theorem three_criterion : True := trivial\n')
+    rows.append(('(R1) a criterion with a hypothesis read YES, one with none NO', bool(a and a[0][2]) and bool(b) and not b[0][2]))
+    _c, c = read_file('theorem famJoin_productLemma {Z₁ Z₂ : FamConfig} {A₁ A₂ : ℝ} (h₁ : famHCount Z₁ A₁) (h₂ : famHCount Z₂ A₂) (hx : RiemannHypothesis) : True := trivial\n')
+    _c, d = read_file('theorem famJoin_productLemma {Z₁ Z₂ : FamConfig} {A₁ A₂ : ℝ} (h₁ : famHCount Z₁ A₁) (h₂ : famHCount Z₂ A₂) : True := trivial\n')
+    rows.append(('(R2) a product lemma with a further hypothesis read YES, one with two configurations and two counts NO',
+                 bool(c) and len(prod_extra(c[0][2])) == 1 and bool(d) and prod_extra(d[0][2]) == []))
+    e_code, _e = read_file('theorem t : True := by\n  exact fam_criterion_control\n')
+    f_code, _f = read_file('-- fam_criterion_control in a comment alone\ntheorem t : True := trivial\n')
+    rows.append(('(R3) a proof calling the verdict by name read YES, the name in a comment alone NO', bool(calls(e_code, VERDICT)) and not calls(f_code, VERDICT)))
+    _c, g = read_file('theorem t : ∃ s : ℂ, psiLam s = 0 := sorry\n')
+    _c, h = read_file('theorem t {s : ℂ} (hs : psiLam s = 0) : 2 ≤ 2 := le_rfl\n')
+    rows.append(('(R4) a statement that a zero of psiLam exists read YES, one with no ∃ NO', bool(g) and zero_exists(g[0][3]) and bool(h) and not zero_exists(h[0][3])))
+    pn = box_numerals('def x0 : ℝ := 7 / 9\ndef y1 : ℝ := 31\n')
+    rows.append(('(R5) a planted box`s numerals found in a planted file, a file with none clean (the numerals not printed)',
+                 bool(pn) and box_hits('theorem t : (1 / 2 : ℝ) < 7 / 9 := by norm_num\n', pn) == [1] and box_hits('theorem t : (1 / 2 : ℝ) < x0 := by norm_num [x0]\n', pn) == []))
+    ok = all(r[1] for r in rows)
+    return ok, ['  %s: %s' % (r[0], 'AS WANTED' if r[1] else 'NOT AS WANTED') for r in rows]
 
 
 def show(sha, path):
     r = subprocess.run(['git', '-C', EF, 'show', '%s:%s' % (sha, path)], capture_output=True, text=True, encoding='utf-8')
-    if r.returncode != 0:
-        return None
-    return r.stdout
+    return r.stdout if r.returncode == 0 else None
 
 
 def bank(sha):
     ok, cl = control()
-    L = ['b871 -- THE ROUTE CHECK, (R481)(5), by tools/b871_route_check.py at SIDE-explicit-formula %s (the branch push-b829-psi)' % sha[:8], '',
-         '## ' + cl]
+    L = ['b871 -- THE ROUTE CHECK, (R481)(5)(a), by tools/b871_route_check.py at SIDE-explicit-formula %s (the branch push-b871-three)' % sha[:8], '',
+         '### read only, by git show at the commit; comments blanked before the code is read; no numeral of Schema/ZQ/OffZero/ printed ((15)).', '',
+         '## THE CONTROLS'] + cl
     if not ok:
         return ok, L
-    n_th, sums_yes, sums_no, poles, apart, absent, cite, crit = 0, 0, [], [], [], [], None, None
+    n_th, absent = 0, []
+    r1, r2, r3, r4, r5 = [], None, [], [], None
+    crit_seen, prod_seen = [], False
     for p in FILES:
         text = show(sha, p)
         if text is None:
             absent.append(p)
             L += ['', '## %s -- NOT AT THIS COMMIT' % p]
             continue
-        rows = read_file(text)
+        code, rows = read_file(text)
         n_th += len(rows)
         L += ['', '## %s -- %d lines, %d theorems' % (p, text.count('\n'), len(rows))]
-        for name, line, groups, st, s, ph in rows:
+        for name, line, groups, st in rows:
             L.append('  %s  :%d  hypotheses %s' % (name, line, ' '.join(groups) if groups else '(none)'))
-            if s is not None:
-                L.append('      a sum over zeros in the statement, over psiConfig: %s' % s)
-                if s == 'YES':
-                    sums_yes += 1
-                else:
-                    sums_no.append(name)
-            if ph:
-                L.append('      a term at 0 or 1 in the statement: %s%s' % (', '.join(ph), ' (APART: the field`s side, by the ruling`s word)' if name in APART else ''))
-                (apart if name in APART else poles).append(name)
-            if name == 'psi_criterion':
-                crit = (groups, st)
-        if p.endswith('/Formula.lean'):
-            cite = 'famZq_explicitFormula' in head(text)
-    L += ['', '## (i)(a) THE SUMS OVER ZEROS: statements with one %d ; over psiConfig %d ; not over psiConfig %d %s' % (
-        sums_yes + len(sums_no), sums_yes, len(sums_no), ', '.join(sums_no)),
-          '## (i)(b) A TERM AT 0 OR 1 IN A STATEMENT: %d %s ; printed apart (the field`s side) %d %s' % (
-        len(poles), ', '.join(poles), len(apart), ', '.join(apart)),
-          '## (ii) Formula.lean`s head cites famZq_explicitFormula: %s' % ('NOT AT THIS COMMIT' if cite is None else ('YES' if cite else 'NO')),
-          '## (iii) psi_criterion: %s' % ('NOT AT THIS COMMIT' if crit is None else 'hypotheses %s ; statement %s' % (
-              ' '.join(crit[0]) if crit[0] else '(none)', crit[1]))]
-    L += ['', '### THE ROUTE CHECK: theorems %d in %d files (%d not at this commit) ; sums over psiConfig %s ; a term at 0 or 1 %s ; the citation %s ; the criterion`s hypotheses %s' % (
-        n_th, len(FILES) - len(absent), len(absent), 'YES' if not sums_no and sums_yes else 'NO', 'NONE' if not poles else 'PRESENT',
-        'NOT AT THIS COMMIT' if cite is None else ('YES' if cite else 'NO'),
-        'NOT AT THIS COMMIT' if crit is None else ('NONE' if not crit[0] else 'PRINTED'))]
+            if name in CRIT:
+                crit_seen.append(name)
+                if groups:
+                    r1.append('%s :%d' % (name, line))
+            if name == PROD:
+                prod_seen = True
+                ex = prod_extra(groups)
+                r2 = ['%s :%d %s' % (name, line, g) for g in ex]
+            if zero_exists(st):
+                r4.append('%s :%d' % (name, line))
+        r3 += ['%s :%d %s' % (p.rsplit('/', 1)[-1], i, n) for i, n in calls(code, VERDICT)]
+        if p == BOXFILE:
+            bt = show(sha, BOX)
+            nums = box_numerals(bt) if bt else set()
+            r5 = ('THE BOX NOT READ' if not nums else ['%s :%d (the numeral not printed)' % (p.rsplit('/', 1)[-1], i) for i in box_hits(text, nums)])
+    L += ['',
+          '## (R1) THE CRITERION OR THE STATEMENT BESIDE THE CONTROL BINDS A HYPOTHESIS OR AN EDGE: %s ; read %s' % (
+              ('YES ' + ', '.join(r1)) if r1 else 'NO', ', '.join(crit_seen) or 'NONE AT THIS COMMIT'),
+          '## (R2) THE PRODUCT LEMMA BINDS A HYPOTHESIS BEYOND ITS TWO CONFIGURATIONS AND A COUNT FOR EACH: %s' % (
+              'NOT AT THIS COMMIT' if not prod_seen else (('YES ' + ' ; '.join(r2)) if r2 else 'NO')),
+          '## (R3) THE CONTROL`S VERDICT CALLED BY NAME, PROVED A SECOND TIME NOWHERE: %s' % (('YES ' + ', '.join(r3)) if r3 else 'NO'),
+          '## (R4) A NEW STATEMENT ASSERTS THAT A ZERO EXISTS OF psiLam, OF zeta OR OF A DIRICHLET L-FUNCTION: %s' % (('YES ' + ', '.join(r4)) if r4 else 'NO'),
+          '## (R5) THE FILE OF (4)(d) HOLDS A NUMERAL OF THE BOX: %s' % (
+              'NOT AT THIS COMMIT' if r5 is None else (r5 if isinstance(r5, str) else (('YES ' + ', '.join(r5)) if r5 else 'NO')))]
+    want = (not r1 and crit_seen, prod_seen and not r2, bool(r3), not r4, r5 is None or r5 == [])
+    L += ['', '### ### **THE ROUTE CHECK: theorems %d in %d files (%d not at this commit) ; (R1) %s ; (R2) %s ; (R3) %s ; (R4) %s ; (R5) %s ; AS THE EXPECTATIONS NAME (N5): %s.**' % (
+        n_th, len(FILES) - len(absent), len(absent), 'YES' if r1 else 'NO', 'NOT AT THIS COMMIT' if not prod_seen else ('YES' if r2 else 'NO'),
+        'YES' if r3 else 'NO', 'YES' if r4 else 'NO', 'NOT AT THIS COMMIT' if r5 is None else ('YES' if r5 else 'NO'),
+        'YES' if all(bool(w) for w in want) else 'NO')]
     return ok, L
 
 
