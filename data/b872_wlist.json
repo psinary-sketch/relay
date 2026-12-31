@@ -1,0 +1,123 @@
+{
+ "act": "b872",
+ "at": "2026-12-31T22:53:53Z",
+ "source": "kinds",
+ "patterns": [
+  "relay/data/b872_*",
+  "relay/tools/b872_*",
+  "relay/tools/acts/b872.py",
+  "relay/tools/standing/*",
+  "relay/data/act_current.json",
+  "relay/data/act_roots.txt",
+  "relay/data/b675_corrigenda.txt",
+  "relay/data/b872_rules.txt",
+  "relay/tools/mirror_prevbuild.json",
+  "relay/data/b871_*_push_out.txt",
+  "PLACE-papers/FINDINGS.md",
+  "PLACE-papers/OPEN_TRAILS.md",
+  "relay/data/b872_saves.txt",
+  "relay/data/b872_author_answers.txt",
+  "relay/data/b872_author_answers.json",
+  "relay/data/b872_answer_check.txt",
+  "relay/data/b872_author_words.txt",
+  "relay/data/b872_author_words_preseal.txt",
+  "relay/data/b872_address_scan_postlock.txt",
+  "relay/data/b872_address_scan_commits.txt",
+  "relay/data/b872_events_postseal.txt",
+  "relay/data/b871_relay_push-b871-preroot_push_out.txt",
+  "relay/data/b871_hook_refusals.txt",
+  "relay/data/b871_address_scan_commits.txt",
+  "relay/data/b871_hook_control.txt",
+  "relay/data/b871_table.txt",
+  "relay/data/b871_steps.json",
+  "relay/data/b873_address_scan_commits.txt",
+  "relay/tools/standing/commit.py",
+  "relay/tools/standing/VERSION",
+  "SIDE-explicit-formula/SIDEExplicitFormula/",
+  "SIDE-explicit-formula/print_targets.txt",
+  "SIDE-explicit-formula/SIDEExplicitFormula.lean",
+  "SIDE-explicit-formula/refs/tags/v0.66"
+ ],
+ "sources": {
+  "data/b872_ferry.txt": "7302b6a3227e66b3dd059a1bb92b95da40dcdb96e193297be7829086d5c7dc3f",
+  "data/b872_amendments.json": "ABSENT",
+  "tools/b872_worklist.py#PP_EDITED": "5cc0375b84c08f7dff0a1d56b96bcab6fa6b2cf5dfc36911d8c95794290c08ac",
+  "data/b872_face.txt": "ABSENT",
+  "tools/b872_face_blocks.txt": "ABSENT",
+  "tools/b872_worklist.py#W_WORDS": "de065ad7432e7fbcd8291915d21fe013dcc2bfcde88b03654e246ca8bc7bd29e"
+ },
+ "word_rows": [
+  {
+   "pattern": "relay/data/b871_relay_push-b871-preroot_push_out.txt",
+   "clause": "(R482)(1): b871`s relay push capture, its last push at its close (12e3b0d0), riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b871_hook_refusals.txt",
+   "clause": "(R482)(1): b871`s hook refusals, any written after its page riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b871_address_scan_commits.txt",
+   "clause": "(R482)(1): b871`s address-scan bank, its appends after its last commit riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b871_hook_control.txt",
+   "clause": "(R482)(1), (3)(f): b871`s hook control bank, named for a rewrite by this act`s step-zero control, riding with the opening row"
+  },
+  {
+   "pattern": "relay/data/b871_table.txt",
+   "clause": "(R482)(1): b871`s table reader yield (tools/b871_table.py run at 21:06:04Z), read by b871`s close scans at 0 hits (data/b871_close_scans.txt :77) and never staged, taken with this act`s opening row as a leftover, an event of this act"
+  },
+  {
+   "pattern": "relay/data/b871_steps.json",
+   "clause": "(R482)(1): b871`s step rows; a leftover step row committed in the form that stages the step bank alone"
+  },
+  {
+   "pattern": "relay/data/b872_address_scan_commits.txt",
+   "clause": "(R482)(1): data/b872_address_scan_commits.txt, begun by b871`s closing route and by the commits of b871`s close, appended by this act`s commits"
+  },
+  {
+   "pattern": "relay/data/b873_address_scan_commits.txt",
+   "clause": "(R482)(2): the next act`s address-scan bank, begun by this act`s closing route (the one-call tool`s scan after the closing commit, b764 [K19])"
+  },
+  {
+   "pattern": "relay/tools/acts/b872.py",
+   "clause": "(R482)(2): tools/acts/b872.py, the act`s module, written from (R482)`s block by tools/standing/actfile.py new, G-ACTROOT-BANKED`s list naming this act`s own banks and no bank not yet written"
+  },
+  {
+   "pattern": "relay/data/act_current.json",
+   "clause": "(R482)(3): data/act_current.json, from which the standing tools read the act"
+  },
+  {
+   "pattern": "relay/data/b675_corrigenda.txt",
+   "clause": "(R482)(1): the corrigenda bank, one row for b872 appended (shared, additive)"
+  },
+  {
+   "pattern": "relay/tools/standing/commit.py",
+   "clause": "(R482)(2): the kernel route for b872, SIDE-explicit-formula alone in KERNEL_ACTS and FF_ACTS, with the allowance of the control that refuses an edit of a file standing at a tag, by a standing commit of its own with VERSION, its control planted before any kernel write"
+  },
+  {
+   "pattern": "relay/tools/standing/VERSION",
+   "clause": "(R482)(2): the standing version moved by the kernel route`s commit"
+  },
+  {
+   "pattern": "PLACE-papers/OPEN_TRAILS.md",
+   "clause": "(R482)(9): this act`s [L1], appended after the read of (6)(b), read back at the papers` remote; no dated line rewritten"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/SIDEExplicitFormula/",
+   "clause": "(R482)(3)(g), (4): the new Lean files of the list of (3)(g) alone, each group its own commit on the act`s branch cut from 48e0b264; no file standing at v0.65 edited"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/print_targets.txt",
+   "clause": "(R482)(2), (4)(f): the print list, each new theorem a line of it, added in its group`s commit"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/SIDEExplicitFormula.lean",
+   "clause": "(R482)(2): the list of imports, where the seat finds a line of it is needed"
+  },
+  {
+   "pattern": "SIDE-explicit-formula/refs/tags/v0.66",
+   "clause": "(R482)(5)(f), [W59]: the tag v0.66 at the commit of the run of (5)(c), on the author`s word, and main brought forward to it; no other tag"
+  }
+ ]
+}
