@@ -1,0 +1,150 @@
+b869 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b867_ledgerlines.py -> tools/b869_ledgerlines.py (2026-12-31T00:33:51Z)
+
+### the substitution alone (b867 -> b869, b866 -> b867, R477 -> R479, R476 -> R477); 269 lines, 53 changed
+### SHIFTED PAST WHAT EXISTS: :1 b869_ledgerlines; :16 b869_ledgerlines; :247 b869_ledgerlines
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b867_ledgerlines.py
+  +++ tools/b869_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b867_ledgerlines.py -- b867, (R477)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  +"""tools/b869_ledgerlines.py -- b869, (R479)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md.
+  @@ -3,2 +3,2 @@
+  -b867's own: carried from tools/b866_ledgerlines.py by the standing carry (data/b867_carry_ledgerlines.txt) and set at step zero
+  -((R477)(2)(if)) to this act: (R477)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  +b869's own: carried from tools/b867_ledgerlines.py by the standing carry (data/b869_carry_ledgerlines.txt) and set at step zero
+  +((R479)(2)(if)) to this act: (R479)(9) gives [L1] of block [L] to OPEN_TRAILS, one line, and no dated note. Its form is kept -- the line
+  @@ -7,1 +7,1 @@
+  -at -23 (data/b867_control_field.txt), the four fields (data/b867_fields.txt) and the score (data/b867_scores.txt), each by its foot.
+  +at -23 (data/b869_control_field.txt), the four fields (data/b869_fields.txt) and the score (data/b869_scores.txt), each by its foot.
+  @@ -10,2 +10,2 @@
+  -SEEN_ROW), and tools/b867_members.py writes each bank's foot from them by import, so that the form the needle reads is the form the tool
+  -writes ((R477)(2)(if)); the control `own dry` composes each foot from its form with planted figures and reads it back by its needle,
+  +SEEN_ROW), and tools/b869_members.py writes each bank's foot from them by import, so that the form the needle reads is the form the tool
+  +writes ((R479)(2)(if)); the control `own dry` composes each foot from its form with planted figures and reads it back by its needle,
+  @@ -14,1 +14,1 @@
+  -  own  (R477)(9): [L1] of data/b867_texts.txt (:11) with its figures; banks data/b867_ledgerlines.txt and .json.
+  +  own  (R479)(9): [L1] of data/b869_texts.txt (:11) with its figures; banks data/b869_ledgerlines.txt and .json.
+  @@ -16,1 +16,1 @@
+  -  python -X utf8 -I -u tools/b867_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b869_ledgerlines.py own dry|write
+  @@ -40,3 +40,3 @@
+  -OT_END = 21078   # ### b867 component 6: OPEN_TRAILS ends with b866's [L1] at :21078 (read at the papers' HEAD 416d5275)
+  -OT_LAST = "[L1] THE LEAST NEGATIVE COEFFICIENT OF −F′/F ACROSS THE MEMBERS OF THE FAMILY zeta_K + t L(s, psi)"   # ### b866's [L1]
+  -TEXTS_SHA = '4f62fd60'   # ### b867's texts (data/b867_texts.txt, 33468 bytes)
+  +OT_END = 21078   # ### b869 component 6: OPEN_TRAILS ends with b867's [L1] at :21078 (read at the papers' HEAD 416d5275)
+  +OT_LAST = "[L1] THE LEAST NEGATIVE COEFFICIENT OF −F′/F ACROSS THE MEMBERS OF THE FAMILY zeta_K + t L(s, psi)"   # ### b867's [L1]
+  +TEXTS_SHA = '4f62fd60'   # ### b869's texts (data/b869_texts.txt, 33468 bytes)
+  @@ -44,1 +44,1 @@
+  -CLAUSE = 'Entered under `(R477)`(9).'
+  +CLAUSE = 'Entered under `(R479)`(9).'
+  @@ -48,1 +48,1 @@
+  -# ### THE FEET, written by tools/b867_members.py from these forms ((R477)(17)(a) to (f)); an index, a count, a list of indices, a word;
+  +# ### THE FEET, written by tools/b869_members.py from these forms ((R479)(17)(a) to (f)); an index, a count, a list of indices, a word;
+  @@ -61,1 +61,1 @@
+  -# ### b867 component 5: the table reader`s foot of (R477)(17), b865`s form (tools/b865_ledgerlines.py :56, :63), beside b864`s table as (17) orders
+  +# ### b869 component 5: the table reader`s foot of (R479)(17), b865`s form (tools/b865_ledgerlines.py :56, :63), beside b864`s table as (17) orders
+  @@ -89,1 +89,1 @@
+  -    import b867_worklist as K
+  +    import b869_worklist as K
+  @@ -135,3 +135,3 @@
+  -    cf = one('b867_control_field.txt', RX_CONTROL, 'the control field, (17)(d)')
+  -    fs = [one('b867_fields.txt', rx_field(d), 'the field at %d, (17)(e)' % d) for d in FIELDS]
+  -    sc = one('b867_scores.txt', RX_SCORE, 'the score, (17)(f)')
+  +    cf = one('b869_control_field.txt', RX_CONTROL, 'the control field, (17)(d)')
+  +    fs = [one('b869_fields.txt', rx_field(d), 'the field at %d, (17)(e)' % d) for d in FIELDS]
+  +    sc = one('b869_scores.txt', RX_SCORE, 'the score, (17)(f)')
+  @@ -142,2 +142,2 @@
+  -    """b867's [L1]: the texts' line :10 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
+  -    ((R477)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Set at component 6
+  +    """b869's [L1]: the texts' line :10 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
+  +    ((R479)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Set at component 6
+  @@ -146,1 +146,1 @@
+  -    TXB = rd('b867_texts.txt')
+  +    TXB = rd('b869_texts.txt')
+  @@ -148,1 +148,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b867`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b869`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -150,1 +150,1 @@
+  -         'b867`s block [L] at :9 to :11, [L1] at :10')
+  +         'b869`s block [L] at :9 to :11, [L1] at :10')
+  @@ -157,7 +157,7 @@
+  -    po = one('b867_poly.txt', r'THE POLYNOMIALS OF \(5\)\(d\): (\d+) PATTERNS ; SAME (\d+) ; DIFFERS (\d+)', 'the polynomials, (5)(d)')
+  -    se = one('b867_sentences.txt', r'KEYS OF GROUP F IN THE ONE EDITION (\d+) ; SAME (\d+) ; DIFFERS (\d+)', 'the sentences, (5)(d)')
+  -    ga = one('b867_gate_read_OPP.txt', r'Hypothesis: ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the gate read, (6)')
+  -    sa = one('b867_safe.txt', r'### THE COMMIT: ([0-9a-f]{8}) on push-b867-safe', 'the entry, (6)(d)')
+  -    er = one('b867_errata.txt', r'ERRATA\.md :(\d+) TO :\d+ ; READ BACK EQUAL', 'the ERRATA line, (9)')
+  -    sr = one('b867_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED \d+ \([^)]*\) ; ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the search, (7)')
+  -    tb = one('b867_deposited_beside_inside.txt', r'THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+)', 'the table, (17)')
+  +    po = one('b869_poly.txt', r'THE POLYNOMIALS OF \(5\)\(d\): (\d+) PATTERNS ; SAME (\d+) ; DIFFERS (\d+)', 'the polynomials, (5)(d)')
+  +    se = one('b869_sentences.txt', r'KEYS OF GROUP F IN THE ONE EDITION (\d+) ; SAME (\d+) ; DIFFERS (\d+)', 'the sentences, (5)(d)')
+  +    ga = one('b869_gate_read_OPP.txt', r'Hypothesis: ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the gate read, (6)')
+  +    sa = one('b869_safe.txt', r'### THE COMMIT: ([0-9a-f]{8}) on push-b869-safe', 'the entry, (6)(d)')
+  +    er = one('b869_errata.txt', r'ERRATA\.md :(\d+) TO :\d+ ; READ BACK EQUAL', 'the ERRATA line, (9)')
+  +    sr = one('b869_search.txt', r'\(7\): PAPERS \d+ ; LINES PRINTED \d+ \([^)]*\) ; ITEMS (\d+) ; BESIDE THE ITEMS (\d+)', 'the search, (7)')
+  +    tb = one('b869_deposited_beside_inside.txt', r'THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+)', 'the table, (17)')
+  @@ -167,1 +167,1 @@
+  -          "`(R477)`(4)(e), the act's amendment row 2), THE CONTROL AT DISCRIMINANT −23 TOOK NO EDITION AT THIS ACT: none of its eight keys "
+  +          "`(R479)`(4)(e), the act's amendment row 2), THE CONTROL AT DISCRIMINANT −23 TOOK NO EDITION AT THIS ACT: none of its eight keys "
+  @@ -173,3 +173,3 @@
+  -          "%s, DIFFERS %s (relay `data/b867_poly.txt`). The criterion paper v3.25: its three keys applied at part 2's digest (relay "
+  -          "`data/b867_editions.txt`), its sentences of group F SAME %s of %s (`data/b867_sentences.txt`), its gate items %s "
+  -          "(`data/b867_gate_read_OPP.txt`), entered in the gated repository at %s in the place of v3.24 (`data/b867_safe.txt`), its dated line "
+  +          "%s, DIFFERS %s (relay `data/b869_poly.txt`). The criterion paper v3.25: its three keys applied at part 2's digest (relay "
+  +          "`data/b869_editions.txt`), its sentences of group F SAME %s of %s (`data/b869_sentences.txt`), its gate items %s "
+  +          "(`data/b869_gate_read_OPP.txt`), entered in the gated repository at %s in the place of v3.24 (`data/b869_safe.txt`), its dated line "
+  @@ -178,1 +178,1 @@
+  -    return [('L1', 10, TX[9].rstrip() + F1 + ' (relay `data/b867_texts.txt` :10)')]
+  +    return [('L1', 10, TX[9].rstrip() + F1 + ' (relay `data/b869_texts.txt` :10)')]
+  @@ -181,3 +181,3 @@
+  -def own_b866(case):
+  -    """b866's [L1], as carried, kept for its history and not called"""
+  -    TXB = rd('b867_texts.txt')
+  +def own_b867(case):
+  +    """b867's [L1], as carried, kept for its history and not called"""
+  +    TXB = rd('b869_texts.txt')
+  @@ -189,1 +189,1 @@
+  -             "signs undecided %s, the control of the forecast %s (relay `data/b867_control_field.txt`)" % cf]
+  +             "signs undecided %s, the control of the forecast %s (relay `data/b869_control_field.txt`)" % cf]
+  @@ -193,3 +193,3 @@
+  -    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: %s (relay `data/b867_fields.txt`); the four: −31 %s, −59 %s, −83 %s, −107 %s; the outcome: %s "
+  -          "(relay `data/b867_scores.txt`). %s" % ('; '.join(parts), sc[0], sc[1], sc[2], sc[3], sc[4].strip(), CLAUSE))
+  -    return [('L1', 11, TX[10].rstrip() + ' ' + F1 + ' (relay `data/b867_texts.txt` :11)')]
+  +    F1 = (" THE SEAT'S FIGURES FROM THE BANKS: %s (relay `data/b869_fields.txt`); the four: −31 %s, −59 %s, −83 %s, −107 %s; the outcome: %s "
+  +          "(relay `data/b869_scores.txt`). %s" % ('; '.join(parts), sc[0], sc[1], sc[2], sc[3], sc[4].strip(), CLAUSE))
+  +    return [('L1', 11, TX[10].rstrip() + ' ' + F1 + ' (relay `data/b869_texts.txt` :11)')]
+  @@ -199,1 +199,1 @@
+  -    import b867_worklist as K
+  +    import b869_worklist as K
+  @@ -212,3 +212,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b866`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R477)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R477)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b866`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b867`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R479)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R479)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b867`s [L1] fails' % (OT_END - 2))
+  @@ -225,1 +225,1 @@
+  -    print('b867 -- (R477)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b869 -- (R479)(9): THIS ACT`S LEDGER LINES FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -247,1 +247,1 @@
+  -    bank = ['b867 -- (R477)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b867_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b869 -- (R479)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b869_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -249,2 +249,2 @@
+  -            '### one line, [L1] of block [L] ((R477)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  -    bank += ["  [%s] b867`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +            '### one line, [L1] of block [L] ((R479)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  +    bank += ["  [%s] b869`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -253,1 +253,1 @@
+  -    with io.open(os.path.join(D, 'b867_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b869_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -255,2 +255,2 @@
+  -    with io.open(os.path.join(D, 'b867_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b867', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+  +    with io.open(os.path.join(D, 'b869_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b869', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+
+### ### **CARRIED tools/b869_ledgerlines.py ; LINES 269 ; CHANGED 53 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

@@ -1,0 +1,222 @@
+b869 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b867_repin.py -> tools/b869_repin.py (2026-12-31T00:33:37Z)
+
+### the substitution alone (b867 -> b869, b866 -> b867, R477 -> R479, R476 -> R477); 549 lines, 77 changed
+### SHIFTED PAST WHAT EXISTS: :97 b869_repin; :98 b869_repin; :413 b869_repin
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b867_repin.py
+  +++ tools/b869_repin.py
+  @@ -1,2 +1,2 @@
+  -"""b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS AND THE EIGHTEEN PAPERS THAT STAND. b867's own: carried from
+  -tools/b855_repin.py by the standing carry (data/b867_carry_repin.txt) and set at step zero by scratch set855.py ((R477)(2), (5)(a)):
+  +"""b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS AND THE EIGHTEEN PAPERS THAT STAND. b869's own: carried from
+  +tools/b855_repin.py by the standing carry (data/b869_carry_repin.txt) and set at step zero by scratch set855.py ((R479)(2), (5)(a)):
+  @@ -5,3 +5,3 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b867's own ((R477)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS
+  -ACT ... their counts set to 20 papers"): carried from tools/b840_repin.py by scratch carry842.py (data/b867_carry_repin.txt; b840 -> b867,
+  -b839 -> b855, R450 -> R477, R449 -> R465; b855 holds no re-pin reader), then by the Edit tool N_EDS 20 and the label THE TWENTY EDITIONS,
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b869's own ((R479)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS
+  +ACT ... their counts set to 20 papers"): carried from tools/b840_repin.py by scratch carry842.py (data/b869_carry_repin.txt; b840 -> b869,
+  +b839 -> b855, R450 -> R479, R449 -> R465; b855 holds no re-pin reader), then by the Edit tool N_EDS 20 and the label THE TWENTY EDITIONS,
+  @@ -9,4 +9,4 @@
+  -b840's paragraph, as carried (the carry reads its b840 as b867 and its (R450) as (R477)):
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b867's own: carried from tools/b855_repin.py by fold.py carry, then by
+  -scratch setchecks840.py N_EDS 7 and the label THE SEVEN EDITIONS ((R477)(2)(ff)), nothing else of it edited. b855's line, as carried:
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS.
+  +b840's paragraph, as carried (the carry reads its b840 as b869 and its (R450) as (R479)):
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b869's own: carried from tools/b855_repin.py by fold.py carry, then by
+  +scratch setchecks840.py N_EDS 7 and the label THE SEVEN EDITIONS ((R479)(2)(ff)), nothing else of it edited. b855's line, as carried:
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS.
+  @@ -14,2 +14,2 @@
+  -b867 ((R477)(2)(fc), (5)(a)): carried from tools/b837_repin.py by tools/standing/carry.py (data/b867_carry_repin.txt; b837 -> b867,
+  -R447 -> R477, --shifted), then set by scratch mk_repin839.py: the label (2)(ew) read as (2)(fc); is_named from (5)(a)'s words alone (a
+  +b869 ((R479)(2)(fc), (5)(a)): carried from tools/b837_repin.py by tools/standing/carry.py (data/b869_carry_repin.txt; b837 -> b869,
+  +R447 -> R479, --shifted), then set by scratch mk_repin839.py: the label (2)(ew) read as (2)(fc); is_named from (5)(a)'s words alone (a
+  @@ -20,2 +20,2 @@
+  -b837's paragraph, as carried: b867 (R477)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS. b867, (R477)(2)(ew): "the re-pin reader and the builder run as b836 set them, at v0.63 for SIDE-explicit-formula and at the tag each
+  -other kernel's rows cite": carried from tools/b836_repin.py by tools/standing/carry.py (data/b867_carry_repin.txt; b836 -> b867, R446 -> R477),
+  +b837's paragraph, as carried: b869 (R479)(5)(a): THE RE-PIN READER OVER THE SEVENTEEN EDITIONS. b869, (R479)(2)(ew): "the re-pin reader and the builder run as b836 set them, at v0.63 for SIDE-explicit-formula and at the tag each
+  +other kernel's rows cite": carried from tools/b836_repin.py by tools/standing/carry.py (data/b869_carry_repin.txt; b836 -> b869, R446 -> R479),
+  @@ -25,2 +25,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b867, (R477)(2)(et): carried from tools/b835_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b835 -> b867, R445 -> R477), then by scratch mk_checks836.py N_EDS 20, the label
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b869, (R479)(2)(et): carried from tools/b835_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b835 -> b869, R445 -> R479), then by scratch mk_checks836.py N_EDS 20, the label
+  @@ -34,2 +34,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE SIX EDITIONS. b867, (R477)(2)(eq): carried from tools/b834_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b834 -> b867, R444 -> R477), then by scratch mk_checks835.py N_EDS 6, the label THE
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE SIX EDITIONS. b869, (R479)(2)(eq): carried from tools/b834_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b834 -> b869, R444 -> R479), then by scratch mk_checks835.py N_EDS 6, the label THE
+  @@ -39,2 +39,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b867, (R477)(2)(en): carried from tools/b833_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b833 -> b867, R443 -> R477), then by scratch mk_checks834.py N_EDS 7, the label THE
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE SEVEN EDITIONS. b869, (R479)(2)(en): carried from tools/b833_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b833 -> b869, R443 -> R479), then by scratch mk_checks834.py N_EDS 7, the label THE
+  @@ -44,2 +44,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b867, (R477)(2)(ek): carried from tools/b828_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b828 -> b867, R438 -> R477), then by scratch mk_checks833.py N_EDS 3, the label THE
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b869, (R479)(2)(ek): carried from tools/b828_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b828 -> b869, R438 -> R479), then by scratch mk_checks833.py N_EDS 3, the label THE
+  @@ -50,2 +50,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS. b867, (R477)(2)(dv): carried from tools/b827_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b827 -> b867, R437 -> R477), then by scratch mk_checks828.py N_EDS 2, the label THE TWO
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS. b869, (R479)(2)(dv): carried from tools/b827_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b827 -> b869, R437 -> R479), then by scratch mk_checks828.py N_EDS 2, the label THE TWO
+  @@ -54,2 +54,2 @@
+  -b867 (R477)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b867, (R477)(2)(ds): carried from tools/b826_repin.py by
+  -tools/standing/carry.py (data/b867_carry_repin.txt; b826 -> b867, R436 -> R477), then by scratch mk_checks827.py the labels (2)(dp) set to
+  +b869 (R479)(5)(a): THE RE-PIN READER OVER THE THREE EDITIONS. b869, (R479)(2)(ds): carried from tools/b826_repin.py by
+  +tools/standing/carry.py (data/b869_carry_repin.txt; b826 -> b869, R436 -> R479), then by scratch mk_checks827.py the labels (2)(dp) set to
+  @@ -58,1 +58,1 @@
+  -(b867, (R477)(2)(dp): "THE RE-PIN READER is run over the 3 editions
+  +(b869, (R479)(2)(dp): "THE RE-PIN READER is run over the 3 editions
+  @@ -61,1 +61,1 @@
+  -tools/b823_repin.py by tools/standing/carry.py (data/b867_carry_repin.txt), then by the Edit tool: N_EDS 3, the label THE THREE EDITIONS,
+  +tools/b823_repin.py by tools/standing/carry.py (data/b869_carry_repin.txt), then by the Edit tool: N_EDS 3, the label THE THREE EDITIONS,
+  @@ -65,1 +65,1 @@
+  -paragraph, as carried: (b867, (R477)(2)(dg): "THE RE-PIN READER is run over the 5 editions, its list
+  +paragraph, as carried: (b869, (R479)(2)(dg): "THE RE-PIN READER is run over the 5 editions, its list
+  @@ -67,2 +67,2 @@
+  -(data/b867_carry_repin.txt), then by scratch mk_checks823.py N_EDS 5 and the label THE FIVE EDITIONS. b822's paragraph, as carried:
+  -(b867, (R477)(2)(dd): "THE RE-PIN READER is run over the 8 editions, its list
+  +(data/b869_carry_repin.txt), then by scratch mk_checks823.py N_EDS 5 and the label THE FIVE EDITIONS. b822's paragraph, as carried:
+  +(b869, (R479)(2)(dd): "THE RE-PIN READER is run over the 8 editions, its list
+  @@ -70,2 +70,2 @@
+  -(data/b867_carry_repin.txt), then by the Edit tool N_EDS 8 and the label THE EIGHT EDITIONS. b822's paragraph, as carried:
+  -(b867, (R477)(2)(da) "THE RE-PIN READER is run over the 10 editions, its list
+  +(data/b869_carry_repin.txt), then by the Edit tool N_EDS 8 and the label THE EIGHT EDITIONS. b822's paragraph, as carried:
+  +(b869, (R479)(2)(da) "THE RE-PIN READER is run over the 10 editions, its list
+  @@ -73,2 +73,2 @@
+  -(data/b867_carry_repin.txt), then by the Edit tool N_EDS 10 and the label THE TEN EDITIONS. b822's paragraph, as carried (the substitution
+  -reads b867 and (R477) where b822 wrote b822 and (R432)): (R477)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  +(data/b869_carry_repin.txt), then by the Edit tool N_EDS 10 and the label THE TEN EDITIONS. b822's paragraph, as carried (the substitution
+  +reads b869 and (R479) where b822 wrote b822 and (R432)): (R479)(2)(cx): "THE RE-PIN READER is run over the 20 editions, its list
+  @@ -76,2 +76,2 @@
+  -alone substituted (data/b867_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  -of the rows named and its foot under (R477)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  +alone substituted (data/b869_carry_repin.txt); then by the Edit tool N_EDS 20, the label THE TWENTY EDITIONS, and the bank's head, the line
+  +of the rows named and its foot under (R479)(5)(a) and (N3). The lines below are b817's words, kept as history.)
+  @@ -80,1 +80,1 @@
+  -editions written (relay data/b867_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b867_editions.json, the blob at its digest) read by the row
+  +editions written (relay data/b869_editions.json, its papers whose verdict is EQUAL; The Control at Discriminant -23 not written by (4)(a)), at the papers' HEAD (read at the run and printed; relay data/b869_editions.json, the blob at its digest) read by the row
+  @@ -97,2 +97,2 @@
+  -  python -X utf8 -u tools/b867_repin.py dry      prints the reading; writes nothing
+  -  python -X utf8 -u tools/b867_repin.py bank     the same, written to data/b867_repin.txt and data/b867_repin_rows.json (mode x)
+  +  python -X utf8 -u tools/b869_repin.py dry      prints the reading; writes nothing
+  +  python -X utf8 -u tools/b869_repin.py bank     the same, written to data/b869_repin.txt and data/b869_repin_rows.json (mode x)
+  @@ -111,2 +111,2 @@
+  -import b867_worklist as _WL   # noqa: E402
+  -PP = _WL.PP   # ### b867: the papers' place read from the worklist, so that no host form is written (b840 typed it)
+  +import b869_worklist as _WL   # noqa: E402
+  +PP = _WL.PP   # ### b869: the papers' place read from the worklist, so that no host form is written (b840 typed it)
+  @@ -114,1 +114,1 @@
+  -EDS = [e for e in json.load(io.open('D:/relay/data/b867_editions.json', encoding='utf-8'))['papers']
+  +EDS = [e for e in json.load(io.open('D:/relay/data/b869_editions.json', encoding='utf-8'))['papers']
+  @@ -116,1 +116,1 @@
+  -N_EDS = 1   # ### b867 amendment row 2: one edition, the Control carried by (4)(e) and standing ; ((R477)(2)(ii), (5)(a)): the two editions written, each EQUAL to part 2; the count, the label and the eighteen that stand set (scratch set867.py)
+  +N_EDS = 1   # ### b869 amendment row 2: one edition, the Control carried by (4)(e) and standing ; ((R479)(2)(ii), (5)(a)): the two editions written, each EQUAL to part 2; the count, the label and the eighteen that stand set (scratch set867.py)
+  @@ -135,1 +135,1 @@
+  -            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b867 ((R477)(2)): the eighteen papers with no key, at their digests inside 5245fb3a (scratch inside867.py)
+  +            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b869 ((R479)(2)): the eighteen papers with no key, at their digests inside 5245fb3a (scratch inside867.py)
+  @@ -137,1 +137,1 @@
+  -# ### data/b867_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  +# ### data/b869_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
+  @@ -140,1 +140,1 @@
+  -    EDS = [e for e in json.load(io.open('D:/relay/data/b867_editions_accepted.json', encoding='utf-8'))['papers']
+  +    EDS = [e for e in json.load(io.open('D:/relay/data/b869_editions_accepted.json', encoding='utf-8'))['papers']
+  @@ -143,1 +143,1 @@
+  -LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE ONE EDITION AND THE NINETEEN PAPERS THAT STAND'   # ### b867
+  +LABEL = 'THE CONTROL PAPER`S EDITION v1.11, ACCEPTED BY THE AUTHOR`S WORD [W9],' if ACC else 'THE ONE EDITION AND THE NINETEEN PAPERS THAT STAND'   # ### b869
+  @@ -145,1 +145,1 @@
+  -# ### b867 component 2: the first bank (18:58Z) read the controls NOT AS WANTED on the carried pin of v0.63 alone, the rows not read; it
+  +# ### b869 component 2: the first bank (18:58Z) read the controls NOT AS WANTED on the carried pin of v0.63 alone, the rows not read; it
+  @@ -147,2 +147,2 @@
+  -# ### read by git diff --name-status v0.63 v0.64) is banked as data/b867_repin_2.txt and _rows_2.json
+  -SFX = SFX or ('_2' if os.path.exists('D:/relay/data/b867_repin.txt') else '')
+  +# ### read by git diff --name-status v0.63 v0.64) is banked as data/b869_repin_2.txt and _rows_2.json
+  +SFX = SFX or ('_2' if os.path.exists('D:/relay/data/b869_repin.txt') else '')
+  @@ -175,1 +175,1 @@
+  -        if raw is None or not hashlib.sha256(raw).hexdigest().startswith(e.get('edition_sha', e['comp_sha'])[:16]):   # ### b867 (4)(e)
+  +        if raw is None or not hashlib.sha256(raw).hexdigest().startswith(e.get('edition_sha', e['comp_sha'])[:16]):   # ### b869 (4)(e)
+  @@ -179,1 +179,1 @@
+  -    # ### b867, (R477)(5)(a): "the eighteen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
+  +    # ### b869, (R479)(5)(a): "the eighteen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
+  @@ -347,1 +347,1 @@
+  -    # ### b867, (R477)(2)(ew) as b835 set it: "a control of each run and printed before its run over the editions: a row planted at v0.63 with a wrong line
+  +    # ### b869, (R479)(2)(ew) as b835 set it: "a control of each run and printed before its run over the editions: a row planted at v0.63 with a wrong line
+  @@ -359,1 +359,1 @@
+  -    # ### b867, (R477)(2)(ew): "a row planted at v0.61 reads as a row not at the newest tag" -- psi_criterion cited at SIDE-explicit-formula
+  +    # ### b869, (R479)(2)(ew): "a row planted at v0.61 reads as a row not at the newest tag" -- psi_criterion cited at SIDE-explicit-formula
+  @@ -365,1 +365,1 @@
+  -    good = len(ds) == 1 and not ds[0]['at_newest'] and ds[0].get('newest') == 'v0.64' and is_named(ds[0]) == (ds[0]['disposition'] != 'SAME')   # ### b867: named by (5)(a), by its disposition alone
+  +    good = len(ds) == 1 and not ds[0]['at_newest'] and ds[0].get('newest') == 'v0.64' and is_named(ds[0]) == (ds[0]['disposition'] != 'SAME')   # ### b869: named by (5)(a), by its disposition alone
+  @@ -367,1 +367,1 @@
+  -    L.append('  %s | a planted row at SIDE-explicit-formula v0.61 (psi_criterion at :42) | wanted NOT AT THE NEWEST, NAMED BY ITS DISPOSITION ALONE ((R477)(5)(a)) | got %s' % (
+  +    L.append('  %s | a planted row at SIDE-explicit-formula v0.61 (psi_criterion at :42) | wanted NOT AT THE NEWEST, NAMED BY ITS DISPOSITION ALONE ((R479)(5)(a)) | got %s' % (
+  @@ -370,1 +370,1 @@
+  -    return L, ok and len(cases) == 6   # ### b867: b806's four, the two at v0.63, and beside them the one at v0.61
+  +    return L, ok and len(cases) == 6   # ### b869: b806's four, the two at v0.63, and beside them the one at v0.61
+  @@ -374,1 +374,1 @@
+  -    """b867, (R477)(5)(a): "it reads every row SAME at the tag the row cites, and the act goes on; it reads a row otherwise, and the row's
+  +    """b869, (R479)(5)(a): "it reads every row SAME at the tag the row cites, and the act goes on; it reads a row otherwise, and the row's
+  @@ -376,1 +376,1 @@
+  -    row citing SIDE-explicit-formula at a tag other than v0.63 named whatever its disposition, is not in (R477) (searched: v0.63 stands in
+  +    row citing SIDE-explicit-formula at a tag other than v0.63 named whatever its disposition, is not in (R479) (searched: v0.63 stands in
+  @@ -378,1 +378,1 @@
+  -    # ### b867 (R477)(2): "THE RE-PIN READER ... reads no row GONE (b855's defects (i) and (p) are the repeat this guards)": no exception
+  +    # ### b869 (R479)(2): "THE RE-PIN READER ... reads no row GONE (b855's defects (i) and (p) are the repeat this guards)": no exception
+  @@ -413,1 +413,1 @@
+  -    H = ['b867 -- (R477)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b867_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  +    H = ['b869 -- (R479)(5)(a): THE RE-PIN READER OVER THE NINETEEN EDITIONS, EACH CORRESPONDENCE ROW READ AT ITS KERNEL`S NEWEST TAG (tools/b869_repin.py, %s)' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  @@ -441,1 +441,1 @@
+  -    # ### b867: carried from b837 as a control of the remote read, set at component 2 to v0.64 at 80f6d356, the tag b862 cut (README.md alone since v0.63)
+  +    # ### b869: carried from b837 as a control of the remote read, set at component 2 to v0.64 at 80f6d356, the tag b862 cut (README.md alone since v0.63)
+  @@ -469,1 +469,1 @@
+  -        # ### b867 (R477)(2)(ii), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
+  +        # ### b869 (R479)(2)(ii), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
+  @@ -471,1 +471,1 @@
+  -        # ### one disposition GONE a row, B3 of the monograph wanted. b867 mend before its bank: the dry of 02:36:49Z matched by the label
+  +        # ### one disposition GONE a row, B3 of the monograph wanted. b869 mend before its bank: the dry of 02:36:49Z matched by the label
+  @@ -479,1 +479,1 @@
+  -        H += ['', '## (5)(a) THE ROWS THAT LEAVE BY A KEY: each row of a source whose declarations (its label where it names none) stand in no row of its edition, one disposition GONE a row ; none wanted ((R477)(2)), each named']
+  +        H += ['', '## (5)(a) THE ROWS THAT LEAVE BY A KEY: each row of a source whose declarations (its label where it names none) stand in no row of its edition, one disposition GONE a row ; none wanted ((R479)(2)), each named']
+  @@ -485,1 +485,1 @@
+  -            # ### b867 component 2 mend (19:18Z): the dry of 19:17:44Z read C16 as leaving, its names gaining a second declaration by
+  +            # ### b869 component 2 mend (19:18Z): the dry of 19:17:44Z read C16 as leaving, its names gaining a second declaration by
+  @@ -512,2 +512,2 @@
+  -    other = [d for d in allrows if not d.get('at_newest') and d.get('where') != 'LEFT BY A KEY']   # ### b867: a row that leaves cites no tag of the edition
+  -    # ### b867, (R477)(5)(a): a row is named where it reads otherwise than SAME (is_named); b837's form named beside them the rows citing
+  +    other = [d for d in allrows if not d.get('at_newest') and d.get('where') != 'LEFT BY A KEY']   # ### b869: a row that leaves cites no tag of the edition
+  +    # ### b869, (R479)(5)(a): a row is named where it reads otherwise than SAME (is_named); b837's form named beside them the rows citing
+  @@ -517,2 +517,2 @@
+  -    H += ['', '## (5)(a) THE ROWS NAMED FOR THE CLOSING (reading otherwise than SAME at the tag the row cites, set beside the newest; (R477)(5)(a)): %d' % len(named)]
+  -    H += ['', '## THE ROWS CITING A TAG OTHER THAN THEIR KERNEL`S NEWEST, named by no rule of (R477), printed: %d' % len(other)]
+  +    H += ['', '## (5)(a) THE ROWS NAMED FOR THE CLOSING (reading otherwise than SAME at the tag the row cites, set beside the newest; (R479)(5)(a)): %d' % len(named)]
+  +    H += ['', '## THE ROWS CITING A TAG OTHER THAN THEIR KERNEL`S NEWEST, named by no rule of (R479), printed: %d' % len(other)]
+  @@ -520,1 +520,1 @@
+  -    # ### b867, (R477)(5)(a) "The rows C15, S2b and I10 are new ... each is read at its tag as any other": b839's block for its two added rows
+  +    # ### b869, (R479)(5)(a) "The rows C15, S2b and I10 are new ... each is read at its tag as any other": b839's block for its two added rows
+  @@ -523,1 +523,1 @@
+  -    H += ['', '## THE ROWS C15 AND S2b AT SIDE-lv-conservation AND I10 AT SIDE-cosmo, ADDED AT EARLIER ACTS (NO ROW IS ADDED AT THIS ACT, (R477)(2)), each read at its tag as any other: %d read' % len(lv)]
+  +    H += ['', '## THE ROWS C15 AND S2b AT SIDE-lv-conservation AND I10 AT SIDE-cosmo, ADDED AT EARLIER ACTS (NO ROW IS ADDED AT THIS ACT, (R479)(2)), each read at its tag as any other: %d read' % len(lv)]
+  @@ -530,1 +530,1 @@
+  -    H.append('### ### **b867 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  +    H.append('### ### **b869 THE RE-PIN READER OVER THE NINETEEN EDITIONS: CONTROLS %s ; ROWS %d ; DISPOSITIONS %d: SAME %d, MOVED %d, STATEMENT DIFFERS %d, GONE %d, UNREAD %d ; CITING ANOTHER TAG %d ; UNREAD ROWS OF A SIX-CELL TABLE %d ; NAMED %d ; (N3) IN ITS PART %s.**' % (
+  @@ -535,1 +535,1 @@
+  -        with io.open('D:/relay/data/b867_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b869_repin%s.txt' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -537,1 +537,1 @@
+  -        with io.open('D:/relay/data/b867_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  +        with io.open('D:/relay/data/b869_repin_rows%s.json' % SFX, 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -541,1 +541,1 @@
+  -        print('written data/b867_repin%s.txt and data/b867_repin_rows%s.json' % (SFX, SFX))
+  +        print('written data/b869_repin%s.txt and data/b869_repin_rows%s.json' % (SFX, SFX))
+  @@ -543,1 +543,1 @@
+  -        sys.stdout.write(text if len(text) < 60000 else NL.join(H[:80] + ['...'] + [h for h in H if h.startswith(('  LEFT BY A KEY', '  ### THE ROWS THAT LEAVE'))] + ['...'] + H[-6:]) + NL)   # ### b867: the dry prints the rows that leave, the needle's yield
+  +        sys.stdout.write(text if len(text) < 60000 else NL.join(H[:80] + ['...'] + [h for h in H if h.startswith(('  LEFT BY A KEY', '  ### THE ROWS THAT LEAVE'))] + ['...'] + H[-6:]) + NL)   # ### b869: the dry prints the rows that leave, the needle's yield
+
+### ### **CARRIED tools/b869_repin.py ; LINES 549 ; CHANGED 77 ; SHIFTED 3 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

@@ -1,0 +1,40 @@
+b869 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b867_table.py -> tools/b869_table.py (2026-12-31T00:33:38Z)
+
+### the substitution alone (b867 -> b869, b866 -> b867, R477 -> R479, R476 -> R477); 241 lines, 9 changed
+### SHIFTED PAST WHAT EXISTS: :2 b869_table; :15 b869_ledgerlines; :19 b869_table; :20 b869_table; :42 b869_ledgerlines; :82 b869_table; :225 b869_table
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b867_table.py
+  +++ tools/b869_table.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b867_table.py -- b867, (R477)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  +"""tools/b869_table.py -- b869, (R479)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  @@ -15,1 +15,1 @@
+  -its foot in the form tools/b867_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  +its foot in the form tools/b869_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -u tools/b867_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  -  python -X utf8 -u tools/b867_table.py dry      the table printed, nothing written
+  +  python -X utf8 -u tools/b869_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  +  python -X utf8 -u tools/b869_table.py dry      the table printed, nothing written
+  @@ -42,1 +42,1 @@
+  -import b867_ledgerlines as LL   # noqa: E402
+  +import b869_ledgerlines as LL   # noqa: E402
+  @@ -82,1 +82,1 @@
+  -    P('%s -- (R477)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b867_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    P('%s -- (R479)(2)(ic): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b869_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -148,1 +148,1 @@
+  -                    # ### b867 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
+  +                    # ### b869 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
+  @@ -210,1 +210,1 @@
+  -        # ### b867 mend (20:08Z): the run of 20:06:32Z wrote the table and stopped at the comparison (FOOT_TABLE absent from the ledger-lines
+  +        # ### b869 mend (20:08Z): the run of 20:06:32Z wrote the table and stopped at the comparison (FOOT_TABLE absent from the ledger-lines
+  @@ -225,1 +225,1 @@
+  -    L = ['%s -- (R477)(2)(ic): THE TABLE READER`S YIELD BESIDE %s (tools/b867_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+  +    L = ['%s -- (R479)(2)(ic): THE TABLE READER`S YIELD BESIDE %s (tools/b869_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+
+### ### **CARRIED tools/b869_table.py ; LINES 241 ; CHANGED 9 ; SHIFTED 7 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

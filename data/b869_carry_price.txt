@@ -1,0 +1,60 @@
+b869 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b867_price.py -> tools/b869_price.py (2026-12-31T00:34:05Z)
+
+### the substitution alone (b867 -> b869, b866 -> b867, R477 -> R479, R476 -> R477); 178 lines, 16 changed
+### SHIFTED PAST WHAT EXISTS: :17 b869_price; :117 b869_price
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b867_price.py
+  +++ tools/b869_price.py
+  @@ -2,1 +2,1 @@
+  -"""b867 step zero, (R477)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b869 step zero, (R479)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,1 +4,1 @@
+  -Carried from tools/b864_price.py (data/b867_carry_price.txt) and written again whole for this act: (3)(a) says "the seat's table, priced
+  +Carried from tools/b864_price.py (data/b869_carry_price.txt) and written again whole for this act: (3)(a) says "the seat's table, priced
+  @@ -11,1 +11,1 @@
+  -(5)(d) for the polynomials. The close is priced first, the larger of b864's and b866's. Where the sum passes 3 hours, the sum is the
+  +(5)(d) for the polynomials. The close is priced first, the larger of b864's and b867's. Where the sum passes 3 hours, the sum is the
+  @@ -15,1 +15,1 @@
+  -is called and no dispatch is priced ((15)). Writes data/b867_price.txt and data/b867_price.json, each new.
+  +is called and no dispatch is priced ((15)). Writes data/b869_price.txt and data/b869_price.json, each new.
+  @@ -17,1 +17,1 @@
+  -  python -X utf8 -u tools/b867_price.py dry|write
+  +  python -X utf8 -u tools/b869_price.py dry|write
+  @@ -39,1 +39,1 @@
+  -CLOSE_866 = 0.35      # ### b866's close as its price table priced it (data/b866_price.txt, the close 0.35 h)
+  +CLOSE_866 = 0.35      # ### b867's close as its price table priced it (data/b867_price.txt, the close 0.35 h)
+  @@ -65,1 +65,1 @@
+  -OPEN = rows('b867')[0]
+  +OPEN = rows('b869')[0]
+  @@ -115,1 +115,1 @@
+  -L.append('b867 -- STEP ZERO, (R477)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  +L.append('b869 -- STEP ZERO, (R479)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  @@ -117,2 +117,2 @@
+  -L.append('### written by tools/b867_price.py, committed before its run, from the step rows of b864 ((3)(a), (b)), with b866`s priced close beside b864`s,')
+  -L.append('### each part scaled to this act`s %d editions by %d keys where its part is a paper`s or a key`s; the polynomials of (5)(d) by the seat`s own estimate; its json data/b867_price.json written by the same run.' % (NPAPERS, NKEYS))
+  +L.append('### written by tools/b869_price.py, committed before its run, from the step rows of b864 ((3)(a), (b)), with b867`s priced close beside b864`s,')
+  +L.append('### each part scaled to this act`s %d editions by %d keys where its part is a paper`s or a key`s; the polynomials of (5)(d) by the seat`s own estimate; its json data/b869_price.json written by the same run.' % (NPAPERS, NKEYS))
+  @@ -125,2 +125,2 @@
+  -L.append('## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b864`s and b866`s; the root`s question before the closing page ((14))')
+  -L.append('  b864: %.2f h ; b866: %.2f h as priced ; THE PRICE %.2f h' % (LIKE['close864']['h'], CLOSE_866, CLOSE))
+  +L.append('## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b864`s and b867`s; the root`s question before the closing page ((14))')
+  +L.append('  b864: %.2f h ; b867: %.2f h as priced ; THE PRICE %.2f h' % (LIKE['close864']['h'], CLOSE_866, CLOSE))
+  @@ -130,1 +130,1 @@
+  -L.append('  (2)(ii)  SZ  THE TOOLS OF b864 AND OF b866 CARRIED, SET AND RUN DRY | %.2f h (b864 %.2f, unscaled)' % (TOOLS, LIKE['tools864']['h']))
+  +L.append('  (2)(ii)  SZ  THE TOOLS OF b864 AND OF b867 CARRIED, SET AND RUN DRY | %.2f h (b864 %.2f, unscaled)' % (TOOLS, LIKE['tools864']['h']))
+  @@ -140,1 +140,1 @@
+  -L.append('## THE CEILING AND THE HOURS ((R477)(3)(a), (b), (c)): 3 hours of the clock from the opening row, the root`s wait and the wait of (6)(e) apart, each printed with its length, a pause at the author`s word outside it')
+  +L.append('## THE CEILING AND THE HOURS ((R479)(3)(a), (b), (c)): 3 hours of the clock from the opening row, the root`s wait and the wait of (6)(e) apart, each printed with its length, a pause at the author`s word outside it')
+  @@ -155,1 +155,1 @@
+  -L.append('### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (the larger of b864`s and b866`s), BEGUN BY HOUR %.2f ; '
+  +L.append('### ### **THE PRICE TABLE: STEP ZERO %.2f h SPENT ; THE RECORD CLOSE %.2f h (the larger of b864`s and b867`s), BEGUN BY HOUR %.2f ; '
+  @@ -171,1 +171,1 @@
+  -    for name, body in (('b867_price.txt', TXT), ('b867_price.json', json.dumps(J, indent=1, ensure_ascii=False) + NL)):
+  +    for name, body in (('b869_price.txt', TXT), ('b869_price.json', json.dumps(J, indent=1, ensure_ascii=False) + NL)):
+
+### ### **CARRIED tools/b869_price.py ; LINES 178 ; CHANGED 16 ; SHIFTED 2 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
