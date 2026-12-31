@@ -79,7 +79,16 @@ def calls(code, names):
 
 
 def zero_exists(st):
-    return '∃' in st and any(re.search(r'(?<![\w])%s(?![\w])' % z, st) for z in ZERO_OF)
+    """MENDED FORWARD after its dry run at 3f50f927 read YES at psi_count_at and threeConfig_count, whose `∃` is of a count's constant:
+    an `∃` whose own variable stands in a carrier of one of ZERO_OF, or at which psiLam, riemannZeta or an LFunction is 0."""
+    cfgs = '|'.join(ZERO_OF)
+    for m in re.finditer(r'∃\s*\(?\s*([^\s,:∈()]+)', st):
+        v, rest = re.escape(m.group(1)), st[m.start():]
+        if re.search(r'(?<![\w])%s\s*∈\s*[^,]*(?<![\w])(%s)(?![\w])[^,]*\.carrier' % (v, cfgs), rest):
+            return True
+        if re.search(r'(?<![\w])(psiLam|riemannZeta|LFunction)(?![\w])[^=,]*(?<![\w])%s(?![\w])[^=,]*=\s*0' % v, rest):
+            return True
+    return False
 
 
 def box_numerals(box_text):
@@ -121,7 +130,11 @@ def control():
     rows.append(('(R3) a proof calling the verdict by name read YES, the name in a comment alone NO', bool(calls(e_code, VERDICT)) and not calls(f_code, VERDICT)))
     _c, g = read_file('theorem t : ∃ s : ℂ, psiLam s = 0 := sorry\n')
     _c, h = read_file('theorem t {s : ℂ} (hs : psiLam s = 0) : 2 ≤ 2 := le_rfl\n')
-    rows.append(('(R4) a statement that a zero of psiLam exists read YES, one with no ∃ NO', bool(g) and zero_exists(g[0][3]) and bool(h) and not zero_exists(h[0][3])))
+    _c, g2 = read_file('theorem t : ∃ ρ ∈ field23Config.carrier, ρ.re ≠ 1 / 2 := sorry\n')
+    _c, h2 = read_file('theorem t {E : ℝ} (hE : SignedEdge psiA E) : ∃ A₀ : ℝ, famHCount (psiConfig hE) A₀ := sorry\n')
+    rows.append(('(R4) a statement that a zero of psiLam exists, and one of a point of the field`s carrier, read YES; one with no ∃, and one whose ∃ is a count`s constant, NO',
+                 bool(g) and zero_exists(g[0][3]) and bool(g2) and zero_exists(g2[0][3]) and bool(h) and not zero_exists(h[0][3])
+                 and bool(h2) and not zero_exists(h2[0][3])))
     pn = box_numerals('def x0 : ℝ := 7 / 9\ndef y1 : ℝ := 31\n')
     rows.append(('(R5) a planted box`s numerals found in a planted file, a file with none clean (the numerals not printed)',
                  bool(pn) and box_hits('theorem t : (1 / 2 : ℝ) < 7 / 9 := by norm_num\n', pn) == [1] and box_hits('theorem t : (1 / 2 : ℝ) < x0 := by norm_num [x0]\n', pn) == []))
