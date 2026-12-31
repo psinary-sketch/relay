@@ -229,7 +229,7 @@ def main(argv):
         L.append('## ROW %s DIFFERS' % k)
         L += ['  THIS RUN : ' + x for x in a.get(k, ['(absent)'])]
         L += ['  BESIDE   : ' + x for x in b.get(k, ['(absent)'])]
-    L += ['', LL.FOOT_TABLE.format(rows=len(a), verdict='EQUAL' if not differ else 'DIFFERS AT ROWS ' + ' '.join(differ))]
+    L += ['', LL.FOOT_TABLE.format(rows=len(a), beside=beside, verdict='EQUAL' if not differ else 'DIFFERS AT ROWS ' + ' '.join(differ))]
     with io.open(os.path.join(D, '%s_table.txt' % ACT), 'x', encoding='utf-8', newline=NL) as fh:
         fh.write(NL.join(L) + NL)
     print(NL.join(L))

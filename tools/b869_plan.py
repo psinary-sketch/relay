@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-"""b869 ((R479)(2)(fl), (5)(c), "THE TOOLS OF b840 ARE THE TOOLS OF THIS ACT ... the plan (tables D and E)"): carried from
+"""b869 ((R479)(2)(io), (5)(c), "THE TOOLS OF b867 ... the plan with its table D and its table E"): carried from tools/b867_plan.py
+by the standing carry (data/b869_carry_plan.txt), then set by scratch set869.py: the twenty as they stand inside now read at the
+gated HEAD 2cffb4e9 (b867's entry, this act's before its own); the one edition, The Control at Discriminant -23 v1.32, and nineteen
+standing; the keys control of (5)(c) over group G, the Control's keys no longer set apart (b867 carried them by its amendment row 2);
+table D's predicate the four hits b867 read (data/b867_reader_scan.txt :64, :91), as (5)(c) orders. The paragraphs below are the acts'
+before this one, their names shifted by each carry:
+
+b869 ((R479)(2)(fl), (5)(c), "THE TOOLS OF b840 ARE THE TOOLS OF THIS ACT ... the plan (tables D and E)"): carried from
 tools/b840_plan.py by scratch carry842.py (data/b869_carry_plan.txt; b840 -> b869, b839 -> b855, R450 -> R479, R449 -> R465; b855 holds no
 plan tool), then by the Edit tool: the keys control of (5)(c) read over group B, its labels and foot; twenty editions and none kept; the
 papers' place read from the worklist in place of the typed folder; the label of the refused write route read as (2)(fl). The scan run as
@@ -931,7 +938,8 @@ def scan820(write_it):
     # ### read. "The twenty as they stand inside now" is read at f35f3f15, the gated main before this act's entries, each from its blob.
     # ### b869 step zero: the gated main before this act's entries is 5245fb3a (b864's last entry; the 5245fb3a of b864's mend above was its
     # ### HEAD after its entries, and is this act's before them), set by scratch set867b.py's reader
-    INSIDE_AT = '5245fb3a'
+    # ### b869 step zero: the gated main before this act's entry is 2cffb4e9 (b867's entry), read by scratch inside869.py
+    INSIDE_AT = '2cffb4e9'
     _r, ch = git(CLONE, 'rev-parse', '--short=8', INSIDE_AT)
     _r, pph = git(PP, 'rev-parse', '--short=8', 'HEAD')
     _r, names = git(CLONE, 'ls-tree', '--name-only', INSIDE_AT)
@@ -948,8 +956,8 @@ def scan820(write_it):
     # ### b869, (R479)(2)(gp): "AND FOR THE THIRD IDENTITY ELEMENT THE EDITION v4.15 THAT b855 WROTE AND DID NOT ENTER ... its predecessor inside
     # ### the gate is v4.14, and v4.16 enters in the place of v4.14": v4.14 inside is read against v4.14 at the papers' HEAD, and its place after
     # ### the act is the edition of v4.15, v4.16 (set after the scan dry of 17:39:06Z read the twenty NOT AS WANTED, the line carried unset)
-    EXCL_IN, EXCL_SRC = None, None   # ### b869 ((R479)(2)(ii)): "THE SOURCE OF EACH PAPER is the edition that stands inside"; no paper takes an exception
-    out('  SET BY (2)(ii): the one source is the paper inside, read against itself at the papers` HEAD ; the nineteen with no key stand as they are (b869 amendment row 2, (4)(e): the Control carried, no edition)')
+    EXCL_IN, EXCL_SRC = None, None   # ### b869 ((R479)(2)(io)): "THE SOURCE OF EACH PAPER is the edition that stands inside"; no paper takes an exception
+    out('  SET BY (2)(io): the one source, The Control at Discriminant -23 v1.31, is the paper inside, read against itself at the papers` HEAD ; the nineteen with no key stand as they are')
     for f in inside:
         b = subprocess.run(['git', '-C', CLONE, 'show', '%s:%s' % (INSIDE_AT, f)], capture_output=True).stdout
         NOW[f] = b.decode('utf-8')
@@ -966,7 +974,7 @@ def scan820(write_it):
         AFTER.append((f, e['edition'], ed.decode('utf-8'), head_title(ed.decode('utf-8'))))
         if not (eq and dg):
             out('  INSIDE %s: equal to its source at the papers` HEAD %s ; its edition at the editions bank`s digest %s' % (f, eq, dg))
-    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 19 and len(eds) == 1   # ### b869 ((R479)(2)(ii), amendment row 2): one edition, nineteen standing (scratch set867c.py)
+    ok_in = ok_in and len(inside) == 20 and len(AFTER) == 20 and nkept == 19 and len(eds) == 1   # ### b869 ((R479)(2)(io)): one edition, nineteen standing (scratch set869.py)
     # ### b869 mend, after its dry scan of 23:52:29Z printed "the two" (b834 defects (b), repeated): the count read from the editions bank
     out('  THE TWENTY: inside at the gated HEAD %s %d ; the %d of this act each equal in bytes to its source at the papers` HEAD %s and each with '
         'its edition at the editions bank`s digest, the other %d standing as they are: %s' % (ch.strip(), len(inside), len(eds), pph.strip(), nkept,
@@ -975,9 +983,9 @@ def scan820(write_it):
     # ### THE CONTROL OF (5)(c)
     # ### b869, (R479)(5)(c) "Its control is run before it against the twenty as they stand inside now": the keys of groups P and M (part 2
     # ### of (R479) has no group L), each whose anchor holds a token of the five kinds that its new text does not
-    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group F whose anchor holds a token of the five kinds '
+    out('## THE CONTROL OF (5)(c), OVER THE TWENTY AS THEY STAND INSIDE NOW: each key of group G whose anchor holds a token of the five kinds '
         'that its new text does not, the scan to hit the token`s line in the paper inside with that kind and token')
-    LK = [k for k in l_keys() if re.search(r'-F\d+$', k['id']) and not k['paper'].endswith('THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md')]   # ### b869 amendment row 2: the Control's keys carried by (4)(e), none applied ; group F, (R479)(2)(ii) "this act's group is F ... the groups F and V"; the version keys apart
+    LK = [k for k in l_keys() if re.search(r'-G\d+$', k['id'])]   # ### b869: group G, (R479)(2)(io) "this act's group is G ... the groups G and V"; the version keys apart
     nk, nfound, nwant, none_ = 0, 0, 0, []
     cok = c1 and c2 and ok_in
     for k in LK:
@@ -1001,8 +1009,8 @@ def scan820(write_it):
             nfound += good
             cok &= good
             out('  %-13s | %s | %s :%d | %s | %s' % ('AS WANTED' if good else 'NOT AS WANTED', k['id'], os.path.basename(k['paper']), ln, kd, t))
-    out('  THE KEYS OF GROUP F WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
-    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP F %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
+    out('  THE KEYS OF GROUP G WHOSE ANCHOR HOLDS NO TOKEN OF THE FIVE KINDS THAT ITS NEW TEXT DROPS: %d -- %s' % (len(none_), ', '.join(none_)))
+    out('### ### **THE CONTROL OF (5)(c): KEYS OF GROUP G %d ; TAKING OUT A TOKEN OF THE FIVE KINDS %d ; TOKENS %d, FOUND AT THEIR LINES %d ; %s.**' % (
         len(LK), nk, nwant, nfound, 'AS WANTED' if cok and nfound == nwant and nk else (
             'CANNOT FIRE: NO KEY OF THIS ACT TAKES OUT A TOKEN OF THE FIVE KINDS -- READ BY THE PLANTED CONTROL BELOW' if PLANT_NOW and nk == 0
             else 'NOT AS WANTED -- THE SCAN NOT READ')))
@@ -1174,7 +1182,7 @@ if __name__ == '__main__':
             sys.exit(0 if controls() else 1)
         elif sys.argv[1:] == ['write']:
             # ### b869: (R479)(15) "no page is read there by this act"; (2)(ff) "the plan tool for its table D and its table E"
-            sys.exit('### b869: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R479)(15) AND (2)(ii); NOTHING ASKED')
+            sys.exit('### b869: THE ROUTE write READS THE PUBLIC PAGES OF TABLES B AND C: REFUSED AT THIS ACT BY (R479)(15) AND (2)(io); NOTHING ASKED')
         elif sys.argv[1:] in (['scan'], ['scan', 'write']):
             # ### b869: the planted control beside the keys control of group Q; the bank data/b869_reader_scan.txt
             PLANT_NOW = True

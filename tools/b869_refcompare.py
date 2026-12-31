@@ -73,7 +73,7 @@ BANK = os.path.join(D, 'b869_refcompare.txt')
 ACC = '--accepted' in sys.argv
 if ACC:
     BANK = os.path.join(D, 'b869_refcompare_accepted.txt')
-NED = 1   # ### b869, (R479)(6), amendment row 2: the one edition written, the Control carried by (4)(e) (scratch set867c.py)
+NED = 1   # ### b869, (R479)(6), (2)(io): the one edition written, The Control at Discriminant -23 v1.32 (scratch set869.py)
 MAPS = (('b777', '(R387)'), ('b778', '(R388)'), ('b780', '(R390)'))
 HIST = 'named for the history'
 STOPW = {'the', 'of', 'a', 'an', 'and', 'on', 'in', 'to', 'v'}

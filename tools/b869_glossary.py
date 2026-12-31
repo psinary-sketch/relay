@@ -7,9 +7,11 @@ prints each name that stands twice in the Glossary, by the comparison with a lea
 planted pair printed as one name standing twice: none is wanted. Where a key of this act writes in a Glossary, the entry's name is read
 after the key. A name that stands twice is an item of that paper's gate by (6)(b)."
 
-WHAT IS SET FROM b855's TOOL (scratch set867.py): the twenty are the two editions of part 2 (data/b869_keys.txt) at the
-papers' HEAD, and the eighteen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the eighteen of
-tools/b869_repin.py's STANDING); the keys of group F placed by their item, the 2 version keys unplaced; each key whose place falls
+WHAT IS SET FROM b867's TOOL (scratch set869.py, (R479)(2)(io)): the twenty are the one edition of part 2 (data/b869_keys.txt) at the
+papers' HEAD, and the nineteen papers that take no key, each read at the HEAD at its digest inside ((5)(a), the nineteen of
+tools/b869_repin.py's STANDING); the keys of group G placed by their item, the 1 version key unplaced; ONE KEY WRITES IN A GLOSSARY,
+CT-G9, one entry, The class family of a field; a member; a weight, and the controls are set to that one entry written and to its name
+standing once ((5)(e), b867's defect (e)); each key whose place falls
 in its source's Glossary printed with the names of the entries its new text writes, read after the key ((5)(e), (2)). The reading of
 a Glossary line, norm() and twice() are b855's unchanged. Nothing of a paper is printed but its Glossary's place, counts and entry names.
 The foot: PAPERS n ; EDITIONS n ; STANDING n ; TWICE n ; THE KEYS IN A GLOSSARY n ; NO ENTRY RELAY COMPARED ; CONTROLS n OF n ; the reading of (5)(e).
@@ -22,7 +24,7 @@ sys.path.insert(0, T)
 import b869_keys as K
 D = os.path.join(os.path.dirname(T), 'data')
 OUT = os.path.join(D, 'b869_glossary.txt')
-N_EDS, N_STAND, N_PAPERS = 1, 19, 20   # ### b869 amendment row 2: the Control stands, carried by (4)(e)
+N_EDS, N_STAND, N_PAPERS = 1, 19, 20   # ### b869 ((R479)(2)(io), (5)(e)): the Control`s one edition, the nineteen standing, the criterion paper v3.25 among them
 STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_22.md', '9c890c9b3dddb54b'),
             ('day1/Exhaustive_Enumeration_v3_15.md', 'b070696c4cb7e850'),
@@ -33,7 +35,6 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('day1/Silence_of_Foundations_v3_18.md', '15fb6fc0bad1ea93'),
             ('day1/Spectral_Inertness_v3_15.md', '56a53f3a92112fe6'),
             ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_24.md', 'b2884f62aa2d5387'),
-            ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md', 'b92d23287a5cf36a'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md', '636a13925c641f17'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md', '28af9d45b7a16cb7'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
@@ -41,7 +42,8 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'),
             ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_24.md', 'c7384bff2be8095c'),
             ('day1/Third_Identity_Element_v4_19.md', '8a735d58002b90f1'),
-            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### (R479)(2), the eighteen that take no key, as tools/b869_repin.py has them (scratch inside867.py, inside 5245fb3a)
+            ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md', '555a02e21dce0195'),
+            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### (R479)(5)(e), the nineteen that take no key, as tools/b869_repin.py has them (scratch inside869.py, inside 2cffb4e9)
 TWO = ()   # ### (R479)(5)(e): the entries a key writes are read in THE KEYS IN A GLOSSARY below, by their names after the key
 
 
@@ -135,6 +137,7 @@ def main(argv):
                 found[nm] = [(ln, L[ln - 1].strip()) for ln, x in ents if norm(x[0]) == nm]
     out += ['', '## THE KEYS IN A GLOSSARY ((5)(e), (2)): each key whose place, the source`s line its item names, falls in its source`s Glossary, with the names of the entries its new text writes, read after the key']
     inside, placed, unplaced, found_once = 0, 0, [], 0
+    GLN = []   # ### b869 ((5)(e)): the names of the entries the keys write, read after the key
     keys = K.parse(t)[2]
     for e in eds:
         sL = git('show', 'HEAD:' + e['src']).decode('utf-8').split('\n')
@@ -152,15 +155,18 @@ def main(argv):
                 found_once += 1 if once else 0
                 el = (etx[:etx.find(k['new'])].count('\n') + 1) if (k['new'] and k['new'] in etx) else None
                 # ### b869 mend after its dry of 02:44Z: a run inside an entry names the entry it stands in, read at the edition's line after the key ((5)(e))
+                GLN.extend(nm)
                 EL_ = etx.split('\n')
                 host = entry(EL_[el - 1].strip()) if el else None
                 out.append('  IN A GLOSSARY: %s %s at the source`s :%d, the edition`s :%s ; its new text found once in the edition %s ; the entries it writes, by name after the key: %s' % (
                     os.path.basename(e['new']), k['id'], ln, el if el else '-', once, '; '.join(nm) or ('a run inside the entry %s' % (host[0] if host else 'NOT READ AT THE EDITION`S LINE'))))
-    ah = [k for k in keys if re.search(r'-F\d+$', k['id']) and k['paper'] in set(e['src'] for e in eds)]   # ### b869 amendment row 2: group F of the edition written, 2, and its 1 version key (the Control's 7 and 1 carried by (4)(e))
-    case(placed == len(ah) == 2 and len(unplaced) == 1 and all(re.search(r'-V\d+$', x) for x in unplaced),
-         'each key of group F placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
+    ah = [k for k in keys if re.search(r'-G\d+$', k['id']) and k['paper'] in set(e['src'] for e in eds)]   # ### b869 ((R479)(2)(io)): group G of the edition written, 9, and its 1 version key
+    case(placed == len(ah) == 9 and len(unplaced) == 1 and all(re.search(r'-V\d+$', x) for x in unplaced),
+         'each key of group G placed by its item (%d of %d) ; unplaced %d, each a version key' % (placed, len(ah), len(unplaced)))
     case(found_once == inside, 'each key in a Glossary: its new text found once in its edition (%d of %d), so that the names are read after the key' % (found_once, inside))
     case(nogl == 0, 'a Glossary found in each of the twenty (not found %d)' % nogl)
+    case(inside == 1 and [norm(x) for x in GLN] == [norm('The class family of a field; a member; a weight')],
+         '(5)(e): one key writes in a Glossary (%d), CT-G9, one entry written, named The class family of a field; a member; a weight (read after the key: %s)' % (inside, '; '.join(GLN) or 'none'))
     held = ntw == 0 and all(C)
     out += ['', '### ### **(5)(e): PAPERS %d ; EDITIONS %d ; STANDING %d ; TWICE %d ; THE KEYS IN A GLOSSARY %d ; NO ENTRY RELAY COMPARED, NONE WRITTEN ; CONTROLS %d OF %d AS WANTED ; %s.**' % (
         len(papers), len(eds), sum(1 for p in papers if p[0] == 'STANDS'), ntw, inside, sum(C), len(C), 'NONE STANDING TWICE, AS WANTED' if held else 'NOT AS WANTED')]

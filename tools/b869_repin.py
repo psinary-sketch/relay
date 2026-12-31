@@ -1,7 +1,10 @@
-"""b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWO EDITIONS AND THE EIGHTEEN PAPERS THAT STAND. b869's own: carried from
-tools/b855_repin.py by the standing carry (data/b869_carry_repin.txt) and set at step zero by scratch set855.py ((R479)(2), (5)(a)):
-N_EDS 2, the eighteen papers with no key at their digests inside (the gated repository at 5245fb3a), the label, and is_named a row
-reading otherwise than SAME with no exception ("THE RE-PIN READER ... reads no row GONE"); b855's paragraphs, as carried:
+"""b869 (R479)(5)(a): THE RE-PIN READER OVER THE ONE EDITION AND THE NINETEEN PAPERS THAT STAND. b869's own: carried from
+tools/b867_repin.py by the standing carry (data/b869_carry_repin.txt) and set at step zero by scratch set869.py ((R479)(2)(io), (5)(a)):
+N_EDS 1, the edition of The Control at Discriminant -23; the nineteen papers with no edition at their digests inside (the gated
+repository at 2cffb4e9, b867's entry, the criterion paper v3.25 among them); the label; the rows matched to the predecessor's by label,
+no label moving, no row GONE wanted ((2)(io): "THE RE-PIN READER matches the rows of the edition to its predecessor's by label ... reads
+no row GONE and reads each row SAME"); the count of rows read from the edition, none fixed in the tool ((5)(a)). The paragraphs below
+are the acts' before this one, their names shifted by each carry; b855's paragraphs, as carried:
 b869 (R479)(5)(a): THE RE-PIN READER OVER THE TWENTY EDITIONS. b869's own ((R479)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS
 ACT ... their counts set to 20 papers"): carried from tools/b840_repin.py by scratch carry842.py (data/b869_carry_repin.txt; b840 -> b869,
 b839 -> b855, R450 -> R479, R449 -> R465; b855 holds no re-pin reader), then by the Edit tool N_EDS 20 and the label THE TWENTY EDITIONS,
@@ -113,7 +116,7 @@ PP = _WL.PP   # ### b869: the papers' place read from the worklist, so that no h
 PP_REV = subprocess.run(['git', '-C', PP, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:8]   # ### the editions' commit, read at the run
 EDS = [e for e in json.load(io.open('D:/relay/data/b869_editions.json', encoding='utf-8'))['papers']
        if e.get('verdict') == 'EQUAL']   # ### (4)(d): the editions written, nineteen; the control paper's composition differs by (4)(a)
-N_EDS = 1   # ### b869 amendment row 2: one edition, the Control carried by (4)(e) and standing ; ((R479)(2)(ii), (5)(a)): the two editions written, each EQUAL to part 2; the count, the label and the eighteen that stand set (scratch set867.py)
+N_EDS = 1   # ### b869 ((R479)(2)(io), (5)(a)): the one edition written, The Control at Discriminant -23 v1.32, EQUAL to part 2; the count, the label and the nineteen that stand set (scratch set869.py)
 STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/spectral/BALANCE_AND_POSITIVITY_v1_0_22.md', '9c890c9b3dddb54b'),
             ('day1/Exhaustive_Enumeration_v3_15.md', 'b070696c4cb7e850'),
@@ -124,7 +127,6 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('day1/Silence_of_Foundations_v3_18.md', '15fb6fc0bad1ea93'),
             ('day1/Spectral_Inertness_v3_15.md', '56a53f3a92112fe6'),
             ('phase1.5/proofs/THE_ALPOGE_ARCHIVE_BESIDE_WEILS_CRITERION_v1_24.md', 'b2884f62aa2d5387'),
-            ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md', 'b92d23287a5cf36a'),
             ('phase1.5/proofs/THE_EXCLUSION_ARGUMENT_FOR_XI_STEP_BY_STEP_v1_19.md', '636a13925c641f17'),
             ('day1/THE_INSTRUCTIONS_IN_THE_SPECIFICATION_OF_XI_v5_20.md', '28af9d45b7a16cb7'),
             ('phase1.5/rcurve/THE_LEVEL_CURVES_OF_THE_REAL_PART_OF_XI_v1_0_14.md', '22edfd3c32b36e69'),
@@ -132,7 +134,8 @@ STANDING = (('day1/A_Place_to_Stand_v7_39.md', '1b6e26afb0e072f3'),
             ('phase1.5/proofs/THE_RESIDUE_OF_RH_v2_28.md', '7296cbfe2a5701b3'),
             ('phase1.5/proofs/THE_UNCONDITIONAL_SURROUND_v1_24.md', 'c7384bff2be8095c'),
             ('day1/Third_Identity_Element_v4_19.md', '8a735d58002b90f1'),
-            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b869 ((R479)(2)): the eighteen papers with no key, at their digests inside 5245fb3a (scratch inside867.py)
+            ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_25.md', '555a02e21dce0195'),
+            ('day1/Which_Structure_Confines_v3_1_27.md', 'da2216ca1b11abbe'))   # ### b869 ((R479)(5)(a)): the nineteen papers with no edition, at their digests inside 2cffb4e9, each EQUAL to its blob at the papers` HEAD (scratch inside869.py)
 # ### b817 mend, THE AUTHOR'S WORD [W9] (15:55:20Z): "run the re-pin reader ... over it": with --accepted, the one edition of
 # ### data/b869_editions_accepted.json, The Control at Discriminant -23 v1.11, read the same way and banked apart (_accepted)
 ACC = '--accepted' in sys.argv
@@ -176,8 +179,8 @@ def papers(B):
             sys.exit('### %s AT %s NOT AT THE EDITIONS BANK`S DIGEST -- NOTHING READ' % (e['edition'], PP_REV))
         t = raw.decode('utf-8')
         out.append(('EDITION', e['edition'], B.title_of(t) or e['edition'], t))
-    # ### b869, (R479)(5)(a): "the eighteen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
-    # ### of the copy inside (the gated repository at 5245fb3a, as b855's closing lists them)
+    # ### b869, (R479)(5)(a): "the nineteen papers that take no edition are read as they stand inside", each at the papers' HEAD at the digest
+    # ### of the copy inside (the gated repository at 2cffb4e9, scratch inside869.py)
     for f, d in STANDING:
         raw = git(PP, 'cat-file', '-p', '%s:%s' % (PP_REV, f))
         if raw is None or not hashlib.sha256(raw).hexdigest().startswith(d):
@@ -466,7 +469,7 @@ def main(argv):
                     H += ['        ' + x for x in (d['cited_stmt'] or ['(absent)'])]
                     H.append('      AT THE NEWEST TAG %s (%s :%s):' % (d['newest'], d['new_path'], d['new_line']))
                     H += ['        ' + x for x in d['new_stmt']]
-        # ### b869 (R479)(2)(ii), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
+        # ### b869 (R479)(2)(io), (5)(a): THE ROWS THAT LEAVE BY A KEY, read from each edition's source at the papers' HEAD by the builder's
         # ### reader: a row of the source whose declarations (by their names; its label where it names none) stand in no row of its edition;
         # ### one disposition GONE a row, B3 of the monograph wanted. b869 mend before its bank: the dry of 02:36:49Z matched by the label
         # ### cell alone and read the rows of Paths whose label is a section, renumbered by the keys ((2)), as leaving (GONE 11, named 10);
@@ -483,7 +486,7 @@ def main(argv):
             etx = [x for _w, f_, _ti, x in P if f_ == e['edition']][0]
             ekeys = set(rowkey(c) for _h, trs, _p in B.tables(etx) for _l, c in trs)
             # ### b869 component 2 mend (19:18Z): the dry of 19:17:44Z read C16 as leaving, its names gaining a second declaration by
-            # ### WP-F2 ((2)(ii): "matches the rows of each edition to its predecessor's by label, no label moving at this act"); a row
+            # ### WP-F2 at b867 ((R479)(2)(io): "matches the rows of the edition to its predecessor's by label (b867's defect (d)), no label moving at this act"); a row
             # ### of the source stays where its label stands in its edition, or its names do
             elabels = set(c[0] for _h, trs, _p in B.tables(etx) for _l, c in trs)
             for _h, trs, _p in B.tables(stx):
@@ -498,7 +501,7 @@ def main(argv):
                     left.append(d)
                     allrows.append(d)
                     H.append('  LEFT BY A KEY | %s :%d, the source`s line | %s | %s | %s %s | GONE | %s' % (e['source'].split('/')[-1], ln, c[0], d['full'], k0, r0,
-                             'WANTED, NO ITEM ((2)(ii))' if not is_named(d) else 'NAMED, AN ITEM ((2)(ii))'))
+                             'WANTED, NO ITEM ((2)(io))' if not is_named(d) else 'NAMED, AN ITEM ((2)(io))'))
         H.append('  ### THE ROWS THAT LEAVE BY A KEY: %d ; wanted %d ; named %d' % (len(left), sum(1 for d in left if not is_named(d)), sum(1 for d in left if is_named(d))))
         if alpo:
             H += ['', '## THE ROWS OF A TABLE THE BUILDER`S READER DOES NOT READ (six cells, no Kernel and tag cell): each named, no disposition written']

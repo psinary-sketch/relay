@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
-"""tools/b869_errata.py -- b869, (R479)(9): THE DATED LINES OF ERRATA.md FOR THIS ACT'S ONE EDITION (b869 amendment row 2: the Control carried by (4)(e), no line for it).
+"""tools/b869_errata.py -- b869, (R479)(9): THE DATED LINE OF ERRATA.md FOR THIS ACT'S ONE EDITION, The Control at Discriminant -23 v1.32.
+
+b869's own: carried from tools/b867_errata.py by the standing carry (data/b869_carry_errata.txt) and set at step zero by scratch
+set869.py ((R479)(2)(io), (9): "THE TOOL FOR ERRATA IS SET FROM THESE WORDS AT STEP ZERO, to one line, its count of keys and its groups
+to this act's, G and V") to this act's name, counts and page: one mode, own; ERRATA ends at b867's dated line for the criterion paper
+v3.25 (read at step zero, :2570), the form (9) names. One dated line, "saying which edition of the paper is deposited
+(data/b860_deposited.txt at its record 36: v1.30), that the edition this one follows, v1.31, entered the gated repository at b864 and is
+not deposited, and in a sentence what the edition changes, by the keys as (4)(c) gives them" (DEP860, NINE); the keys of group G
+counted beside the version key, the gate's items and the route of entry said, no entry filed, each control able to fail and a
+control not as wanted holding the whole write. The paragraph below is b867's, its names shifted by the carry:
 
 b869's own: carried from tools/b855_errata.py by the standing carry (data/b869_carry_errata.txt; b855 -> b869, b852 -> b855, R465 -> R479,
 R462 -> R465) and set at step zero by scratch set867.py ((R479)(2)(ii), (9)) to this act's name, counts and page: one mode, own; ERRATA ends
@@ -51,18 +60,16 @@ LEVEL_CURRENCY = re.compile(r'currency → wave \([^)]*\)')
 HEAD_ONLY = ('OPP',)
 THETA = ("The earlier editions gave the one global step as an argument with no support named; what this edition says is that the step is "
          "argued on three supports, with the row of the determination at SIDE-lv-conservation v0.19.0.")
-# ### b869, (R479)(9): the sentence of the clause for each of the two papers, each the seat`s from (9) and (4)(c) (scratch set867.py
-# ### at step zero), each closing on a bracket that names its own paper`s keys of group F by the first and the last (a control below); no
+# ### b869, (R479)(9): the sentence of the clause for the one paper, the seat`s from (9) and (4)(c) (scratch set869.py
+# ### at step zero), closing on a bracket that names its own paper`s keys of group G by the first and the last (a control below); no
 # ### key writes a cell of a Correspondence and no line says Status cell. Each read against (9)`s words and against the paper`s gate read before the write.
 NINE = {
-    'OPP': ("In its Correspondence, the claim of row C13, which read as naming a function, now says what its statement says, that there is a test function of the class, vanishing outside [−log 1024, log 1024], at which the arithmetic side of Z has negative real part; and row C16, whose claim said located while its one declaration states a zero with real part other than 1/2 and names no place, now cites beside that declaration the statement of the same kernel at the same tag that gives the zero in a closed box, with its file and line, its claim says that the box lies to the right of the line, and its status says which statement gives which (WP-F1 and WP-F2)."),
-    'EPS_STRUCK': ("In §5, after the paragraph on how the law of the least negative coefficient is proved, it sets the family F_v = v ζ_K + (1 − v) L(s, ψ) with its three named members and the theorem that the principal form shows its sign last among its family: the coefficient of log F_v at p₁ is 3v − 1, negative for v below 1/3; the coefficient at p₁³p₂ is −27v(v − 1)²(3v − 1), negative for v above 1/3 other than 1; and at v = 1 no coefficient is negative; with one paragraph on what follows and on how the proof goes. At the foot of Appendix A it gives the statement again with its proof in the appendix's own steps, and the least index member by member; where the appendix restates the law, the law's name stands beside its number; the Summary takes one clause; the sentence under the Correspondence names both theorems; and the table of statements with no Lean statement and the table of the reach of each statement each take a row for the theorem (CT-F1 to CT-F7)."),
+    'EPS': ("In §5, after the paragraph on class number 2, it sets the function among the real combinations of the zeta functions of its field's ideal classes, the class family of the field, and states the theorem that the principal form shows its sign last among its family at class numbers 2 and 3, with what follows from it, the registered test at class numbers 4 to 7 reported as a result, the lists of fields complete by Watkins's classification, and the nearest case; a new Appendix B after Appendix A gives the theorem in two parts with its two proofs, the least index member by member at class number 3, and how a field of class number 4 to 7 is decided; where Appendix A restates the law, the law's name stands beside its number; the Summary takes one sentence; the sentence under the Correspondence names both theorems; the table of statements with no Lean statement takes three rows, the table of the reach of each statement one, and the Glossary one entry (CT-G1 to CT-G9)."),
 }
 # ### b869, (R479)(9): "saying which deposited edition the paper has (data/b860_deposited.txt)": each paper's record there, by its number,
 # ### with the version it gives; a control reads the record's version line and its file inside the gate; the edition's source, the edition
 # ### b864 entered, is not deposited, and the line says so
-NINE.pop('EPS_STRUCK')   # ### b869 amendment row 2: the Control takes no edition and no line; its sentence kept above as written, unused
-DEP860 = {'OPP': (21, 'v3.23')}
+DEP860 = {'EPS': (36, 'v1.30')}   # ### b869, (R479)(9): "data/b860_deposited.txt at its record 36: v1.30"
 
 
 
@@ -107,11 +114,11 @@ INFO = {
 }
 CFG = {
     'own': dict(
-        act='b869', ruling='R479', date='2026-12-30', prose='F', entered='',
-        keys_sha='f71d6abd2faa4150', n_keys=3, groups=dict(F=2, V=1),   # ### b869 mend after its dry of 19:52:03Z: part 2_keys reads the papers of the order alone, the one edition`s keys (part 2 holds 11, F 9 and V 2; the Control`s 8 carried by (4)(e))
+        act='b869', ruling='R479', date='2026-12-31', prose='G', entered='',
+        keys_sha='f6d193ac6981232c', n_keys=10, groups=dict(G=9, V=1),   # ### b869 ((R479)(9)): part 2`s 10 keys in its one paper, G 9 and V 1
         order=None, items=None, nogate=(), theta=(), ed=None,
         carried=(),   # ### b869 step zero, (R479)(3)(c): a gate read has no default, no paper carried; items read from each gate read
-        last_rx=r'^\*\*Dated line \(2026-12-29, b864, `\(R474\)`\(9\)\) — THE CONTROL AT DISCRIMINANT −23 v1\.31: ITS DEPOSITED EDITION IS v1\.30\.\*\*',   # ### b869 step zero: ERRATA :2568
+        last_rx=r'^\*\*Dated line \(2026-12-30, b867, `\(R477\)`\(9\)\) — WEIL POSITIVITY IS EQUIVALENT TO THE RIEMANN HYPOTHESIS v3\.25: ITS DEPOSITED EDITION IS v3\.23\.\*\*',   # ### b869 step zero: ERRATA :2570, b867`s line, the form (9) names
         bank='b869_errata'),
 }
 
@@ -339,19 +346,19 @@ def run(mode, how):
                   % (n, '' if n == 1 else 's', R, A, key, A))
         lines.append(h + ' ' + body + ' ' + s + ' No entry is filed by this line.')
     N = len(order)
-    case(len(lines) == N == 1 and all(('of group F of part 2' in l) for l in lines),
-         'one dated line a paper (%d of 1), each naming its keys of group F' % N)
+    case(len(lines) == N == 1 and all(('of group G of part 2' in l) for l in lines),
+         'one dated line a paper (%d of 1), each naming its keys of group G' % N)
     case(sum(1 for l in lines if ' Its Glossary: ' in l) == 0 and sum(len(glossary_of(PK[k])) for k in order) == 0,
          'no line names a Glossary apart, no key of group K at this act')
     def bracket(k):
         m = re.search(r'\(([^()]*)\)\.$', NINE[k])
-        return re.findall(r'[A-Z]{2}-F\d+', m.group(1)) if m else []
-    ga = dict((k, sorted((i for i, _d in PK[k] if group(i) == 'F'), key=lambda i: int(re.search(r'\d+$', i).group()))) for k in order)
+        return re.findall(r'[A-Z]{2}-G\d+', m.group(1)) if m else []
+    ga = dict((k, sorted((i for i, _d in PK[k] if group(i) == 'G'), key=lambda i: int(re.search(r'\d+$', i).group()))) for k in order)
     case(set(NINE) == set(order) and all(sum(1 for l in lines if NINE[k] in l) == 1 and NINE[k] in lines[order.index(k)] for k in NINE)
          and all(bracket(k) and set(bracket(k)) <= set(ga[k]) and bracket(k)[0] == ga[k][0] and bracket(k)[-1] == ga[k][-1]
                  and (len(ga[k]) > 2 or set(bracket(k)) == set(ga[k])) and (len(ga[k]) <= 2 or ' to ' in NINE[k][NINE[k].rindex('('):]) for k in NINE),
          '(R479)(9): the sentence of the clause for the one paper, once and in its own paper`s line alone, closing on a '
-         'bracket that names its own paper`s keys of group F, the first and the last, by a range where there are more than two')
+         'bracket that names its own paper`s keys of group G, the first and the last, by a range where there are more than two')
     case(sum(1 for k in NINE if 'Status cell' in NINE[k]) == 0 and sum(1 for k in order if k in DEP860) == len(order) == 1,
          '(R479)(2), (9): no key writes a cell of a Correspondence and no line says Status cell ; the one reads its deposited edition from data/b860_deposited.txt')
     case(sum(1 for l in lines if THETA in l) == len(C['theta']), 'the theta law said in the lines of %s and no other' % (', '.join(C['theta']) or 'none'))

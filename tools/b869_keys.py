@@ -1,29 +1,16 @@
 # -*- coding: utf-8 -*-
-"""tools/b869_keys.py -- b869, (R479)(4): THE KEYS OF PART 2 APPLIED TO THE TWO SOURCES, EACH EDITION A NEW FILE BESIDE ITS SOURCE.
-b869's own ((R479)(2)(ii), "FOR THE EDITIONS, THE TOOLS OF b864 ... each under this act's name and committed before its run, a dry run
-counted as a run, their counts set to 2 papers and 11 keys, the foot of the keys tool among them ... this act's group is F, and a control
-that reads the groups from the ids is set to the groups F and V in the same commit as the counts"): carried from tools/b864_keys.py by the
-standing carry (data/b869_carry_keys.txt) and set by scratch set867.py: part 2 dated 2026-12-30, the act's date (data/b869_keys.txt,
-17,680 bytes, sha256 f71d6abd2faa4150); N_PAPERS 2, N_KEYS 11, N_VERSION 2 (one a paper, the monograph taking no key, part 2's head :7);
-GROUPS F 9 and V 2, the foot's group F, in the same commit; ORDER part 2's two sources (:8 to :9), each the edition inside; DATE the
-act's; STOPPABLE REPLACE-PART; the synthetic row "REPLACE-PART across lines" and the row whose new text holds line ends run and printed
-before the dry run, as (2)(ii) orders, the anchor of CT-F2 holding a line end and the NEW of CT-F2, CT-F4, CT-F6 and CT-F7 holding
-line ends ((R479)(2)(ii), part 2's head :5); the planted row of the groups' control given the letter X, not a group of this act; b864's
-clause (2)(hz) read as (2)(ii). b864's own paragraph is replaced by this one (tools/b864_keys.py :2 to :12 holds it).
-b855's paragraph, its names shifted by the carry, as carried:
-b869's own ((R479)(2)(gg), "THE TOOLS OF b855 ARE THE TOOLS OF THIS ACT ... their counts set to 12 papers and to 50 keys or 49 by the
-verdict of (17), the foot of the keys tool among them ... this act's groups are F, G and Q, and a control that reads the groups from the ids
-is set to the groups F, G, Q and V in the same commit as the counts ... ONE KIND is used here, REPLACE-PART"; (4)(e): "Where the bank of (17)
-prints THE REGISTERED READING HOLDS, the seat takes the file for HOLDS ... or the run was not made, the seat takes the other file"): carried
-from tools/b855_keys.py by the standing carry (data/b869_carry_keys.txt) and set by scratch setkeys849.py: part 2 dated 2026-12-23, the
-act's date (data/b869_keys.txt, 24,153 bytes, sha256 d8f09993dfefa19e), and the one file of part 3 the last line of
-data/b869_residue_product.txt names (for HOLDS data/b869_keys_residue_holds.txt, 5,053 bytes, 02e244a955ec4868; else
-data/b869_keys_residue_other.txt, 3,505 bytes, 06af9a6ad0ae66ee), each read on its own at its delivered bytes and parsed apart, the rows
-joined; N_PAPERS 12, N_KEYS 46 + 4 or 46 + 3, N_VERSION 13 (part 2's 12, one a paper and two in the monograph, and part 3's 1); GROUPS
-F 30, G 4, Q 3 or 2 and V 13, the foot's groups F, G and Q, in the same commit; ORDER part 2's eleven sources (:8 to :18), then The
-Residue; DATE the act's; STOPPABLE REPLACE-PART; the synthetic row "REPLACE-PART across lines" run and printed before the dry run (US-F1,
-PS-F6, RS-Q1 and RS-Q3 hold line ends, (2)(gg)); the planted row of the groups' control given the letter X, Q being a group of this act;
-b855's clause (2)(gd) read as (2)(gg).
+"""tools/b869_keys.py -- b869, (R479)(4): THE KEYS OF PART 2 APPLIED TO THE ONE SOURCE, THE EDITION A NEW FILE BESIDE IT.
+b869's own ((R479)(2)(io), "FOR THE EDITION, THE TOOLS OF b867 ... Each carried tool is under this act's name and committed before its
+run, a dry run counted as a run, its counts set to 1 paper and 10 keys, the foot of the keys tool among them ... this act's group is G,
+and a control that reads the groups from the ids is set to the groups G and V in the same commit as the counts"): carried from
+tools/b867_keys.py by the standing carry (data/b869_carry_keys.txt) and set by scratch set869.py: part 2 dated 2026-12-31, the act's date
+(data/b869_keys.txt, 30,859 bytes, sha256 f6d193ac6981232c); N_PAPERS 1, N_KEYS 10, N_VERSION 1 (part 2's head :7); GROUPS G 9 and V 1,
+the foot's group G, in the same commit; ORDER part 2's one source (:8), the edition inside (b92d23287a5cf36a inside 2cffb4e9); DATE the
+act's; STOPPABLE REPLACE-PART, the one kind; STRUCK empty, no key struck after the opening; the synthetic row "REPLACE-PART across lines"
+and the row whose new text holds line ends run and printed before the dry run, the anchor of CT-G2 holding a line end and the NEW of
+CT-G2, CT-G4, CT-G6, CT-G7, CT-G8 and CT-G9 holding line ends ((R479)(2)(io)); the planted row of the groups' control given the letter X,
+not a group of this act. The paragraphs of b867, b864 and b855 that stood above b855's own (their names shifted by each carry, so that
+they read as this act's) are not repeated here: they stand in tools/b867_keys.py :2 to :26.
 b855's paragraph, as carried:
 
 b855 ((R465)(2)(fl), "THE TOOLS OF b840 ARE THE TOOLS OF THIS ACT ... their counts set to 20 papers and 260 keys, the foot of the keys
@@ -150,13 +137,13 @@ Committed before its run.
 
   synthetic  the synthetic rows of every kind on texts of the seat's own, printed, with the kind of (2)(gv) a failed row would stop; nothing
              read of a paper and nothing written
-  dry      the two compositions, each source read at the papers' HEAD by its blob and confirmed by part 2's size and sha256; each key's count;
+  dry      the one composition, its source read at the papers' HEAD by its blob and confirmed by part 2's size and sha256; each key's count;
            each composition's size and sha256 beside part 2's; the controls; nothing written
   write    the same; then, every control as wanted, each edition written as a new file at the name part 2 gives (mode x), read back, the
            sources unchanged; data/b869_editions.txt and .json
 
 (4)(a): a composition whose digest differs from part 2's is not written, both digests printed. (4)(b): a key found not once is returned with
-its id and count, and its paper takes no edition. The act's date by this tool (the host clock's UTC date) is part 2's 2026-12-30, or a
+its id and count, and its paper takes no edition. The act's date by this tool (the host clock's UTC date) is part 2's 2026-12-31, or a
 control reads NOT AS WANTED and no edition is written. The version keys are those part 2 labels "version", one a paper and two in the
 monograph, at its head and at its foot ((R479)(2)(gv), (4)(c)), each read by b779's reading (PLANTED VERSION); 14 in all (N_VERSION), the
 control on them set with the count in the commit that sets it ((2)(gv)).
@@ -183,21 +170,19 @@ import b869_worklist as K   # noqa: E402
 import b773_errata as E     # noqa: E402
 
 ACT, NL, PP = 'b869', '\n', K.PP
-PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b869_keys.txt'), 'f71d6abd2faa4150', 17680   # ### b869: the dating of 2026-12-30, the act's date, the author's word
-N_PAPERS, N_KEYS, N_VERSION = 2, 11, 2   # ### b869: (R479)(2)(ii) "their counts set to 2 papers and 11 keys"; part 2's head :7, the version keys 2
-GROUPS = dict(F=9, V=2)   # ### b869: part 2's head :7, by the ids' groups ((R479)(2)(ii): "this act's group is F ... the groups F and V")
-GL = 'FV'   # ### b869: the groups' letters, in part 2's order
+PART2, PART2_SHA, PART2_BYTES = os.path.join(D, 'b869_keys.txt'), 'f6d193ac6981232c', 30859   # ### b869: the dating of 2026-12-31, the act's date, the author's word
+N_PAPERS, N_KEYS, N_VERSION = 1, 10, 1   # ### b869: (R479)(2)(io) "its counts set to 1 paper and 10 keys"; part 2's head :7, the version key 1
+GROUPS = dict(G=9, V=1)   # ### b869: part 2's head :7, by the ids' groups ((R479)(2)(io): "this act's group is G ... the groups G and V")
+GL = 'GV'   # ### b869: the groups' letters, in part 2's order
 EBANK, EJSON = os.path.join(D, 'b869_editions.txt'), os.path.join(D, 'b869_editions.json')
-DATE = '2026-12-30'
+DATE = '2026-12-31'
 KINDS = ('REPLACE-PART', 'REPLACE-LINE', 'APPEND-TO-LINE', 'REMOVE-LINE', 'INSERT-AFTER', 'INSERT-BEFORE', 'PARAGRAPH-AFTER')
 # ### (R427)(4): part 2's order (its edition lines and its heads)
-ORDER = ('day1/WEIL_POSITIVITY_IS_EQUIVALENT_TO_THE_RIEMANN_HYPOTHESIS_v3_24.md',
-         'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md')   # ### b869: part 2`s two sources in its order (data/b869_keys.txt :8 to :9), each the edition inside ((R479)(2)(ii))
+ORDER = ('phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md',)   # ### b869: part 2`s one source (data/b869_keys.txt :8), the edition inside ((R479)(2)(io), (4)(a))
 RESIDUE = ORDER[0]   # ### b782's: the planted controls read on the first paper's keys (the name kept)
 RETURNED = {}   # ### b817: no key is returned but under (4)(b)
-# ### b869 amendment row 2 ((R479)(4)(e)): the author strikes CT-F4 after the opening (data/b869_author_words_preseal.txt :5); the paper that
-# ### holds it takes no edition at this act and is carried by one line of the closing: none of its keys is applied
-STRUCK = {'phase1.5/spectral/THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_31.md': 'CT-F4'}
+# ### b869 ((R479)(4)(e)): no key is struck after the opening; a strike would be entered as an amendment row and named here
+STRUCK = {}
 # ### (4)(e): the files with no version in their names beside the sources (read from the papers' tree at ac4ea525 by scratch keep814.py), none edited
 # ### b817: the file with no version in its name beside each source, read from the papers' tree at f89e4d31 (the criterion paper's REGISTRY
 # ### File cell, row d1-8 at REGISTRY :90, and Index Arity's, of b815's four)
@@ -207,7 +192,7 @@ KEEP = ('day1/A_Place_to_Stand.md', 'day1/Exhaustive_Enumeration.md', 'day1/Sile
         'day1/Which_Structure_Confines.md', 'phase1.5/method/INVARIANCE_BARRIERS.md', 'phase1.5/proofs/INDEX_ARITY_AT_THE_CRITICAL_LINE.md',
         'phase1.5/proofs/PATHS_TO_THE_CRITICAL_LINE.md', 'phase1.5/proofs/THE_RESIDUE_OF_RH.md', 'phase1.5/proofs/THE_UNCONDITIONAL_SURROUND.md',
         'phase1.5/simplicity/SIMPLICITY_OF_RIEMANN_ZEROS.md', 'phase1.5/spectral/BALANCE_AND_POSITIVITY.md', 'day1/ONE_PAGE_PROOF.md')
-STOPPABLE = ('REPLACE-PART',)   # ### b869, (R479)(2)(ii): "ONE KIND is used here, REPLACE-PART ... a row that fails stops the keys, no edition written"
+STOPPABLE = ('REPLACE-PART',)   # ### b869, (R479)(2)(io): "ONE KIND is used here, REPLACE-PART ... a row that fails stops the keys, no edition written"
 HEAD_RX = re.compile(r'^  (\S+\.md) : (\d+) bytes, sha256 ([0-9a-f]{64}) -> (\S+\.md) : (\d+) bytes, sha256 ([0-9a-f]{64}) ; keys (\d+)$',
                      re.M)
 SEC_RX = re.compile(r'^==== (\S+) ====$', re.M)
@@ -460,7 +445,7 @@ def run(mode):
             papers.append((r, None, None))
             continue
         if set(k['kind'] for k in ks) & set(STOPPED):
-            r['verdict'] = 'CARRIED: A SYNTHETIC ROW OF ITS KIND FAILED ((2)(ii)): %s' % ', '.join(sorted(set(k['kind'] for k in ks) & set(STOPPED)))
+            r['verdict'] = 'CARRIED: A SYNTHETIC ROW OF ITS KIND FAILED ((2)(io)): %s' % ', '.join(sorted(set(k['kind'] for k in ks) & set(STOPPED)))
             r['carried'] = True
             papers.append((r, None, None))
             continue
@@ -525,7 +510,7 @@ def run(mode):
         p_abs = [x for x in compose(resid[0][2], ks)[1] if x['id'] == ks[1]['id']][0]['count'] == 0
     NC = sum(1 for p in papers if p[0].get('carried'))
     UNV0 = 'CLEAN' if all(blob(f) is not None and E.git(PP, 'status', '--porcelain', '--', f).strip() == '' for f in KEEP) else 'NOT CLEAN'
-    # ### b869 step zero: the act's date is its opening row's (data/b869_steps.json, its first row, 2026-12-30T18:10:51Z), the date by which
+    # ### b869 step zero: the act's date is its opening row's (data/b869_steps.json, its first row, 2026-12-31T00:22:24Z), the date by which
     # ### part 2's dating was taken and banked in the commit that banks the ferry ((R479) PATHS); the host clock's date is printed beside it,
     # ### not compared (b855's reading, kept)
     _S0 = json.load(open(os.path.join(RELAY, 'data', 'b869_steps.json'), encoding='utf-8'))
@@ -533,7 +518,7 @@ def run(mode):
     TODAY = _S0[0]['at'][:10] if _S0 and _S0[0].get('phase') == 'step zero' else E.utc()[:10]
     CLOCK = E.utc()[:10]
     per = dict((s, sum(1 for k in keys if k['paper'] == s)) for s in ORDER)
-    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in GL)   # ### part 2's groups by the keys' ids (b869: Y, V)
+    gc = dict((g, sum(1 for k in keys if re.search(r'-%s\d' % g, k['id']))) for g in GL)   # ### part 2's groups by the keys' ids (b869: G, V)
     # ### b817 mend: the first form, -<G>\d+$, read 359 of group R (dry 15:21:03Z); part 2's ids WS-R0a, WS-R0b, WS-R0c carry a letter after
     # ### the digit; -<G>\d is the registry tool's own matcher (kinds())
     ctl = [('part 2 at its delivered bytes (%d bytes, sha256 %s; wanted %d, %s)' % (len(pb), E.sha(pb)[:16], PART2_BYTES, PART2_SHA),
@@ -560,7 +545,7 @@ def run(mode):
            ('each key found once but those returned under (4)(d): returned under (4)(b) %s' % (
                ', '.join('%s (%s)' % (i, r['source'].split('/')[-1]) for r in res for i in r['returned_b']) or 'none'),
             all(not r['returned_b'] for r in res) and len(res) == N_PAPERS - NC),
-           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(ii) or by (4)(e) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
+           ('THE COMPOSITIONS WITH EVERY KEY at part 2`s size and sha256: %d of %d (carried by (2)(io) or by (4)(e) %d)' % (sum(1 for r in res if r['full_equal']), N_PAPERS - NC, NC),
             sum(1 for r in res if r['full_equal']) == N_PAPERS - NC == len(res)),
            ('the files with no version in their names beside the sources (%d), each at the papers` HEAD and clean in the tree, not edited ((4)(d)): %s' % (
                len(KEEP), UNV0), UNV0 == 'CLEAN'),
@@ -595,7 +580,7 @@ def run(mode):
         '### each paper in (4)`s order: the source at HEAD by its blob, its size and sha256; the composition`s beside part 2`s expected; the',
         '### keys returned; no line of a paper printed. (N1): each composition`s digest equal to part 2`s with no key returned.',
         '### THE READING: b776`s reading %d carried (its lineage at tools/b776_keys.py), tools/b779_keys.py`s; part 2 of (R479) uses REPLACE-PART alone, '
-        'tested by the synthetic rows below, run and printed first ((2)(ii)); THE KINDS STOPPED: %s.' % (READING, ', '.join(STOPPED) or 'NONE'),
+        'tested by the synthetic rows below, run and printed first ((2)(io)); THE KINDS STOPPED: %s.' % (READING, ', '.join(STOPPED) or 'NONE'),
         '### A version in any number of parts, dated %s, the new above the old. (4)(d): no source and no file with no version in its name edited; no key touches an image line.' % DATE, '']
     for r, _cb, _s in papers:
         W.append('## %s -> %s' % (r['source'], r['edition']))
@@ -627,8 +612,8 @@ def run(mode):
     W += ['  %-160s %s' % (w, 'AS WANTED' if c else 'NOT AS WANTED') for w, c in ctl]
     n_eq = sum(1 for p in papers if p[0].get('verdict') == 'EQUAL')
     n_d = sum(1 for p in papers if p[0].get('verdict') == 'COMPOSED UNDER (4)(d)')
-    W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP F %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
-          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(ii) OR BY (4)(e) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['F'], gc['V'],
+    W += ['', '### ### **KEYS %d IN %d PAPERS (GROUP G %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, '
+          'COMPOSED UNDER (4)(d) %d ; CARRIED BY (2)(io) OR BY (4)(e) %d ; NOT WRITTEN, DIFFERING FROM PART 2 BY (4)(a) %d ; CONTROLS %d OF %d AS WANTED ; %s.**' % (N_KEYS, N_PAPERS, gc['G'], gc['V'],
               sum(1 for r in res for x in r['rows'] if x['verdict'] == 'APPLIED'), sum(len(r['returned_b']) for r in res),
               sum(len(r['returned_d']) for r in res), n_eq, n_d, NC, sum(1 for p in papers if p[0].get('verdict') == 'DIFFERS'), sum(1 for _w, c in ctl if c), len(ctl),
               ('WRITTEN' if mode == 'write' else 'DRY, NOTHING WRITTEN') if ok else 'HELD')]
@@ -645,7 +630,7 @@ def run(mode):
     if E.idcount(sect, I) or E.screened(sect)[0] or HM.count(sect):
         E.die('AN IDENTIFIER, THE ACCOUNT, A HOST FORM OR A SCREENED LINE IN THE BANK')
     wrote = []
-    # ### b869: no statement is set at this act ((R479)(2)(ii)); b842's step of (4)(f) taken out, each edition its composition
+    # ### b869: no statement is set at this act ((R479)(2)(io)); b842's step of (4)(f) taken out, each edition its composition
     for r, cb, _s in papers:
         if r['verdict'] not in ('EQUAL', 'COMPOSED UNDER (4)(d)'):
             continue
@@ -778,7 +763,7 @@ def main(argv):
         for w, ok in syn:
             print('  SYNTHETIC %-16s %-120s %s' % (syn_kind(w) or '-', w, 'AS WANTED' if ok else 'NOT AS WANTED'))
         st = stopped(syn)
-        print('### ### **SYNTHETIC ROWS %d ; AS WANTED %d ; OF REPLACE-PART %d (AS WANTED %d) ; OF REPLACE-LINE %d (AS WANTED %d) ; THE KINDS STOPPED BY (2)(ii): %s.**' % (
+        print('### ### **SYNTHETIC ROWS %d ; AS WANTED %d ; OF REPLACE-PART %d (AS WANTED %d) ; OF REPLACE-LINE %d (AS WANTED %d) ; THE KINDS STOPPED BY (2)(io): %s.**' % (
             len(syn), sum(1 for _w, ok in syn if ok), sum(1 for w, _o in syn if syn_kind(w) == 'REPLACE-PART'),
             sum(1 for w, ok in syn if ok and syn_kind(w) == 'REPLACE-PART'), sum(1 for w, _o in syn if syn_kind(w) == 'REPLACE-LINE'),
             sum(1 for w, ok in syn if ok and syn_kind(w) == 'REPLACE-LINE'),

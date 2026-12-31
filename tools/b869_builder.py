@@ -152,8 +152,8 @@ def main(argv):
     stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     eds = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b869_editions.json'), encoding='utf-8'))['papers']
            if e.get('verdict') == 'EQUAL']   # ### (5): the editions written, nineteen; the control paper's composition differs by (4)(a)
-    if len(eds) != 1:   # ### b869 amendment row 2: one edition, the Control carried by (4)(e) ; ((R479)(2)(ii), (5)(b)): the two editions written, each in its predecessor's place among the twenty inside; the count and the bank's labels set, nothing else (scratch set867.py)
-        die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 16' % len(eds))
+    if len(eds) != 1:   # ### b869 ((R479)(2)(io), (5)(b)): the one edition written, The Control at Discriminant -23 v1.32, in its predecessor's place among the twenty inside; the count and the bank's labels as b867 set them, nothing else (scratch set869.py)
+        die('THE EDITIONS BANK NAMES %d EDITIONS WRITTEN, NOT 1' % len(eds))
     if TW:
         acc = [e for e in json.load(io.open(os.path.join(RELAY, 'data', 'b869_editions_accepted.json'), encoding='utf-8'))['papers']
                if e.get('verdict') == 'ACCEPTED BY THE AUTHOR`S WORD [W9]' and e.get('read_back')]
