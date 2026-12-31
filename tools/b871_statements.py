@@ -32,28 +32,24 @@ import b871_worklist as K   # noqa: E402
 
 EF = 'D:/SIDE-explicit-formula'
 PSI = 'SIDEExplicitFormula/Schema/Field23/Psi/'
-FILES = ([p for k, p, _a, _b in K.NEW_LEAN_FILES_B829 if k == EF] + [p for k, p, _a, _b in K.NEW_LEAN_FILES_B830 if k == EF]
-         + [p for k, p, _a, _b in K.NEW_LEAN_FILES if k == EF])
+LISTED = [p for k, p, _a, _b in K.NEW_LEAN_FILES if k == EF]   # ### SET AT b871 ((R481)(6)(a)): the new files of the list of (3)(g), read where each stands at the commit
+FILES = list(LISTED)
 OUT = os.path.join(D, 'b871_statements.txt')
 NL = '\n'
 # ### (5)(ii): the clause's items, each with the names the seat reads as answering it (the order the clause gives)
-CITE = (('the definition psiLam', ('psiLam',)),
-        ('the definition psiFn', ('psiFn',)),
-        ('the functional equation', ('psiLam_one_sub', 'psiFn_FE')),
-        ('the series for Re s > 1', ('psi_series', 'psiFn_LSeries')),
-        ('the existence of an edge', ('psi_exists_edge',)),
-        ('the two half-planes with no zero', ('psiLam_ne_zero_of_edge_le', 'psiLam_ne_zero_of_re_le')),
-        ('the configuration with its membership statement', ('psiConfig', 'psiConfig_mem_iff')),
-        ('the orders of the two functions set beside each other', ('psi_order_eq',)),
-        ('the count', ('psi_exists_count', 'psiCount_holds')),
-        ('the explicit formula with no pole term', ('psi_explicitFormula',)),
-        ('the criterion', ('psi_criterion',)),
-        ('the statement of the three arithmetic sides at the field', ('field23_psi_sides',)))
-CRITERION = 'psi_criterion'
+CITE = (('the reading with its zero side and its count', ('ofWeil', 'ofWeil_zeroSide', 'ofWeil_count')),   # ### SET AT b871, (R481)(6)(a)
+        ('the sum with its count and its zero side', ('famJoin', 'famJoin_count', 'famJoin_zeroSide')),
+        ('the product lemma in the family`s type', ('famJoin_productLemma',)),
+        ('the configuration of the three with its carrier', ('threeConfig', 'threeConfig_carrier')),
+        ('the multiplicity at a zero of psiLam', ('threeConfig_mult_two',)),
+        ('the explicit formula of the three', ('three_explicitFormula',)),
+        ('the criterion', ('three_criterion',)),
+        ('the criterion beside the control`s verdict', ('three_beside_control',)),
+        ('the weight with the prime terms joined, where built', ('threeWeight', 'threeWeight_primeTerm', 'three_side_joined')),
+        ('the values beside the control`s, where built', ('threeWeight_values', 'threeWeight_beside_control', 'threeWeight_six_probe')))
+CRITERION = 'three_criterion'
 # ### (5)(iii): the three readings of the route checks, each by its bank and the opening of its line (read from the bank at the run)
-ROUTE = (('b829', 'data/b829_route_check.txt', '### THE ROUTE CHECK:'),
-         ('b830', 'data/b830_route_check.txt', '### THE ROUTE CHECK:'),
-         ('b832', 'data/b832_route_check.txt', '### THE ROUTE CHECK:'))
+ROUTE = (('b871', 'data/b871_route_check.txt', '### ### **THE ROUTE CHECK:'),)   # ### SET AT b871: the one route check of (5)(a), by its foot line
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?((?:noncomputable\s+|private\s+|protected\s+)*)(def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+([^\s:({\[]+)')
 IDENT = re.compile(r"[A-Za-z_\u0370-\u03ff][A-Za-z0-9_'\u0370-\u03ff.]*")
 
@@ -157,19 +153,21 @@ def build(rev, tag=None):
     tagged = None
     if tag:
         tagged = subprocess.run(['git', '-C', EF, 'rev-parse', '-q', '--verify', tag + '^{commit}'], capture_output=True, text=True).stdout.strip()
+    FILES[:] = [p for p in LISTED if subprocess.run(['git', '-C', EF, 'cat-file', '-e', '%s:%s' % (full, p)], capture_output=True).returncode == 0]
     R = read(full)
     where = {}
     for p, src, ds in R:
         for (i, mods, kind, nm) in ds:
             where.setdefault(nm, []).append((p, i, kind, src))
     known = set(where)
-    L = ['b871 -- (R481)(5): THE BANK OF THE BUILD`S STATEMENTS, READ FROM %s AT %s (tools/b871_statements.py)' % (PSI, full[:8]), '']
+    L = ['b871 -- (R481)(6)(a): THE BANK OF THE BUILD`S STATEMENTS, READ FROM THE NEW FILES OF (3)(g) AT %s (tools/b871_statements.py) ; listed %d, standing at the commit %d' % (
+        full[:8], len(LISTED), len(R)), '']
     if tag and tagged == full:
         L.append('### THE TAG: %s at %s (read peeled at the kernel`s clone); each line number below is one at the tag.' % (tag, full))
     elif tag:
         L.append('### THE TAG NAMED %s DOES NOT READ AT %s (it reads %s): NOT GIVEN AS THE TAG.' % (tag, full[:8], tagged[:8] if tagged else 'ABSENT'))
     else:
-        L.append('### THE COMMIT TO BE TAGGED: %s, the head of the branch of the build push-b829-psi; NO TAG AT THE WRITING (the head names it where it is cut).' % full)
+        L.append('### THE COMMIT TO BE TAGGED: %s, the head of the branch of the build push-b871-three; NO TAG AT THE WRITING (the head names it where it is cut).' % full)
     L += ['### Read only, by git show at the commit, in the order the build wrote the files: %d files, %d declarations. Each statement is cut at its first `:=`.' % (
         len(R), sum(len(ds) for _p, _s, ds in R)),
           '### The bank says of no statement what its grade is: the grade is the navigator`s read, written in the papers act`s keys. No figure of a zero is printed.', '']
@@ -196,7 +194,7 @@ def build(rev, tag=None):
                 L.append('    ' + s)
             bs = binders(st, nm)
             L.append('    THE HYPOTHESES AS THE FILE BINDS THEM: %s' % (' ; '.join(bs) if bs else 'NONE (no binder before the statement`s colon)'))
-    L += ['', '### THE THREE READINGS OF THE ROUTE CHECKS, EACH BY ITS BANK AND LINE (the same three for each statement above)']
+    L += ['', '### THE READING OF THE ROUTE CHECK, BY ITS BANK AND LINE (the same for each statement above)']
     for act, bank, n, line in rt:
         L.append('  %s: relay %s :%s -- %s' % (act, bank, n, line))
     cr = where.get(CRITERION, [])
@@ -223,10 +221,10 @@ def build(rev, tag=None):
             L.append('  [%d] %s%s %s -- :%d-:%d' % (n, (mods + ' ') if mods else '', kind, nm, i, last))
             for s in st.split(NL):
                 L.append('    ' + s)
-    L += ['', '### ### **THE STATEMENTS BANK: FILES %d ; DECLARATIONS %d ; CITABLE ITEMS %d, NAMES %d, NOT FOUND %d%s ; ROUTE READINGS %d OF 3 ; THE CRITERION`S CALLS %s ; AT %s%s.**' % (
+    L += ['', '### ### **THE STATEMENTS BANK: FILES %d ; DECLARATIONS %d ; CITABLE ITEMS %d, NAMES %d, NOT FOUND %d%s ; ROUTE READINGS %d OF 1 ; THE CRITERION`S CALLS %s ; AT %s%s.**' % (
         len(R), n, len(CITE), sum(len(x[1]) for x in CITE), len(missing), (' (%s)' % ', '.join(missing)) if missing else '',
         sum(1 for r in rt if r[2]), 'NOT FOUND' if calls is None else len(calls), full[:8], (' ; THE TAG %s' % tag) if tag and tagged == full else ' ; NO TAG')]
-    ok = not missing and all(r[2] for r in rt) and calls is not None and len(R) == 14 and (not tag or tagged == full)
+    ok = not missing and all(r[2] for r in rt) and calls is not None and len(R) >= 2 and (not tag or tagged == full)
     return NL.join(L) + NL, ok
 
 
@@ -243,8 +241,8 @@ def controls():
     src2 = ['theorem crit : P := by', '  -- uses bar in a comment', '  exact foo.trans bar_x', 'def bar_x : Nat := 1']
     c = body_calls(src2, [(1, '', 'theorem', 'crit'), (4, '', 'def', 'bar_x')], 'crit', {'crit', 'foo', 'bar', 'bar_x'})
     out.append(('the criterion`s calls read from its body, a name in a comment not read', c == ['foo', 'bar_x']))
-    out.append(('the files fourteen, all under Psi/', len(FILES) == 14 and all(p.startswith(PSI) for p in FILES)))
-    out.append(('the citable list twelve items', len(CITE) == 12))
+    out.append(('the files listed five, the new files of (3)(g)', len(LISTED) == 5))
+    out.append(('the citable list ten items', len(CITE) == 10))
     return out
 
 

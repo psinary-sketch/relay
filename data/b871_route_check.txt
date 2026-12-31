@@ -1,0 +1,86 @@
+b871 -- THE ROUTE CHECK, (R481)(5)(a), by tools/b871_route_check.py at SIDE-explicit-formula d69667e5 (the branch push-b871-three)
+
+### read only, by git show at the commit; comments blanked before the code is read; no numeral of Schema/ZQ/OffZero/ printed ((15)).
+
+## THE CONTROLS
+  (R1) a criterion with a hypothesis read YES, one with none NO: AS WANTED
+  (R2) a product lemma with a further hypothesis read YES, one with two configurations and two counts NO: AS WANTED
+  (R3) a proof calling the verdict by name read YES, the name in a comment alone NO: AS WANTED
+  (R4) a statement that a zero of psiLam exists, and one of a point of the field`s carrier, read YES; one with no ∃, and one whose ∃ is a count`s constant, NO: AS WANTED
+  (R5) a planted box`s numerals found in a planted file, a file with none clean (the numerals not printed): AS WANTED
+
+## SIDEExplicitFormula/Schema/ZQ/FamPair.lean -- 251 lines, 24 theorems
+  ofWeil_edge  :56  hypotheses (C : WeilConfig)
+  ofWeil_carrier  :58  hypotheses (C : WeilConfig)
+  ofWeil_mult  :60  hypotheses (C : WeilConfig) (ρ : ℂ)
+  ofWeil_zeroSide  :63  hypotheses (C : WeilConfig) (k : ℝ → ℂ)
+  ofWeil_N  :66  hypotheses (C : WeilConfig) (T₁ T₂ : ℝ)
+  ofWeil_count_of  :69  hypotheses (C : WeilConfig) {A₀ : ℝ} (h : HCount C.toZeroConfig A₀)
+  ofWeil_count  :73  hypotheses (C : WeilConfig)
+  ofWeil_ef  :78  hypotheses (C : WeilConfig) (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k) (he : ∀ x : ℝ, k (-x) = k x)
+  famReflect_mem_iff  :86  hypotheses (Z : FamConfig) (ρ : ℂ)
+  famOn_of_mem  :96  hypotheses {Z : FamConfig} {ρ : ℂ} (h : ρ ∈ Z.carrier)
+  famOn_reflect  :98  hypotheses (Z : FamConfig) (ρ : ℂ)
+  famJoin_edge  :137  hypotheses (Z₁ Z₂ : FamConfig)
+  famJoin_carrier  :140  hypotheses (Z₁ Z₂ : FamConfig)
+  famJoin_mult  :143  hypotheses (Z₁ Z₂ : FamConfig) (ρ : ℂ)
+  famJoin_N  :148  hypotheses (Z₁ Z₂ : FamConfig) (T₁ T₂ : ℝ)
+  famJoin_count  :164  hypotheses {Z₁ Z₂ : FamConfig} {A₁ A₂ : ℝ} (h₁ : famHCount Z₁ A₁) (h₂ : famHCount Z₂ A₂)
+  famJoin_zeroSide  :175  hypotheses {Z₁ Z₂ : FamConfig} {A₁ A₂ : ℝ} (h₁ : famHCount Z₁ A₁) (h₂ : famHCount Z₂ A₂) {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k) (hs : HasCompactSupport k)
+  famJoin_productLemma  :197  hypotheses {Z₁ Z₂ : FamConfig} {A₁ A₂ : ℝ} (h₁ : famHCount Z₁ A₁) (h₂ : famHCount Z₂ A₂)
+  famJoin_ofWeil  :213  hypotheses (C₁ C₂ : WeilConfig)
+  ofWeil_criterion  :222  hypotheses (C : WeilConfig)
+  ofWeil_field23  :230  hypotheses (none)
+  famJoin_self_carrier  :235  hypotheses (Z : FamConfig)
+  famJoin_self_mult  :238  hypotheses (Z : FamConfig) {ρ : ℂ} (h : ρ ∈ Z.carrier)
+  famJoin_self_iff  :245  hypotheses {Z : FamConfig} {A₀ : ℝ} (h : famHCount Z A₀)
+
+## SIDEExplicitFormula/Schema/Field23/ThreeChars.lean -- 148 lines, 9 theorems
+  psi_count_at  :43  hypotheses {E : ℝ} (hE : SignedEdge psiA E)
+  threeConfig_carrier  :54  hypotheses {E : ℝ} (hE : SignedEdge psiA E)
+  threeConfig_edge_free  :60  hypotheses {E E' : ℝ} (hE : SignedEdge psiA E) (hE' : SignedEdge psiA E')
+  threeConfig_count  :65  hypotheses {E : ℝ} (hE : SignedEdge psiA E)
+  threeConfig_mult_two  :74  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {s : ℂ} (hs : psiLam s = 0)
+  three_explicitFormula  :87  hypotheses {E : ℝ} (hE : SignedEdge psiA E) {k : ℝ → ℂ} (hk : B321.classK k)
+  field23_carrier_online_iff  :105  hypotheses (none)
+  three_criterion  :113  hypotheses (none)
+  three_beside_control  :137  hypotheses (none)
+
+## SIDEExplicitFormula/Schema/Field23/ThreeWeights.lean -- 197 lines, 25 theorems
+  threeWeight_eq_combo  :46  hypotheses (none)
+  threeWeight_primeTerm  :52  hypotheses {k : ℝ → ℂ} (hk : B321.classK k)
+  three_side_joined  :63  hypotheses {k : ℝ → ℂ} (hk : B321.classK k)
+  quad23_two  :71  hypotheses (none)
+  quad23_three  :75  hypotheses (none)
+  quad23_four  :79  hypotheses (none)
+  quad23_eight  :83  hypotheses (none)
+  vonMangoldt_four  :87  hypotheses (none)
+  vonMangoldt_eight  :92  hypotheses (none)
+  not_isPrimePow_six  :97  hypotheses (none)
+  vonMangoldt_six  :101  hypotheses (none)
+  c23_two  :107  hypotheses (none)
+  c23_three  :114  hypotheses (none)
+  c23_four  :121  hypotheses (none)
+  c23_six  :128  hypotheses (none)
+  c23_eight  :133  hypotheses (none)
+  threeWeight_two  :141  hypotheses (none)
+  threeWeight_three  :146  hypotheses (none)
+  threeWeight_four  :151  hypotheses (none)
+  threeWeight_six  :156  hypotheses (none)
+  threeWeight_eight  :161  hypotheses (none)
+  threeWeight_values  :167  hypotheses (none)
+  threeWeight_beside_control  :175  hypotheses (none)
+  threeWeight_cancels_two  :184  hypotheses (none)
+  threeWeight_six_probe  :189  hypotheses (none)
+
+## SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean -- NOT AT THIS COMMIT
+
+## SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean -- NOT AT THIS COMMIT
+
+## (R1) THE CRITERION OR THE STATEMENT BESIDE THE CONTROL BINDS A HYPOTHESIS OR AN EDGE: NO ; read three_criterion, three_beside_control
+## (R2) THE PRODUCT LEMMA BINDS A HYPOTHESIS BEYOND ITS TWO CONFIGURATIONS AND A COUNT FOR EACH: NO
+## (R3) THE CONTROL`S VERDICT CALLED BY NAME, PROVED A SECOND TIME NOWHERE: YES ThreeChars.lean :144 fam_criterion_control
+## (R4) A NEW STATEMENT ASSERTS THAT A ZERO EXISTS OF psiLam, OF zeta OR OF A DIRICHLET L-FUNCTION: NO
+## (R5) THE FILE OF (4)(d) HOLDS A NUMERAL OF THE BOX: NOT AT THIS COMMIT
+
+### ### **THE ROUTE CHECK: theorems 58 in 3 files (2 not at this commit) ; (R1) NO ; (R2) NO ; (R3) YES ; (R4) NO ; (R5) NOT AT THIS COMMIT ; AS THE EXPECTATIONS NAME (N5): YES.**
