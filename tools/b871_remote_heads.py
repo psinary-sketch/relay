@@ -16,6 +16,9 @@ A read that is refused is printed UNREAD and not tried again. b824's planted con
 or account is printed or written: each repository is named by its role.
 
 CHANGED FROM b832's: the act's name, and the kernel's main and v0.63 as above. compare(), remote(), controls() and read() as b824's.
+SET AT b871 COMPONENT 5 ((R481)(5)(f), (15)): the tag v0.65 at 48e0b264 where it is cut (absent where not), v0.64 unmoved at 80f6d356 with
+its object, main against the read-back of this act's push of it (else 8228e207, as b870 left it), and the branch push-b871-three against
+the read-back of its last push; the lines above that name v0.63, 4a5ce557, ec8ac850 and push-b829-psi are b832's as carried.
 
 Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b871_remote_heads.txt stands.
 
@@ -92,12 +95,12 @@ def last_row(act, repo_key, dd=D):
 
 
 EF, EF_PATH = 'SIDE-explicit-formula', 'D:/SIDE-explicit-formula'
-NEW_TAG = 'v0.63'          # ### (R481)(4)(iv): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
-TIP = '4a5ce557'  # ### the commit to be tagged, [T](1), by its prefix
-PREV_TAG, PREV_AT, PREV_OBJ = 'v0.62', 'ec8ac850ff05ff28e3fd72fe0117118baee8d10b', 'a9526fe29fd57653e8a73f27ec496a4b967ca1a1'
-MAIN_BEFORE = 'ec8ac850'   # ### the kernel's main at this act's opening, b825's tag v0.62 (read at b871's step zero, data/b871_files_differ.txt)
-BRANCH = 'push-b829-psi'   # ### the act's branch of the kernel, the branch of the build
-BRANCH_RB = re.compile(r'^push_gated: branch push-b829-psi read back at the remote: ([0-9a-f]{7,40})\s*$', re.M)
+NEW_TAG = 'v0.65'          # ### SET AT b871 component 5, (R481)(5)(f): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+TIP = '48e0b264'  # ### the commit to be tagged, the head of push-b871-three after the comment mend, by its prefix
+PREV_TAG, PREV_AT, PREV_OBJ = 'v0.64', '80f6d356f878350097dd0aafa89676bba60707df', '95e31ef8db88da0efcadd4d0e3944ba33eb4944d'   # ### v0.64 unmoved (read in the clone at component 5)
+MAIN_BEFORE = '8228e207'   # ### the kernel's main at this act's opening, as b870 left it
+BRANCH = 'push-b871-three'   # ### the act's branch of the kernel, the branch of the build
+BRANCH_RB = re.compile(r'^push_gated: branch push-b871-three read back at the remote: ([0-9a-f]{7,40})\s*$', re.M)
 OTHERS = (('SIDE-kernel', 'D:/SIDE-kernel'), ('SIDE-lv-conservation', 'D:/SIDE-lv-conservation'))
 
 
@@ -138,16 +141,16 @@ def wanted():
     mcap, mrb = last_capture(ACT, EF)
     bcap, brb = last_branch(ACT, EF)
     refs = [('refs/heads/main', 'commit', mrb or sha_or_none(EF_PATH, MAIN_BEFORE), sha_or_none(EF_PATH, 'refs/heads/main'),
-             ('the read-back of %s' % mcap) if mrb else 'ec8ac850, v0.62`s commit: no push of main at this act'),
+             ('the read-back of %s' % mcap) if mrb else '8228e207, main as b870 left it: no push of main at this act'),
             ('refs/heads/%s' % BRANCH, 'commit', brb or sha_or_none(EF_PATH, 'refs/heads/%s' % BRANCH), sha_or_none(EF_PATH, 'refs/heads/%s' % BRANCH),
              ('the read-back of %s, the branch kept' % bcap) if brb else 'the clone`s, not pushed at this act, the branch kept')]
     tobj = sha_or_none(EF_PATH, 'refs/tags/%s' % NEW_TAG)
     tpeel = sha_or_none(EF_PATH, '%s^{commit}' % NEW_TAG)
     if tobj:
-        refs += [('refs/tags/%s' % NEW_TAG, 'commit', tpeel if tpeel.startswith(TIP) else TIP, tpeel, 'the tag of (4)(iv), its commit, at 4a5ce557'),
-                 ('refs/tags/%s' % NEW_TAG, 'object', tobj, tobj, 'the tag of (4)(iv), its object as the clone holds it')]
+        refs += [('refs/tags/%s' % NEW_TAG, 'commit', tpeel if tpeel.startswith(TIP) else TIP, tpeel, 'the tag of (5)(f), its commit, at %s' % TIP),
+                 ('refs/tags/%s' % NEW_TAG, 'object', tobj, tobj, 'the tag of (5)(f), its object as the clone holds it')]
     else:
-        refs += [('refs/tags/%s' % NEW_TAG, 'absent', '', '', 'NO TAG CUT AT THIS ACT ((4)(v), (vi)): the clone holds none, and the remote is wanted without one')]
+        refs += [('refs/tags/%s' % NEW_TAG, 'absent', '', '', 'NO TAG CUT AT THIS ACT ((5)(g)): the clone holds none, and the remote is wanted without one')]
     refs += [('refs/tags/%s' % PREV_TAG, 'commit', PREV_AT, sha_or_none(EF_PATH, '%s^{commit}' % PREV_TAG), 'the tag before, its commit, unmoved'),
              ('refs/tags/%s' % PREV_TAG, 'object', PREV_OBJ, sha_or_none(EF_PATH, 'refs/tags/%s' % PREV_TAG), 'the tag before, its object, unmoved'),
              ('refs/tags/', 'tagset', '', tagset(path), 'the remote`s tag names equal to the clone`s')]
