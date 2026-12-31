@@ -84,7 +84,7 @@ CLAUSES = (
     ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist set to (R480), the W list banked ; no amendment row after row 1'),
     ('(R396)(2)(d)', 'PROBE OUTPUT OUTSIDE THE TRACKED TREE', 'USED: the seat`s makers, tests and waits in the scratch folder (wftest870.py, wfdiff870.py, closure870.py, '
      'trialtarget870.py, wait870.py, trial870.py), the runs` artifacts in the act`s run folder on the data volume'),
-    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push of the relay ; no relay push refused'),
+    ('(R396)(2)(e)', 'BANKS PUSHED, THE PUSH CHECK READ BEFORE EACH PUSH', 'USED: the push check read before each push of the relay ; one relay push refused by it, at 09:28:02Z (a pushed bank rewritten, data/b870_defects.txt, a line set inside (d)), nothing pushed, the bank set back to its pushed form with the line appended and pushed at 09:31:43Z (events (33))'),
     ('(R396)(2)(f)', 'A ROW AFTER THE SEAL IN THE COUNTER`S FORM', 'a record close takes no seal ; every row of the events and defects banks carries its actor and tag'),
     ('(R396)(2)(g)', 'THE DEFAULT AT A REFUSAL OF THE CLOSE', 'NOT USED: no refusal of the close met to this page'),
     ('(R396)(2)(h)', 'THE HOST`S RESTART FLAG', 'USED at every commit: the flag read, clear at each'),
@@ -338,7 +338,10 @@ def closing(mode):
     run_to_q = C.hours(OPENING, ask) if ask else C.hours(OPENING, now)
     run_h = C.hours(OPENING, now) - wait / 3600.0
     added = [x.split() for x in C.gout(RELAY, 'log', '--format=%ct %h', '--', 'tools/b870_close.py').split(NL) if x.strip()]
-    rewrites = [x for x in added if int(x[0]) > calendar.timegm(time.strptime(OPENING, '%Y-%m-%dT%H:%M:%SZ')) + 3 * 3600]
+    # ### the commit that wrote this tool whole (60a82236) and each after it, by its hash (the log newest first); the window of three hours
+    # ### after the opening read neither, the tool written whole at 07:1xZ, before it (the dry of 14:22:59Z printed mends 0 and the close begun now)
+    whole = [n for n, x in enumerate(added) if x[1].startswith('60a8223')]
+    rewrites = added[:whole[0] + 1] if whole else []
     begun = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(rewrites[-1][0]))) if rewrites else now
     mends = max(len(rewrites) - 1, 0)
     bad_rows = [(b['repo'], c[:8], s) for b in backs for c, s in b['rows'] if s not in ('AT THE REMOTE MAIN', 'AN ANCESTOR OF THE REMOTE MAIN')]
