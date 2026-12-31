@@ -12,6 +12,7 @@ before anything is written. Where the platform refuses the list, the refusal is 
 
   python -X utf8 -u tools/b871_saves.py read dry       prints the reading, writes nothing
   python -X utf8 -u tools/b871_saves.py read first     writes data/b871_saves.txt (new)
+  python -X utf8 -u tools/b871_saves.py read mended    appends the step-zero reading after the mend of its predicate (defects (b))
   python -X utf8 -u tools/b871_saves.py read again     appends the reading of (6) after the bank's last line
 """
 import datetime as DT
@@ -64,13 +65,17 @@ def read_list():
 
 
 def main(argv):
-    if len(argv) != 2 or argv[0] != 'read' or argv[1] not in ('dry', 'first', 'again'):
+    if len(argv) != 2 or argv[0] != 'read' or argv[1] not in ('dry', 'first', 'mended', 'again'):
         sys.exit(__doc__)
+    t0 = 'TAIL' if 'kernel-build-x-8228e2070ed1'.rsplit('-', 1)[-1].startswith(EXPECT_TAIL) and not 'kernel-build-x-8228e2070ed1'.endswith(EXPECT_TAIL) else 'NOT AS WANTED'
+    print('THE CONTROL OF THE MEND: a key ending in the whole hash read by its opening tail: %s' % ('AS WANTED' if t0 == 'TAIL' else t0))
+    if t0 != 'TAIL':
+        sys.exit('### THE CONTROL NOT AS WANTED -- NOTHING WRITTEN')
     mode = argv[1]
     exp = expected()
     now = DT.datetime.now(DT.timezone.utc).replace(microsecond=0).strftime('%Y-%m-%dT%H:%M:%SZ')
     ents, refusal = read_list()
-    L = ['## THE READING OF %s (%s), by tools/b871_saves.py read %s' % (now, '(R481)(3)(e), at step zero' if mode != 'again' else '(R481)(6), after (5)', mode)]
+    L = ['## THE READING OF %s (%s), by tools/b871_saves.py read %s' % (now, {'again': '(R481)(6), after (5)', 'mended': '(R481)(3)(e), at step zero, read again after the mend of the predicate (defects (b)); this reading governs the opening'}.get(mode, '(R481)(3)(e), at step zero'), mode)]
     if refusal:
         L += ['  ' + refusal, '### ### **THE LIST NOT READ: THE REFUSAL ABOVE ; THE ACT GOES ON BY (4) ((3)(e)).**']
     else:
@@ -85,11 +90,15 @@ def main(argv):
         tot = sum(e['size'] for e in ents)
         L.append('  THE COUNT %d ; THE SUM %d bytes (%.1f MB)' % (len(ents), tot, tot / 1048576.0))
         L.append('  THE SAVE (R481)(3)(e) NAMES, by its key as its row banks it, under %s, the key ending %s, %d bytes:' % (EXPECT_REF, EXPECT_TAIL, EXPECT_SIZE))
-        held = dict((e['key'], e) for e in ents)
         nf = 0
         for word, f, run, k in exp:
-            e = held.get(k)
-            ok = bool(e) and e['ref'] == EXPECT_REF and k.endswith(EXPECT_TAIL)
+            # ### mended at b871 step zero (defects (b)): the key ends in the commit's whole hash, which the tail opens; and one key may
+            # ### stand under two refs (b870's branch and main), so the entry is the one under the ref named
+            same = [e for e in ents if e['key'] == k]
+            e = ([x for x in same if x['ref'] == EXPECT_REF] or same or [None])[0]
+            ok = bool(e) and e['ref'] == EXPECT_REF and k.rsplit('-', 1)[-1].startswith(EXPECT_TAIL)
+            if len(same) > 1:
+                L.append('    (the key stands under %d refs: %s)' % (len(same), ', '.join('%s %d bytes' % (x['ref'], x['size']) for x in same)))
             nf += 1 if ok else 0
             L.append('    %s, run %s (%s): %s -- %s' % (word, run, f, k, ('FOUND, under %s, %d bytes%s, made %s, last read %s' % (
                 e['ref'], e['size'], '' if e['size'] == EXPECT_SIZE else ' (THE SIZE DIFFERS FROM THE BANK`S)', e['created'], e['last'])) if ok else
@@ -104,7 +113,7 @@ def main(argv):
         with open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(head + text)
         print('WRITTEN data/b871_saves.txt')
-    elif mode == 'again':
+    elif mode in ('again', 'mended'):
         prior = io.open(BANK, encoding='utf-8').read()
         with open(BANK, 'a', encoding='utf-8', newline='\n') as fh:
             fh.write(('' if prior.endswith(NL) else NL) + NL + text)
