@@ -1,0 +1,44 @@
+b871 -- STEP ZERO, (R481)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (2026-12-31T16:33:39Z)
+
+### written by tools/b871_price.py, committed before its run, from the step rows of b831, b832 and b870 ((2)(iu), (3)(a), (b)); the parts none of them had by the
+### seat`s estimates, each named; its json data/b871_price.json written by the same run. No dispatch is sent and no module built by this tool.
+
+## THE SPANS READ
+  close832   b832 rows 24 to 27, 13:32:52 to 13:43:45, 0.18 h (21b55a5d to 4ac3b3b8)
+  close870a  b870 rows 31 to 32, 09:24:58 to 09:28:41, 0.06 h (422d96de to e813d167)
+  close870b  b870 rows 33 to 35, 14:24:42 to 14:34:24, 0.16 h (0bb84cb2 to 4c865bb3)
+  grp831a    b831 rows 10 to 12, 05:20:21 to 05:39:20, 0.32 h (0dcb42fb to a2e08647)
+  grp831b    b831 rows 13 to 20, 05:42:00 to 06:19:10, 0.62 h (72d8db8c to 0f5cca06)
+  ledger832  b832 rows 22 to 23, 12:56:46 to 12:58:35, 0.03 h (329ad8d7 to 8dccf9ef)
+  ledger870  b870 rows 29 to 30, 09:11:24 to 09:18:29, 0.12 h (bac49b90 to 41872fb5)
+  route831   b831 rows 34 to 34, 07:22:06 to 07:22:06, 0.00 h (0cc6cde0 to 0cc6cde0)
+  src832     b832 rows 7 to 19, 09:26:59 to 12:49:14, 3.37 h (9d96e57c to 5317194a)
+  src870     b870 rows 21 to 25, 06:51:25 to 08:53:26, 2.03 h (35b53267 to fa23c2a7)
+  tag832     b832 rows 19 to 21, 12:49:14 to 12:54:10, 0.08 h (5317194a to ff2910d5)
+  the seat`s estimates: groups_cde 1.20 h ; rest_sz 0.35 h ; route_mend 0.35 h ; saves_again 0.10 h ; table 0.20 h
+
+## THE CLOSE, PRICED FIRST ((3)(b)): the larger of b832`s close and b870`s (its scans and its page, its root`s wait apart); the root`s question before the closing page ((14))
+  b832: 0.18 h ; b870: 0.06 h + 0.16 h ; THE PRICE 0.22 h
+
+## THE PARTS, IN THE ORDER OF (3)(c) AND (5)
+  (3)        STEP ZERO SPENT 1.58 h to this table ; THE REST OF STEP ZERO 0.35 h (the seat`s estimate) | 1.93 h
+  (4)(a)     GROUP (a): ITS COMMIT, ROW, RESTORED DISPATCH AND READ | 0.32 h (b831`s group (a))
+  (4)(b)     GROUP (b): THE SAME, WITH ONE MEND | 0.62 h (b831`s group (b), one dispatch broken and mended)
+  (5)(a)(b)  THE ROUTE CHECK, THE COMMENT MEND OF (4)(h) WITH ITS CONTROL, THE FILES DIFFERING | 0.35 h (the seat`s estimate)
+  (5)(c)(d)  THE RUN FROM SOURCE, ITS ROW, SEND, WAIT AND READ | 3.37 h (b870 2.03 ; b832 3.37 ; the larger)
+  (5)(e)(f)  THE PRINTS, THE COMPARISON, THE TAG AND MAIN FORWARD | 0.08 h (b832`s read to its bank with the tag)
+  (6)(b)     THE LIST OF SAVES READ AGAIN | 0.10 h (the seat`s estimate)
+  (17)       THE TABLE | 0.20 h (the seat`s estimate)
+  (9)        [L1] TO OPEN_TRAILS, read back at the papers` remote | 0.12 h (the larger of b832 0.03 and b870 0.12)
+  (14)(2)    THE CLOSE | 0.22 h
+  (4)(c)-(e) THE GROUPS THAT RIDE, while the hour allows, NOT IN THE SUM: 1.20 h (the seat`s estimate) ; THE ROOM FOR THEM BEFORE THE RUN`S SEND 0.78 h
+
+## THE CEILING AND THE HOURS ((R481)(3)(a), (b), (c)): 9 hours of the clock from the opening row, the root`s wait apart, a pause at the author`s word outside it
+  the opening row 393f1037 at 2026-12-31T14:58:46Z ; the 9 hours end at 2026-12-31T23:58:46Z with no pause and the wait apart ; THE HOURS PAUSED TO THIS TABLE 0.00
+  THE SUM: 7.31 h, WITHIN
+  THE CEILING TAKEN: 9.00 h, to 2026-12-31T23:58:46Z
+    THE RUN OF (5)(c): priced to be sent at hour 3.22, 2026-12-31T18:11:58Z ; TO BE SENT BY HOUR 4.00, 2026-12-31T18:58:46Z (hour 4, or the table`s hour where sooner, (3)(c)) -- INSIDE
+    ITS RETURN: priced at hour 6.59, 2026-12-31T21:34:10Z ; THE HOUR BY WHICH IT MUST RETURN for (5)(e) to (17) to be made at this act: hour 8.28, 2026-12-31T23:15:34Z
+    THE HOUR THE CLOSE MUST BEGIN: hour 8.78, 2026-12-31T23:45:34Z (with no pause and the wait apart; a pause or the wait moves it by its own length)
+
+### ### **THE PRICE: STEP ZERO SPENT 1.58 h ; THE CLOSE 0.22 h, BEGUN BY HOUR 8.78 ; THE RUN 3.37 h, SENT BY HOUR 4.00 (PRICED AT 3.22), BACK BY HOUR 8.28 ; THE SUM 7.31 h AGAINST 9 h ; THE CEILING 9.00 h ; THE ROOT`S WAIT APART ; PAUSED 0.00 h ; THE DISPATCH CAP 14, GROUPS 12**
