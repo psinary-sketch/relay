@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""tools/b870_print_comparison.py -- (R480)(4)(iii): THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE SET BESIDE THE AXIOMS FILE OF b825'S RUN
-FROM SOURCE 49986107085, NAME BY NAME. Carried from tools/b825_print_comparison.py by (R480)(2)(eh) (scratch mk_pc832.py); its reference,
-named RESTORED in b813's code and kept so, is now b825's run from source. Committed before its run (a dry run counted as a run). Reads two
-artifacts as text:
-  the reference: run 49986107085 (b825's run from source at ec8ac850, the restore off, 2744 entries), under the data volume's folder of b825's runs;
+"""tools/b870_print_comparison.py -- (R480)(5)(d): THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE AT MAIN SET BESIDE THE AXIOMS FILE OF b832'S
+RUN FROM SOURCE 50266615026 AT 4a5ce557, NAME BY NAME. Carried from tools/b832_print_comparison.py by (R480)(2)(ir); set at b870 component 3,
+before its run: its reference, named RESTORED in b813's code and kept so, is b832's run (data/b832_closing.txt :13); (5)(d) wants the names
+in both 2,864, each with the same list, the names in this run alone the three of print_targets.txt :358, :359 and :2192 (THREE below, read
+from the file at main), and none in b832's alone. The lines below that name b825 are b832's as carried. Reads two artifacts as text:
+  the reference: run 50266615026 (b832's run from source at 4a5ce557, the restore off), under the data volume's folder of b832's runs;
+  (b832's text: the reference run 49986107085 (b825's run from source at ec8ac850, the restore off, 2744 entries));
   the run from source: the run named at the call, under the folder of b870's runs. A name of this act's run that the reference lacks is
   printed as absent from the reference: the build's new names are read there, each to print the standard three or fewer; a name of
   b825's run printing another list here is a difference ((4)(iv), (vi)).
@@ -32,10 +34,18 @@ NL = '\n'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SELF = 'tools/b870_print_comparison.py'
 BANK = 'data/b870_print_comparison.txt'
-RESTORED = 49986107085   # ### (R480)(4)(iii): b825's run from source (data/b825_closing.txt :23), named in (4)(iii)
-RESTORED_DIR = 'D:/b825-runs'   # ### b825's run folder
+RESTORED = 50266615026   # ### (R480)(5)(d): b832's run from source at 4a5ce557 (data/b832_closing.txt :13)
+RESTORED_DIR = 'D:/b832-runs'   # ### b832's run folder
 SOURCE_DIR = 'D:/b870-runs'
-N3_NAMES = 2744   # ### data/b825_print_comparison.txt :8: b825's run from source, entries 2744, printed beside the count read
+N3_NAMES = 2864   # ### (R480)(5)(d): "the names in both are to be 2,864", printed beside the count read
+THREE_AT = (358, 359, 2192)   # ### (R480)(5)(d): the lines of print_targets.txt the print step as it stood refused (data/b832_misses.txt (1))
+
+
+def three_names():
+    """the names at THREE_AT of print_targets.txt at the kernel's main, read at the call."""
+    r = subprocess.run(['git', '-C', 'D:/SIDE-explicit-formula', 'show', 'main:print_targets.txt'], capture_output=True)
+    L = r.stdout.decode('utf-8', 'replace').replace('\r', '').split(NL)
+    return [L[k - 1].strip() for k in THREE_AT]
 HEAD = re.compile(r"^'(.+?)' (depends on axioms: \[(.*)|does not depend on any axioms)\s*$")
 
 
@@ -178,10 +188,10 @@ def main(a):
     rref = (read(os.path.join(art(RESTORED_DIR, RESTORED), 'ref.txt')) or '').split()
     c = compare(rt, st)
     h = lambda t: hashlib.sha256(t.replace('\r', '').encode('utf-8')).hexdigest()   # noqa: E731
-    L = ['b870 -- THE COMPARISON OF THE TWO PRINTS, (R480)(4)(iii): THE AXIOMS FILE OF RUN %d (FROM SOURCE) BESIDE THAT OF RUN %d (b825`S RUN FROM SOURCE), NAME BY NAME (%s)' % (
+    L = ['b870 -- THE COMPARISON OF THE TWO PRINTS, (R480)(5)(d): THE AXIOMS FILE OF RUN %d (FROM SOURCE AT MAIN) BESIDE THAT OF RUN %d (b832`S RUN FROM SOURCE), NAME BY NAME (%s)' % (
         run, RESTORED, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
          '### by tools/b870_print_comparison.py, sha256 %s, committed at relay %s before its run; both artifacts read as text from the data volume`s' % (sha[:16], commit),
-         '### run folders of b825 and b870, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))', '',
+         '### run folders of b832 and b870, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1)); "restored run" below names', '### b832`s run, the reference (the carried label)', '',
          '## THE TWO FILES',
          '  restored run %d: built %s at %s ; lines %d ; sha256 %s ; entries %d, of them wrapped %d, with no axiom %d ; error lines %d ; names printed twice %d' % (
              RESTORED, (rref or ['-'])[0][:8], (rref or ['-', '-'])[-1], len(rt.replace('\r', '').rstrip(NL).split(NL)), h(rt)[:16], len(c['a']), c['wrapped_a'],
@@ -208,10 +218,20 @@ def main(a):
     L += ['  restored: ' + x for x in c['errors_a']] + ['  from source: ' + x for x in c['errors_b']] or []
     if not (c['errors_a'] or c['errors_b']):
         L += ['  none in either file']
+    three = three_names()
+    both = [n for n in c['a'] if n in c['b']]
+    W = [('the names in both 2,864, each with the same list', len(both) == N3_NAMES and not c['differ'], 'in both %d, differing lists %d' % (len(both), len(c['differ']))),
+         ('the names in this run alone the three of print_targets.txt :358, :359, :2192', sorted(c['only_b']) == sorted(three), '%d: %s' % (len(c['only_b']), ', '.join(c['only_b']))),
+         ('each of the three printed with its list', all(n in c['b'] for n in three), ' ; '.join('%s [%s]' % (n, ', '.join(c['b'][n][0]) if n in c['b'] else 'ABSENT') for n in three)),
+         ('no name in b832`s run alone', not c['only_a'], len(c['only_a'])),
+         ('no error line in this run`s file', not c['errors_b'], len(c['errors_b']))]
+    L += ['', '## AGAINST (R480)(5)(d) (the three read at main: %s)' % ', '.join(three)]
+    L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w, v) for w, ok, v in W]
     L += ['', '## THE CONTROLS']
     L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', nm, str(det)[:200]) for nm, ok, det in ctl]
-    L += ['', '### ### **THE TWO PRINTS %s: names %d and %d, differing %d ; CONTROLS %d OF %d AS WANTED.**' % (
-        'AGREE ON EVERY NAME' if c['agree'] else 'DIFFER', len(c['a']), len(c['b']), len(c['only_a']) + len(c['only_b']) + len(c['differ']), good, len(ctl))]
+    L += ['', '### ### **THE TWO PRINTS: names %d (b832`s run) and %d (this run), in both %d, differing %d ; (5)(d) %s ; CONTROLS %d OF %d AS WANTED.**' % (
+        len(c['a']), len(c['b']), len(both), len(c['only_a']) + len(c['only_b']) + len(c['differ']),
+        'AS WANTED: 2,864 THE SAME AND THE THREE NEW' if all(ok for _w, ok, _v in W) else 'NOT AS WANTED', good, len(ctl))]
     t = NL.join(L) + NL
     print(t)
     if a[2] == 'write':

@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""b870_source_build.py -- (R480)(3)(e) AND (4)(b): THE READ OF THE STOPPED RUN 49164959202 AND OF b767'S COMPLETED RUN FROM SOURCE BESIDE
+"""b870_source_build.py -- AT b870 (R480)(5)(c) AND (5)(e): THE READ OF THE ACT'S RUN FROM SOURCE AT MAIN THAT SAVES, b832'S RUN BESIDE IT,
+AND THE RESTORED READ APPENDED (set at b870 component 3, before its run):
+  python -X utf8 -u tools/b870_source_build.py source dry|write <run>               data/b870_source_build.txt (x)
+  python -X utf8 -u tools/b870_source_build.py restored dry|write <run> <source run>  the restored read appended to it
+The text below is b810's as carried ((R480)(2)(ir)); its modes read b810's runs and are not run at b870.
+
+b810: (R420)(3)(e) AND (4)(b): THE READ OF THE STOPPED RUN 49164959202 AND OF b767'S COMPLETED RUN FROM SOURCE BESIDE
 IT, NO DISPATCH; THE ROUTE STATED BEFORE ITS TRIAL.
 
 Carried from tools/b767_source_build.py by (R480)(2)(bt) ("from b767 ... its reader of a run's artifact (tools/b767_source_build.py),
@@ -505,8 +511,138 @@ def main_trial2(a):
         print('DRY, NOTHING WRITTEN')
 
 
+# ================================================================================ b870 component 3: (R480)(5)(c) and (5)(e)
+# ### Set at b870 component 3, before its run: the read of this act's run from source at main and of the restored read after it, each from
+# ### its downloaded artifact as text and its read row in data/b870_dispatch_rows.json, b832's run from source 50266615026 at 4a5ce557 beside
+# ### the first ((4)(f): its parts, restarts and prints). The modes above read b810's runs and are not run at b870.
+B832_RUN, B832_DIR, B832_ROWS = 50266615026, 'D:/b832-runs', 'data/b832_dispatch_rows.json'
+ACT_DIR, ACT_ROWS = 'D:/b870-runs', 'data/b870_dispatch_rows.json'
+
+
+def _read_row(rows_path, run):
+    R = json.load(io.open(os.path.join(ROOT, *rows_path.split('/')), encoding='utf-8'))
+    rd = [r for r in R if r.get('kind') == 'read' and str(r.get('run')) == str(run)]
+    ds = [r for r in R if r.get('kind') == 'dispatch' and str(r.get('run')) == str(run)]
+    return (rd[-1] if rd else {}), (ds[-1] if ds else {})
+
+
+def run_facts(run, runs):
+    """the facts of a run's artifact (pure in the files read): the times whole, the parts, the chunks, the stops, the restarts, the low."""
+    bt = (text(run, runs, 'build_times.txt') or '').rstrip(NL)
+    mem = text(run, runs, 'mem.log') or ''
+    ml = mem.split(NL)
+    b0 = re.search(r'build start (\S+)', bt)
+    b1 = re.search(r'build end (\S+)', bt)
+    mins = None
+    if b0 and b1:
+        mins = (time.mktime(time.strptime(b1.group(1), '%Y-%m-%dT%H:%M:%SZ')) - time.mktime(time.strptime(b0.group(1), '%Y-%m-%dT%H:%M:%SZ'))) / 60
+    samples = [int(x) for x in re.findall(r'avail_mb=(\d+)', mem)]
+    return dict(bt=bt, mins=mins, parts=[l for l in bt.split(NL) if re.match(r'part (one|two) (start|end)', l)],
+                chunks=len([l for l in (text(run, runs, 'chunks.txt') or '').split(NL) if l.strip()]),
+                attempts=len([l for l in bt.split(NL) if ' attempt ' in l and ' start ' in l]),
+                stops=[l for l in ml if l.startswith('STOP ')], restarts=[l for l in ml if l.startswith('RESTART ')],
+                ended=[l for l in ml if l.startswith('END STOPPED')], completed=[l for l in ml if l.startswith('COMPLETED UNDER THE HOLD')],
+                low=min(samples) if samples else None, samples=len(samples), rs=(text(run, runs, 'restarts.txt') or '').strip(),
+                ck=(text(run, runs, 'cache_kernel.txt') or '').rstrip(NL), ex=(text(run, runs, 'build_exit.txt') or '').strip(),
+                ref=(text(run, runs, 'ref.txt') or '').split())
+
+
+def source_lines(run, commit, sha):
+    rd, dp = _read_row(ACT_ROWS, run)
+    f, g = run_facts(run, ACT_DIR), run_facts(B832_RUN, B832_DIR)
+    c = rd.get('cache') or {}
+    ctl = [('the read row of run %d stands, dispatch %s, the item source' % (run, rd.get('n')), bool(rd) and dp.get('item') == 'source'),
+           ('the dispatch at main, the restore off, the save on', dp.get('at_ref') == 'main' and dp.get('restore') == 'off' and dp.get('save') == 'on'),
+           ('the commit built the dispatch`s', bool(f['ref']) and f['ref'][0] == dp.get('sha'))]
+    want = [('KERNEL', rd.get('verdict') == 'KERNEL', rd.get('verdict')),
+            ('COMPLETED UNDER THE HOLD, no stop after it', bool(f['completed']) and rd.get('stop_after_completed') == 0, (f['completed'] or ['none'])[-1]),
+            ('the build from source (no key restored, no file before the build)', bool(c.get('from_source')), '%s, %s' % (c.get('matched'), c.get('files_before'))),
+            ('the key not held before the save', c.get('present_before') != 'true', c.get('present_before')),
+            ('the save step success', c.get('save') == 'success', c.get('save')),
+            ('the save input on in the record', c.get('save_input') == 'on', c.get('save_input')),
+            ('the print step`s self-test as wanted', rd.get('selftest') == 'AS WANTED', rd.get('selftest'))]
+    L = ['b870 -- (R480)(5)(c): THE RUN FROM SOURCE AT MAIN THAT SAVES, RUN %d (dispatch %s), READ; b832`S RUN %d BESIDE IT ((4)(f)) (%s)' % (
+        run, rd.get('n'), B832_RUN, utc()), '',
+         '### by %s, sha256 %s, committed at relay %s before its run; the artifacts read as text, nothing of them run; the read row' % (SELF, sha[:16], commit),
+         '### of data/b870_dispatch_rows.json written by tools/b870_controls.py read beside them', '',
+         '## THE VERDICT %s ; the build`s exit %s ; the commit built %s at %s ; the run %s min, the build %s min ; the workflow at %s' % (
+             rd.get('verdict'), f['ex'], (f['ref'] or ['none'])[0][:8], (f['ref'] or ['', 'none'])[-1], rd.get('run_min'),
+             '%.1f' % f['mins'] if f['mins'] is not None else '-', rd.get('workflow_branch')),
+         '## THE LINE: %s' % ((f['completed'] or ['NONE'])[-1]),
+         '## THE STOPS %d%s' % (len(f['stops']), ''.join(NL + '    ' + x for x in f['stops'])),
+         '## THE RESTARTS %d%s' % (len(f['restarts']), ''.join(NL + '    ' + x for x in f['restarts'])),
+         '## ENDED STOPPED %d ; restarts.txt: %s ; the memory log %d samples, the low %s MB' % (len(f['ended']), f['rs'], f['samples'], f['low']),
+         '## THE PARTS: %s ; chunks %d, attempts %d' % (' | '.join(f['parts']), f['chunks'], f['attempts']),
+         '## THE CACHE`S RECORD, WHOLE (out/cache_kernel.txt)'] + ['    ' + x for x in f['ck'].split(NL)] + [
+         '## THE BUILD`S TIMES, WHOLE (out/build_times.txt)'] + ['    ' + x for x in f['bt'].split(NL)] + ['',
+         '## b832`S RUN %d AT %s BESIDE IT ((4)(f)): the build %s min ; the parts %s ; chunks %d, attempts %d ; stops %d ; restarts %d ; ended stopped %d ;' % (
+             B832_RUN, (g['ref'] or ['none'])[0][:8], '%.1f' % g['mins'] if g['mins'] is not None else '-', ' | '.join(g['parts']), g['chunks'], g['attempts'],
+             len(g['stops']), len(g['restarts']), len(g['ended'])),
+         '    restarts.txt: %s ; its line: %s' % (g['rs'], (g['completed'] or ['NONE (its memory log not in its artifact)'])[-1]),
+         '    its cache`s record: %s' % ' | '.join(g['ck'].split(NL)), '',
+         '## THE CONTROLS OF THE READ'] + ['  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w) for w, ok in ctl] + ['',
+         '## AGAINST (5)(c)'] + ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w, v) for w, ok, v in want]
+    good = all(ok for _w, ok in ctl) and all(ok for _w, ok, _v in want)
+    L += ['', '### ### **RUN %d: %s ; %s.**' % (run, rd.get('verdict'), 'THE SAVE ON MAIN MADE, AS (5)(c) WANTS' if good else 'NOT AS (5)(c) WANTS, (7)(b)'), '']
+    return L, all(ok for _w, ok in ctl)
+
+
+def restored_lines(run, src_run):
+    rd, dp = _read_row(ACT_ROWS, run)
+    sd, sp = _read_row(ACT_ROWS, src_run)
+    f = run_facts(run, ACT_DIR)
+    c, sc = rd.get('cache') or {}, sd.get('cache') or {}
+    logs = (text(run, ACT_DIR, 'build.log') or '') + NL + (text(run, ACT_DIR, 'build_part_one.log') or '')
+    nb, nr = len(re.findall(r'\] Built ', logs)), len(re.findall(r'\] Replayed ', logs))
+    want = [('the dispatch at main, the same ref and target as run %d, the restore on' % src_run,
+             dp.get('at_ref') == 'main' and dp.get('sha') == sp.get('sha') and dp.get('target') == sp.get('target') and dp.get('restore') == 'on', dp.get('sha', '')[:8]),
+            ('the restore hit true', c.get('hit') == 'true', c.get('hit')),
+            ('the restored key the key of (b)', bool(c.get('matched')) and c.get('matched') == sc.get('key'), c.get('matched')),
+            ('the files before the build other than none', str(c.get('files_before')) not in ('0', 'none', '', 'None'), c.get('files_before')),
+            ('nothing built (no job line Built in the build`s logs, its modules Replayed)', nb == 0 and nr > 0, 'Built %d, Replayed %d' % (nb, nr)),
+            ('KERNEL', rd.get('verdict') == 'KERNEL', rd.get('verdict')),
+            ('the key held before the save and no save made', c.get('present_before') == 'true' and c.get('save') != 'success', '%s, %s' % (c.get('present_before'), c.get('save'))),
+            ('the axioms file equal to that of (b) at every name', rd.get('axioms_sha256') == sd.get('axioms_sha256') and bool(rd.get('axioms_sha256')),
+             '%s against %s' % (str(rd.get('axioms_sha256'))[:16], str(sd.get('axioms_sha256'))[:16]))]
+    good = all(ok for _w, ok, _v in want)
+    L = ['', '## (R480)(5)(e): THE RESTORED READ, RUN %d (dispatch %s), APPENDED (%s)' % (run, rd.get('n'), utc()),
+         '  the verdict %s ; the run %s min, the build %s min ; the cache`s record whole:' % (rd.get('verdict'), rd.get('run_min'), '%.1f' % f['mins'] if f['mins'] is not None else '-')]
+    L += ['    ' + x for x in f['ck'].split(NL)]
+    L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w, v) for w, ok, v in want]
+    L += ['', '### ### **THE RESTORED READ: %s.**' % ('AS (5)(e) WANTS, THE SAVE ON MAIN RESTORED' if good else 'NOT AS (5)(e) WANTS'), '']
+    return L
+
+
+def main_source(a):
+    commit, sha = committed()
+    p = os.path.join(ROOT, *BANK.split('/'))
+    if a[0] == 'source':
+        L, ok = source_lines(int(a[2]), commit, sha)
+        t = NL.join(L)
+        print(t)
+        if not ok:
+            sys.exit('### A CONTROL OF THE READ NOT AS WANTED -- NOTHING WRITTEN')
+        if a[1] == 'write':
+            with io.open(p, 'x', encoding='utf-8', newline='\n') as fh:
+                fh.write(t)
+            print('WROTE', BANK)
+        return
+    L = restored_lines(int(a[2]), int(a[3]))
+    print(NL.join(L))
+    if a[1] == 'write':
+        old = io.open(p, encoding='utf-8').read().replace('\r', '')
+        if '(R480)(5)(e): THE RESTORED READ' in old:
+            sys.exit('### THE RESTORED READ STANDS IN THE BANK ALREADY -- NOTHING WRITTEN')
+        with open(p + '.part', 'w', encoding='utf-8', newline='') as fh:
+            fh.write(old.rstrip(NL) + NL + NL.join(L) + NL)
+        os.replace(p + '.part', p)
+        print('APPENDED to', BANK)
+
+
 def main():
     a = sys.argv[1:]
+    if len(a) == 3 and a[0] == 'source' and a[1] in ('dry', 'write') or len(a) == 4 and a[0] == 'restored' and a[1] in ('dry', 'write'):
+        return main_source(a)
     if a in (['route', 'dry'], ['route', 'write']):
         return main_route(a)
     if a in (['trial2', 'dry'], ['trial2', 'write']):
