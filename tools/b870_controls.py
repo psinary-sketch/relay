@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
-"""tools/b870_controls.py -- (R480)(2)(eh), (4), (14): THE ONE DISPATCH OF b870 IN SIDE-explicit-formula ALONE, AND ITS READ.
-Carried from tools/b870_controls.py by (R480)(2)(eh) (b870's tools carry to b870, b825's send with the restore off among them), b870's
-as it left it (scratch mk_ct832.py, each replacement counted), with b825's item of the run from source: the one item of (R480)(4)(ii),
-the run from source at the head of the branch of the build (4a5ce557) with the restore off, at most one, with the line of its clause in
-the committed ferry data/b870_ferry.txt; the cap of the worklist (MAX_DISPATCHES 1); the hour by which it is begun ((R480)(3)(c): by
-hour 1, 2026-12-18T10:02:52Z); and the act's names read against the kernel's base, its tag entering the act
-(data/b870_kernel_bases.json: v0.62, ec8ac850). THE RESTORE BY ITEM ((R480)(4)(ii)): off for the run from source; any other pairing is
-refused before anything is sent. No kernel beyond SIDE-explicit-formula ((R480)(14)).
+"""tools/b870_controls.py -- (R480)(4)(e), (5)(b), (5)(e), [T](3): THE DISPATCHES OF b870 IN SIDE-explicit-formula ALONE, AND THEIR READ.
+Carried from b832's dispatch tool by (R480)(2) (scratch carry870.py, data/b870_carry_controls.txt), then set at b870 component 1 to this
+act's four items, each with the line of its clause in the committed ferry data/b870_ferry.txt, the workflow's fifth input save sent with
+each, the branch each is sent at, the pairing of each restored dispatch with the dispatch from source before it (the same commit and the
+same targets), the cap of the worklist (MAX_DISPATCHES 6, [T](3)), the hours of (R480)(3)(c) from the opening row 31e9c3f0 (04:31:17Z),
+and the act's names read against the kernel's base (data/b870_kernel_bases.json: v0.64, 80f6d356). Any other pairing of an item with its
+restore, its save or its branch is refused before anything is sent. No kernel beyond SIDE-explicit-formula ((R480)(15)).
 
 THE ITEMS, each with its clause's line in data/b870_ferry.txt (the licence: the earliest relay commit whose bank carries it,
 tools/standing/dispatchrows.py):
-  source EF (4)(ii), the restore off, one dispatch
+  trial_source   EF (4)(e), at push-b870-workflow, the restore off, the save on, twice at most (the pair once more after its one mend)
+  trial_restored EF (4)(e), at push-b870-workflow, the restore on, the save off, after a trial_source, at its commit with its targets
+  source         EF (5)(b), at main, the restore off, the save on, once
+  restored       EF (5)(e), at main, the restore on, the save off, once, after source, at its commit with its targets
   a joined item "a+b" names parts of one kernel, each once; the row carries the first part's licence and each part's in licences.
-THE CAP ((R480)(4)(ii), the worklist's MAX_DISPATCHES 1): the dispatches numbered 1, 2, ... across the act.
-THE LANE: one run, and no other dispatch to the same runner while it runs ((4)(ii)).
+THE CAP ([T](3), the worklist's MAX_DISPATCHES 6): the dispatches numbered 1, 2, ... across the act.
+THE LANE: one run, and no other dispatch to the same runner while it runs ((5)(b)); each run read before the next is sent ((4)(e)).
 THE HOUR ((R480)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
 THE COMMIT: the remote tip of the branch named by --at, read by one ls-remote; the workflow that runs is that branch's.
 No lean process runs on this host for a dispatch; each run is read by its run id from its downloaded artifact, the exit file governing. The
@@ -69,12 +71,20 @@ KEYS = {'EF': 'SIDE-explicit-formula'}
 WORKFLOW = 'build-module.yml'
 WF = '.github/workflows/build-module.yml'
 RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formula's workflow alone
-OPENING = '2026-12-18T09:02:52Z'       # ### the opening row, relay 18ceb31b (step 1); b870's stale value (b870 :73, its own opening was 04:30:00Z) set here by (R480)(2)(eh)
-LAST_BEGUN = {'source': '2026-12-18T10:02:52Z'}   # ### (R480)(3)(c): the run from source begun by hour 1
+OPENING = '2026-12-31T04:31:17Z'       # ### the opening row, relay 31e9c3f0 (step 1), set at b870 component 1
+SOURCE_BY = '2026-12-31T07:31:17Z'     # ### (R480)(3)(c): the run from source of (5)(b) begun by hour 3; the trial before it
+LAST_BEGUN = {'trial_source': SOURCE_BY, 'trial_restored': SOURCE_BY, 'source': SOURCE_BY,
+              'restored': '2026-12-31T11:55:17Z'}   # ### the restored read before the close begins ((R480)(3)(a), the price table)
 FERRY = 'data/b870_ferry.txt'
-ITEMS = {'source': ('EF', FERRY, '(ii) THE RUN: one dispatch at that commit with the restore off, by the workflow as it stands at main')}
-ITEM_RESTORE = {'source': 'off'}   # ### (R480)(4)(ii): the run from source with the restore off
-ITEM_CAP = {'source': 1}          # ### (R480)(4)(ii): "one dispatch at that commit"
+ITEMS = {'trial_source': ('EF', FERRY, 'THE TRIAL FROM SOURCE: one dispatch with the restore off and the save on'),
+         'trial_restored': ('EF', FERRY, 'THE TRIAL RESTORED: one dispatch at the same ref with the same target and the'),
+         'source': ('EF', FERRY, '(b) THE RUN: one dispatch at main, by the workflow as main then holds it'),
+         'restored': ('EF', FERRY, '(e) THE RESTORED READ: one dispatch at main with the same ref')}
+ITEM_RESTORE = {'trial_source': 'off', 'trial_restored': 'on', 'source': 'off', 'restored': 'on'}
+ITEM_SAVE = {'trial_source': 'on', 'trial_restored': 'off', 'source': 'on', 'restored': 'off'}
+ITEM_AT = {'trial_source': 'push-b870-workflow', 'trial_restored': 'push-b870-workflow', 'source': 'main', 'restored': 'main'}
+ITEM_CAP = {'trial_source': 2, 'trial_restored': 2, 'source': 1, 'restored': 1}   # ### (4)(e): the pair once more after its one mend
+PAIR = {'trial_restored': 'trial_source', 'restored': 'source'}   # ### each restored dispatch after its dispatch from source, its commit and targets
 STOPPED = B.STOPPED
 COMPLETED = 'COMPLETED UNDER THE HOLD '            # ### b810's (tools/b810_controls.py :88): the workflow's word at main after b810's edit
 PRINT_LINE = re.compile(r'^\s*#print\s+axioms\s+(\S+)\s*$', re.M)
@@ -123,8 +133,11 @@ def _parts(item):
     return [x for x in str(item or '').split('+') if x]
 
 
-def dispatch_refusal(k, item, n, rows, read, dk, now=None, restore=None):
+def dispatch_refusal(k, item, n, rows, read, dk, now=None, restore=None, save=None, branch=None, sha=None, target=None):
     """why a dispatch is refused before anything is sent, or None. Pure in its arguments."""
+    why = _b870_refusal(item, rows, save, branch, sha, target)
+    if why:
+        return why
     now = now or _now()
     parts = _parts(item)
     if not parts or any(p not in ITEMS for p in parts):
@@ -163,6 +176,31 @@ def dispatch_refusal(k, item, n, rows, read, dk, now=None, restore=None):
     late = [p for p in new if now > LAST_BEGUN[p]]
     if late:
         return 'the first dispatch of %s at %s, past the hour %s by which that part is begun ((R480)(3)(c))' % ('+'.join(late), now, LAST_BEGUN[late[0]])
+    return None
+
+
+def _b870_refusal(item, rows, save, branch, sha, target):
+    """b870 component 1: the save, the branch and the pairing of each part, or None. Pure."""
+    parts = [p for p in _parts(item) if p in ITEMS]
+    if save not in ('on', 'off'):
+        return 'the input save %r: on or off is sent with every dispatch of b870 ((R480)(4))' % (save,)
+    bad = [p for p in parts if ITEM_SAVE[p] != save]
+    if bad:
+        return 'the save %r for the item %s, whose save is %s ((R480)(4)(e), (5))' % (save, bad[0], ITEM_SAVE[bad[0]])
+    bad = [p for p in parts if ITEM_AT[p] != branch]
+    if bad:
+        return 'the branch %r for the item %s, which is sent at %s ((R480)(4)(e), (5))' % (branch, bad[0], ITEM_AT[bad[0]])
+    disp = [r for r in rows if r.get('kind') == 'dispatch']
+    for p in parts:
+        if p in PAIR:
+            prev = [r for r in disp if PAIR[p] in _parts(r.get('item'))]
+            done = [r for r in disp if p in _parts(r.get('item'))]
+            if len(prev) <= len(done):
+                return 'the item %s with no %s before it unpaired (%d sent, %d of %s) ((R480)(4)(e), (5)(e))' % (p, PAIR[p], len(done), len(prev), PAIR[p])
+            if sha is not None and prev[-1].get('sha') != sha:
+                return 'the item %s at %s, its %s at %s: the same ref ((R480)(4)(e), (5)(e))' % (p, str(sha)[:8], PAIR[p], str(prev[-1].get('sha'))[:8])
+            if target is not None and prev[-1].get('target') != target:
+                return 'the item %s with targets other than its %s`s: the same target ((R480)(4)(e), (5)(e))' % (p, PAIR[p])
     return None
 
 
@@ -245,9 +283,9 @@ def _opt(rest, name):
 
 def cmd_dispatch(k, sha, n, item, *rest):
     rest = list(rest)
-    branch, tjp, restore = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore')
+    branch, tjp, restore, save = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore'), _opt(rest, '--save')
     if not branch or not tjp:
-        sys.exit('### usage: dispatch <EF|SK|LV> <sha> <n> <item> --at <branch> --targets-json <file> [--restore on|off]')
+        sys.exit('### usage: dispatch <EF> <sha> <n> <item> --at <branch> --targets-json <file> --restore on|off --save on|off')
     repo = kpath(k)
     read, dk, rows = DR.free(), B.disk(), _rows()
     slug, owner = remote(k)
@@ -256,7 +294,7 @@ def cmd_dispatch(k, sha, n, item, *rest):
     if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or tj.get('refused') or not tj.get('modules'):
         sys.exit('### NOT DISPATCHED: the targets file %r read %s at %s against %s at %s, refused %s, modules %d' % (
             tjp, tj.get('kernel'), str(tj.get('rev'))[:8], KEYS[k], full[:8], tj.get('refused'), len(tj.get('modules') or [])))
-    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore)
+    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore, save=save, branch=branch, sha=full, target=' '.join(tj['modules']))
     if why:
         sys.exit('### NOT DISPATCHED: %s' % why)
     heads = heads_now(k)
@@ -265,7 +303,7 @@ def cmd_dispatch(k, sha, n, item, *rest):
         sys.exit('### NOT DISPATCHED: %s' % why)
     target = ' '.join(tj['modules'])
     ph, same = _pre_head()
-    why = pre_refusal(ph, k, n, item, full, branch, target) or (None if same else 'the row before the send not committed: the working data/b870_dispatch_pre.json differs from HEAD`s ((R480)(2)(eh))')
+    why = pre_refusal(ph, k, n, item, full, branch, target, restore, save) or (None if same else 'the row before the send not committed: the working data/b870_dispatch_pre.json differs from HEAD`s ((R480)(2)(eh))')
     if why:
         sys.exit('### NOT DISPATCHED: %s' % why)
     pe = [x for x in ph if x.get('n') == int(n)][0]
@@ -282,6 +320,7 @@ def cmd_dispatch(k, sha, n, item, *rest):
     except DR.Refused as e:
         sys.exit(str(e))
     lic = lics[0]
+    print('  the save %s' % save)
     print('  dispatch %s, %s in %s at %s on %s (restore %s) ; the targets %d modules from %s ; the licence %s %s :%d, committed %s ; free %d MB '
           'at %s, the hold %d ; volumes %s, the floor %d ; the hour %s' % (n, item, KEYS[k], full[:8], branch, restore or '-', len(tj['modules']), tjp,
                                                                             lic['bank'], lic['commit'][:8], lic['line'], lic['committed_at'], read[0],
@@ -289,13 +328,13 @@ def cmd_dispatch(k, sha, n, item, *rest):
     at0 = _now()
     cmd = ['gh', 'workflow', 'run', WORKFLOW, '--repo', slug, '--ref', branch, '-f', 'ref=' + full, '-f', 'target=' + target]
     if k in RESTORE_KERNELS:
-        cmd += ['-f', 'restore=' + restore]
+        cmd += ['-f', 'restore=' + restore, '-f', 'save=' + save]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
     print(B.mask((r.stdout or '') + (r.stderr or ''), owner).strip())
     rows = _rows()
     if r.returncode != 0:
         rows.append(DR.row('dispatch_refused', read, kernel=KEYS[k], item=item, n=int(n), sha=full, target=target, at=at0, restore=restore,
-                           at_ref=branch, error=B.mask(r.stderr or '', owner)[:300]))
+                           save=save, at_ref=branch, error=B.mask(r.stderr or '', owner)[:300]))
     else:
         m = re.search(r'/runs/(\d+)', r.stdout + r.stderr)
         rid = m.group(1) if m else ''
@@ -309,11 +348,11 @@ def cmd_dispatch(k, sha, n, item, *rest):
             rid = str(new[0][1]) if new else ''
         if not rid:
             sys.exit('### DISPATCHED, NO RUN ID READ BACK in 40 s -- no row written; read `gh run list` by hand and row it before any other dispatch')
-        rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, sha=full,
-                           target=target, run=int(rid), at=at0, licence=lic, licences=lics, disk_mb=dk, branch_tip=full,
+        rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, save=save,
+                           sha=full, target=target, run=int(rid), at=at0, licence=lic, licences=lics, disk_mb=dk, branch_tip=full,
                            **_tree_or_libs(tj['modules'], lean_libs(repo, full), tree)))
     DR.write(ROWS, rows)
-    print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'restore', 'at_ref', 'sha', 'run', 'free_mb', 'at')))
+    print(dict((x, rows[-1].get(x)) for x in ('kind', 'kernel', 'item', 'n', 'restore', 'save', 'at_ref', 'sha', 'run', 'free_mb', 'at')))
 
 
 LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b870_controls.py before the send'
@@ -332,7 +371,7 @@ def cmd_rowsent(k, sha, n, item, run, *rest):
     """b774: the row of a dispatch sent whose row the writer refused after the send (dispatch 6, run 46701732874, sent 17:18:51Z, its library
     target refused by the writer's module check); written once, the run read back at the commit and as a dispatch, before any other dispatch."""
     rest = list(rest)
-    branch, tjp, restore, at0 = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore'), _opt(rest, '--sent-at')
+    branch, tjp, restore, at0, save = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore'), _opt(rest, '--sent-at'), _opt(rest, '--save')
     if not branch or not tjp or not at0:
         sys.exit('### usage: rowsent <EF|SK|LV> <sha> <n> <item> <run> --at <branch> --targets-json <file> --sent-at <time> [--restore on|off]')
     repo = kpath(k)
@@ -363,7 +402,7 @@ def cmd_rowsent(k, sha, n, item, run, *rest):
     except DR.Refused as e:
         sys.exit(str(e))
     lic = lics[0]
-    rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, sha=full,
+    rows.append(DR.row('dispatch', read, kernel=KEYS[k], item=item, n=int(n), workflow=WORKFLOW, at_ref=branch, restore=restore, save=save, sha=full,
                        target=' '.join(tj['modules']), run=int(run), at=at0, licence=lic, licences=lics, disk_mb=dk, branch_tip=full,
                        rowed_after_send=_now(), **_tree_or_libs(tj['modules'], libs, B.module_files(repo, full))))
     DR.write(ROWS, rows)
@@ -371,14 +410,15 @@ def cmd_rowsent(k, sha, n, item, run, *rest):
 
 
 # ================================================================================ (R480)(2)(eh): the row before the send
-def pre_refusal(entries, k, n, item, sha, branch, target):
+def pre_refusal(entries, k, n, item, sha, branch, target, restore=None, save=None):
     """why the send is refused for want of its row before the send, or None: the entry for dispatch n stands among `entries` (the bank at
-    the relay's HEAD) naming the same kernel, item, commit, branch and targets. Pure."""
+    the relay's HEAD) naming the same kernel, item, commit, branch, targets, restore and save. Pure."""
     e = [x for x in (entries or []) if isinstance(x, dict) and x.get('n') == int(n)]
     if len(e) != 1:
         return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R480)(2)(eh))' % (n, len(e))
     e = e[0]
-    for key, want in (('kernel', KEYS.get(k, k)), ('item', item), ('sha', sha), ('at_ref', branch), ('target', target)):
+    for key, want in (('kernel', KEYS.get(k, k)), ('item', item), ('sha', sha), ('at_ref', branch), ('target', target), ('restore', restore),
+                      ('save', save)):
         if e.get(key) != want:
             return 'the row before the send for dispatch %s names %s %r, the send %r ((R480)(2)(eh))' % (n, key, str(e.get(key))[:60], str(want)[:60])
     return None
@@ -399,22 +439,22 @@ def _pre_head():
 
 def cmd_pre(k, sha, n, item, *rest):
     rest = list(rest)
-    branch, tjp, restore = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore')
+    branch, tjp, restore, save = _opt(rest, '--at'), _opt(rest, '--targets-json'), _opt(rest, '--restore'), _opt(rest, '--save')
     if not branch or not tjp:
-        sys.exit('### usage: pre <EF> <sha> <n> <item> --at <branch> --targets-json <file> [--restore on|off]')
+        sys.exit('### usage: pre <EF> <sha> <n> <item> --at <branch> --targets-json <file> --restore on|off --save on|off')
     repo = kpath(k)
     full = git(repo, 'rev-parse', sha).strip()
     tj = _tj(tjp)
     if tj.get('kernel') != KEYS[k] or tj.get('rev') != full or tj.get('refused') or not tj.get('modules'):
         sys.exit('### NO ROW: the targets file %r does not read %s at %s' % (tjp, KEYS[k], full[:8]))
     read, dk, rows = DR.free(), B.disk(), _rows()
-    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore)
+    why = dispatch_refusal(k, item, int(n), rows, read, dk, restore=restore, save=save, branch=branch, sha=full, target=' '.join(tj['modules']))
     if why:
         sys.exit('### NO ROW: %s' % why)
     pre = _pre_rows()
     if any(x.get('n') == int(n) for x in pre):
         sys.exit('### NO ROW: a row before the send for dispatch %s stands already' % n)
-    pre.append(dict(n=int(n), kernel=KEYS[k], item=item, sha=full, at_ref=branch, restore=restore, target=' '.join(tj['modules']),
+    pre.append(dict(n=int(n), kernel=KEYS[k], item=item, sha=full, at_ref=branch, restore=restore, save=save, target=' '.join(tj['modules']),
                     targets_json=tjp, at=_now(), free_mb=read[0], free_at=read[1], sent=None))
     with io.open(PRE + '.tmp', 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(json.dumps(pre, indent=1, ensure_ascii=False) + NL)
@@ -516,6 +556,18 @@ def startup_failure_row(v, d):
                 errors=[], sorry_warnings=0, targets=0, names=[], at=v.get('updatedAt'))
 
 
+def selftest_read(text):
+    """b870, [T](1)(vi): out/print_selftest.txt read: AS WANTED where its three names read TAKEN, AS WANTED, its five lines REFUSED, AS
+    WANTED, no line reads NOT AS WANTED and none NO NAME WRITTEN; ABSENT where the file is empty or missing; NOT AS WANTED otherwise. Pure."""
+    ls = [l for l in (text or '').replace('\r', '').split(NL) if l.strip()]
+    if not ls:
+        return 'ABSENT'
+    tk = sum(1 for l in ls if l.startswith('to be taken ') and l.endswith(': TAKEN, AS WANTED'))
+    rf = sum(1 for l in ls if l.startswith('to be refused ') and l.endswith(': REFUSED, AS WANTED'))
+    bad = [l for l in ls if 'NOT AS WANTED' in l or l.startswith('NO NAME WRITTEN')]
+    return 'AS WANTED' if tk == 3 and rf == 5 and not bad else 'NOT AS WANTED'
+
+
 def cmd_read(k, n, run):
     art = _art(k, run)
     if not os.path.exists(os.path.join(art, 'build_exit.txt')):
@@ -565,6 +617,11 @@ def cmd_read(k, n, run):
     verdict = 'KERNEL' if (completed or restored_clean) else STOPPED if (stop or ex == '143' or ended) else 'BREAKS'
     axp = B.axioms_print(axt, ax)
     cr = B.cache_record(_f(art, 'cache_kernel.txt')) if k in RESTORE_KERNELS else {}
+    # ### b870 component 1: the save input's line of the record, and the print step's self-test of [T](1)(vi)
+    cr = dict(cr, save_input=([l[len('save input:'):].strip() for l in _f(art, 'cache_kernel.txt').replace('\r', '').split(NL)
+                               if l.startswith('save input:')] or [None])[0]) if cr else cr
+    stt = _f(art, 'print_selftest.txt').replace('\r', '').rstrip(NL)
+    selftest = selftest_read(stt)
     base = bases().get(KEYS[k])
     mine = act_names(targets, names_at(k, base) if base else [])
     ns = B.names_state(axt, ex, mine)
@@ -581,9 +638,13 @@ def cmd_read(k, n, run):
                        axioms_sha256=hashlib.sha256(axt.replace('\r', '').encode('utf-8')).hexdigest(),
                        cache=cr, restore_kind=B.restore_kind(cr) if cr else None, build_min=B.build_minutes(_f(art, 'build_times.txt')),
                        run_min=B.run_minutes(v['createdAt'], v['updatedAt']), runner_low_mb=min(nums) if nums else None, at=v['updatedAt'],
-                       base=(base or '')[:8], names=[list(x) for x in ns], artifact='%s/%s-%s/build-module-%s' % (RUNS_ROLE, k.lower(), run, run)))
+                       base=(base or '')[:8], names=[list(x) for x in ns], artifact='%s/%s-%s/build-module-%s' % (RUNS_ROLE, k.lower(), run, run),
+                       save_input=d[0].get('save'), selftest=selftest, selftest_lines=stt.split(NL) if stt else []))
     DR.write(ROWS, rows)
     r = rows[-1]
+    print('  THE CACHE`S RECORD: %s' % dict((x, (r['cache'] or {}).get(x)) for x in ('input', 'save_input', 'key', 'hit', 'matched', 'files_before',
+                                                                                     'completed', 'present_before', 'save', 'restored', 'saved', 'from_source')))
+    print('  THE PRINT STEP`S SELF-TEST: %s' % selftest)
     print(dict((x, r[x]) for x in ('kernel', 'n', 'run', 'item', 'restore_input', 'conclusion', 'workflow_at_ref', 'built_ref', 'built_equal', 'build_exit',
                                    'verdict', 'stops', 'restarts_n', 'ended_stopped', 'completed_line', 'stop_after_completed', 'sorry_warnings', 'targets',
                                    'axiom_lines', 'axiom_within', 'axiom_missing_n', 'sorryAx', 'axioms_file_lines',
@@ -639,43 +700,86 @@ def controls():
     def put(name, ok, det):
         out.append((name, bool(ok), det))
 
-    rd, dk = (4000, '2026-12-11T16:00:00Z'), {'C:/': 16000, 'D:/': 600000}
-    early, late = '2026-12-18T09:30:00Z', '2026-12-18T10:30:00Z'
-    ds = dict(kind='dispatch', kernel=KEYS['EF'], item='source', n=1, run=101)
-    rs = dict(kind='read', kernel=KEYS['EF'], n=1, run=101)
-    clean = dispatch_refusal('EF', 'source', 1, [], rd, dk, now=early, restore='off')
-    put('clean: the one dispatch, the run from source in EF with the restore off, before hour 1', clean is None, clean)
-    for name, args in (('an item not ordered', ('EF', 'row99', 1, [], rd, dk, early, 'off')),
-                       ('an item of b832 not ordered here', ('EF', 'rectangle', 1, [], rd, dk, early, 'on')),
-                       ('the run from source with the restore on ((R480)(4)(ii))', ('EF', 'source', 1, [], rd, dk, early, 'on')),
-                       ('a second run from source ((R480)(4)(ii))', ('EF', 'source', 2, [ds, rs], rd, dk, early, 'off')),
-                       ('a joined item naming a part twice', ('EF', 'source+source', 1, [], rd, dk, early, 'off')),
-                       ('the restore missing in EF', ('EF', 'source', 1, [], rd, dk, early, None)),
-                       ('free memory under the hold', ('EF', 'source', 1, [], (2000, early), dk, early, 'off')),
-                       ('a volume under the floor', ('EF', 'source', 1, [], rd, {'C:/': 4000, 'D:/': 600000}, early, 'off')),
-                       ('past the cap', ('EF', 'source', K.MAX_DISPATCHES + 1, [], rd, dk, early, 'off')),
-                       ('a number rowed already', ('EF', 'source', 1, [ds, rs], rd, dk, early, 'off')),
-                       ('the kernel`s last run unread', ('EF', 'source', 2, [ds], rd, dk, early, 'off')),
-                       ('the run from source first sent past hour 1', ('EF', 'source', 1, [], rd, dk, late, 'off'))):
-        w = dispatch_refusal(*args[:6], now=args[6], restore=args[7])
+    rd, dk = (4000, '2026-12-31T05:00:00Z'), {'C:/': 16000, 'D:/': 600000}
+    early, late = '2026-12-31T06:00:00Z', '2026-12-31T07:40:00Z'
+    WB, sa, sb, tg0 = 'push-b870-workflow', 'a' * 40, 'b' * 40, 'SIDEExplicitFormula.DerivativeWall'
+    d1 = dict(kind='dispatch', kernel=KEYS['EF'], item='trial_source', n=1, run=101, sha=sa, target=tg0)
+    r1 = dict(kind='read', kernel=KEYS['EF'], n=1, run=101)
+    d2 = dict(kind='dispatch', kernel=KEYS['EF'], item='trial_restored', n=2, run=102, sha=sa, target=tg0)
+    r2 = dict(kind='read', kernel=KEYS['EF'], n=2, run=102)
+    d3 = dict(kind='dispatch', kernel=KEYS['EF'], item='source', n=3, run=103, sha=sb, target='M.all')
+    r3 = dict(kind='read', kernel=KEYS['EF'], n=3, run=103)
+    # ### (name, args): (k, item, n, rows, read, dk, now, restore, save, branch, sha, target)
+    cleans = (('the trial from source at the branch, restore off, save on', ('EF', 'trial_source', 1, [], rd, dk, early, 'off', 'on', WB, sa, tg0)),
+              ('the trial restored after it, same ref and target, restore on, save off', ('EF', 'trial_restored', 2, [d1, r1], rd, dk, early, 'on', 'off', WB, sa, tg0)),
+              ('the run from source at main, restore off, save on', ('EF', 'source', 3, [d1, r1, d2, r2], rd, dk, early, 'off', 'on', 'main', sb, 'M.all')),
+              ('the restored read after it, past hour 3, same ref and target', ('EF', 'restored', 4, [d1, r1, d2, r2, d3, r3], rd, dk, late, 'on', 'off', 'main', sb, 'M.all')),
+              ('the second trial pair after the one mend', ('EF', 'trial_source', 3, [d1, r1, d2, r2], rd, dk, early, 'off', 'on', WB, sb, tg0)))
+    for name, a in cleans:
+        w = dispatch_refusal(*a[:6], now=a[6], restore=a[7], save=a[8], branch=a[9], sha=a[10], target=a[11])
+        put('clean: ' + name, w is None, w)
+    base = ('EF', 'trial_source', 1, [], rd, dk, early, 'off', 'on', WB, sa, tg0)
+    def rep(**kw):
+        a = list(base)
+        for i, v in kw.items():
+            a[int(i[1:])] = v
+        return tuple(a)
+    for name, a in (('an item not ordered', rep(a1='row99')),
+                    ('an item of b832 not ordered here', rep(a1='rectangle')),
+                    ('the trial from source with the restore on', rep(a7='on')),
+                    ('the trial from source with the save off', rep(a8='off')),
+                    ('the save missing', rep(a8=None)),
+                    ('the save neither on nor off', rep(a8='yes')),
+                    ('the trial from source at main', rep(a9='main')),
+                    ('the run from source at the act`s branch', ('EF', 'source', 1, [], rd, dk, early, 'off', 'on', WB, sa, tg0)),
+                    ('the run from source with the save off', ('EF', 'source', 1, [], rd, dk, early, 'off', 'off', 'main', sa, tg0)),
+                    ('the trial restored with no trial from source before it', ('EF', 'trial_restored', 1, [], rd, dk, early, 'on', 'off', WB, sa, tg0)),
+                    ('the trial restored at another commit', ('EF', 'trial_restored', 2, [d1, r1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
+                    ('the trial restored with other targets', ('EF', 'trial_restored', 2, [d1, r1], rd, dk, early, 'on', 'off', WB, sa, tg0 + ' X.y')),
+                    ('the trial restored with the save on', ('EF', 'trial_restored', 2, [d1, r1], rd, dk, early, 'on', 'on', WB, sa, tg0)),
+                    ('a second trial restored for one trial from source', ('EF', 'trial_restored', 3, [d1, r1, d2, r2], rd, dk, early, 'on', 'off', WB, sa, tg0)),
+                    ('the restored read with no run from source', ('EF', 'restored', 3, [d1, r1, d2, r2], rd, dk, early, 'on', 'off', 'main', sb, 'M.all')),
+                    ('a second run from source', ('EF', 'source', 4, [d1, r1, d2, r2, d3, r3], rd, dk, early, 'off', 'on', 'main', sb, 'M.all')),
+                    ('a third trial from source', ('EF', 'trial_source', 5, [d1, r1, d2, r2, dict(d1, n=3, run=104), dict(r1, n=3, run=104)],
+                                                   rd, dk, early, 'off', 'on', WB, sa, tg0)),
+                    ('a joined item naming a part twice', rep(a1='trial_source+trial_source')),
+                    ('the restore missing in EF', rep(a7=None)),
+                    ('free memory under the hold', rep(a4=(2000, early))),
+                    ('a volume under the floor', rep(a5={'C:/': 4000, 'D:/': 600000})),
+                    ('past the cap', rep(a2=K.MAX_DISPATCHES + 1)),
+                    ('a number rowed already', ('EF', 'trial_restored', 1, [d1, r1], rd, dk, early, 'on', 'off', WB, sa, tg0)),
+                    ('the kernel`s last run unread', ('EF', 'trial_restored', 2, [d1], rd, dk, early, 'on', 'off', WB, sa, tg0)),
+                    ('the trial first sent past hour 3', rep(a6=late)),
+                    ('the run from source first sent past hour 3', ('EF', 'source', 3, [d1, r1, d2, r2], rd, dk, late, 'off', 'on', 'main', sb, 'M.all'))):
+        w = dispatch_refusal(*a[:6], now=a[6], restore=a[7], save=a[8], branch=a[9], sha=a[10], target=a[11])
         put('refused: ' + name, w is not None, w)
+    sts = selftest_read('\n'.join(['to be taken A: TAKEN, AS WANTED'] * 3 + ['to be refused %d: REFUSED, AS WANTED' % i for i in range(5)]
+                                  + ['THE LIST: names taken 3 ; refused 0 ; written 3']))
+    stn = [selftest_read(''), selftest_read('\n'.join(['to be taken A: TAKEN, AS WANTED'] * 3 + ['to be refused 1: TAKEN, NOT AS WANTED']
+                                                      + ['to be refused %d: REFUSED, AS WANTED' % i for i in range(4)])),
+           selftest_read('\n'.join(['to be taken A: TAKEN, AS WANTED'] * 2 + ['to be taken B: REFUSED, NOT AS WANTED']
+                                   + ['to be refused %d: REFUSED, AS WANTED' % i for i in range(5)]))]
+    put('the self-test read AS WANTED where it is, ABSENT where empty, NOT AS WANTED where a line is taken or a name refused',
+        sts == 'AS WANTED' and stn == ['ABSENT', 'NOT AS WANTED', 'NOT AS WANTED'], [sts] + stn)
     try:
         kpath('SK')
         put('refused: a kernel key not of the act (SK)', False, 'kpath read SK')
     except SystemExit as e:
         put('refused: a kernel key not of the act (SK)', 'NOT A KERNEL OF THIS ACT' in str(e), str(e)[:80])
-    tg = 'SIDEExplicitFormula.Schema.Field23.Psi.Criterion'
-    pe = [dict(n=1, kernel=KEYS['EF'], item='source', sha='e' * 40, at_ref='push-b829-psi', target=tg)]
-    p0 = pre_refusal(pe, 'EF', 1, 'source', 'e' * 40, 'push-b829-psi', tg)
-    p1 = pre_refusal([], 'EF', 1, 'source', 'e' * 40, 'push-b829-psi', tg)
-    p2 = pre_refusal(pe, 'EF', 1, 'source', 'f' * 40, 'push-b829-psi', tg)
-    p3 = pre_refusal(pe, 'EF', 1, 'source', 'e' * 40, 'main', tg)
-    p4 = pre_refusal(pe + pe, 'EF', 1, 'source', 'e' * 40, 'push-b829-psi', tg)
-    p5 = pre_refusal(pe, 'EF', 1, 'source', 'e' * 40, 'push-b829-psi', tg + ' SIDEExplicitFormula.Schema.Field23.Psi.Formula')
-    p6 = pre_refusal(pe, 'EF', 1, 'rectangle', 'e' * 40, 'push-b829-psi', tg)
+    tg = 'SIDEExplicitFormula.DerivativeWall'
+    pe = [dict(n=1, kernel=KEYS['EF'], item='trial_source', sha='e' * 40, at_ref=WB, target=tg, restore='off', save='on')]
+    p0 = pre_refusal(pe, 'EF', 1, 'trial_source', 'e' * 40, WB, tg, 'off', 'on')
+    p1 = pre_refusal([], 'EF', 1, 'trial_source', 'e' * 40, WB, tg, 'off', 'on')
+    p2 = pre_refusal(pe, 'EF', 1, 'trial_source', 'f' * 40, WB, tg, 'off', 'on')
+    p3 = pre_refusal(pe, 'EF', 1, 'trial_source', 'e' * 40, 'main', tg, 'off', 'on')
+    p4 = pre_refusal(pe + pe, 'EF', 1, 'trial_source', 'e' * 40, WB, tg, 'off', 'on')
+    p5 = pre_refusal(pe, 'EF', 1, 'trial_source', 'e' * 40, WB, tg + ' SIDEExplicitFormula.Schema.Field23.Psi.Formula', 'off', 'on')
+    p6 = pre_refusal(pe, 'EF', 1, 'source', 'e' * 40, WB, tg, 'off', 'on')
+    p7 = pre_refusal(pe, 'EF', 1, 'trial_source', 'e' * 40, WB, tg, 'on', 'on')
+    p8 = pre_refusal(pe, 'EF', 1, 'trial_source', 'e' * 40, WB, tg, 'off', 'off')
     put('the row before the send: read clean where it names the send', p0 is None, p0)
-    put('the row before the send: refused where none stands, where the commit, the branch, the targets or the item differ, and where two stand',
-        all(x is not None for x in (p1, p2, p3, p4, p5, p6)), [str(x)[:50] for x in (p1, p2, p3, p4, p5, p6)])
+    put('the row before the send: refused where none stands, where the commit, the branch, the targets, the item, the restore or the save '
+        'differ, and where two stand', all(x is not None for x in (p1, p2, p3, p4, p5, p6, p7, p8)), [str(x)[:50] for x in (p1, p2, p3, p4, p5, p6, p7, p8)])
     sha = 'a' * 40
     w1 = B.tip_refusal(sha, [(sha, 'refs/heads/main')], 'main')
     w2 = B.tip_refusal(sha, [('b' * 40, 'refs/heads/main'), (sha, 'refs/heads/push-b829-psi')], 'main')

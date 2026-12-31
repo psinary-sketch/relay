@@ -1,0 +1,88 @@
+b870 -- COMPONENT 1, (R480)(4)(d): THE FILE`S DIFFERENCE, WHOLE, 80f6d356 (v0.64) TO 8228e207 ON push-b870-workflow (git diff -U0)
+
+## THE FILES DIFFERING: M	.github/workflows/build-module.yml
+
+## THE DIFFERENCE
+  diff --git a/.github/workflows/build-module.yml b/.github/workflows/build-module.yml
+  index bdb24a0..a0160a8 100644
+  --- a/.github/workflows/build-module.yml
+  +++ b/.github/workflows/build-module.yml
+  @@ -43,0 +44,10 @@
+  +# From b870 ((R480)(4), [T](1)(i) to (vii)): a fifth input, save, "off" where it is absent. With the restore off and the save on, the build
+  +# runs from source as above, in its parts, under the same hold, the same cap and the same logger, and after a build that completed under
+  +# the hold the kernel's build directory is saved to the runner's cache under the key read once above, where that key is not yet held: the
+  +# look-up of the key and the save run where the restore is on or the save is on, the planted input off. With the restore on every step is
+  +# as before, whatever the save input reads. A run with the restore off and the save off neither restores nor saves, as before, and a run
+  +# a tag is cut on carries the restore off and the save off. The cache's record gains the save input's line. The print step takes a line
+  +# made of letters of any script, digits, the underscore, the prime and the dot, by a test in the Python the build step already calls,
+  +# which reads a letter by Unicode's own tables whatever the runner's locale, and refuses any other line as before; before it reads the
+  +# list it tests itself over fixed strings, three names of print_targets.txt to be taken and five lines to be refused, each verdict a line
+  +# of out/print_selftest.txt; where a line that is to be refused is taken, no name is written to the scratch file and the step says so.
+  @@ -70,0 +81,8 @@ on:
+  +      save:
+  +        description: "on: after a build that completed under the hold, save the kernel's own build directory to the runner's cache where its key is not yet held, with the restore off a run from source that saves; off, its value where absent"
+  +        required: false
+  +        type: choice
+  +        options:
+  +          - "off"
+  +          - "on"
+  +        default: "off"
+  @@ -85,0 +104 @@ jobs:
+  +      SAVE: ${{ inputs.save || 'off' }}
+  @@ -105,0 +125,4 @@ jobs:
+  +          case "$SAVE" in
+  +            on|off) ;;
+  +            *) echo "save refused: $SAVE"; exit 2 ;;
+  +          esac
+  @@ -142,0 +166 @@ jobs:
+  +          echo "save input: $SAVE" >> out/cache_kernel.txt
+  @@ -362 +386 @@ jobs:
+  -        if: always() && inputs.restore == 'on' && inputs.planted != 'on' && steps.built.outputs.ok == 'true'
+  +        if: always() && (inputs.restore == 'on' || inputs.save == 'on') && inputs.planted != 'on' && steps.built.outputs.ok == 'true'
+  @@ -371 +395 @@ jobs:
+  -        if: always() && inputs.restore == 'on' && inputs.planted != 'on' && steps.built.outputs.ok == 'true' && steps.probe.outputs.cache-hit != 'true'
+  +        if: always() && (inputs.restore == 'on' || inputs.save == 'on') && inputs.planted != 'on' && steps.built.outputs.ok == 'true' && steps.probe.outputs.cache-hit != 'true'
+  @@ -395,8 +419,32 @@ jobs:
+  -          while IFS= read -r n || [ -n "$n" ]; do
+  -            n=$(printf '%s' "$n" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  -            [ -z "$n" ] && continue
+  -            case "$n" in
+  -              *[!A-Za-z0-9_.\']*) echo "print target refused: $n" >> out/axioms_refused.txt; continue ;;
+  -            esac
+  -            echo "#print axioms $n" >> out/Axioms.lean
+  -          done < print_targets.txt
+  +          python3 - > out/print_step_log.txt 2>&1 <<'PRINTS' || echo "the print step's test exited non-zero, see out/print_step_log.txt" >> out/axioms_refused.txt
+  +          import io
+  +          def taken(n):
+  +              return n != '' and all(c.isalpha() or c.isdigit() or c in "_'." for c in n)
+  +          TAKE = ('SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub', 'SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re', 'SIDEExplicitFormula.Schema.DetectorDrops.γ0')
+  +          REFUSE = ('Planted.a b', 'Planted.a"b', 'Planted.a#b', 'Planted.a[b]', 'Planted.a;b')
+  +          st = io.open('out/print_selftest.txt', 'w', encoding='utf-8', newline='\n')
+  +          wrong = 0
+  +          for n in TAKE:
+  +              st.write('to be taken %s: %s\n' % (n, 'TAKEN, AS WANTED' if taken(n) else 'REFUSED, NOT AS WANTED'))
+  +          for n in REFUSE:
+  +              wrong += taken(n)
+  +              st.write('to be refused %r: %s\n' % (n, 'TAKEN, NOT AS WANTED' if taken(n) else 'REFUSED, AS WANTED'))
+  +          lines = io.open('print_targets.txt', encoding='utf-8', errors='replace').read().replace('\r', '').split('\n')
+  +          names, refused = [], []
+  +          for n in lines:
+  +              n = n.strip()
+  +              if not n:
+  +                  continue
+  +              (names if taken(n) else refused).append(n)
+  +          with io.open('out/axioms_refused.txt', 'a', encoding='utf-8', newline='\n') as fh:
+  +              for n in refused:
+  +                  fh.write('print target refused: %s\n' % n)
+  +          if wrong:
+  +              st.write('NO NAME WRITTEN: a line that is to be refused was taken by the test, so no name of the list is written to out/Axioms.lean\n')
+  +          else:
+  +              with io.open('out/Axioms.lean', 'a', encoding='utf-8', newline='\n') as fh:
+  +                  for n in names:
+  +                      fh.write('#print axioms %s\n' % n)
+  +          st.write('THE LIST: names taken %d ; refused %d ; written %d\n' % (len(names), len(refused), 0 if wrong else len(names)))
+  +          st.close()
+  +          PRINTS
+
+## READ AGAINST [T](1)(iii): the lines removed at 80f6d356: :362, :371, :395, :396, :397, :398, :399, :400, :401, :402 ; of them inside :176 to :351, the step that builds under the hold: 0
+### ### **THE DIFFERENCE: ONE FILE ; LINES ADDED 58, REMOVED 10 ; NO LINE OF THE BUILD STEP AMONG THEM: YES.**
