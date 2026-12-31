@@ -1,26 +1,24 @@
-"""tools/b870_ledgerlines.py -- b870, (R480)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md, AND THE FEET OF ITS BANKS.
+"""tools/b870_ledgerlines.py -- b870, (R480)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md, ITS OUTCOME IN THE WORDS OF (7).
 
-b870's own: carried from tools/b867_ledgerlines.py by the standing carry (data/b870_carry_ledgerlines.txt) and WRITTEN WHOLE at step zero
-((R480)(2)(io): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN WHOLE, and no
-line of b867's parts or of b869's is left standing in them"). Its form is b867's -- the line of block [L] with the seat's dispositions read
-from this act's banks by needles each found once, the file read at the papers' HEAD, the controls with a planted negative, one append, the
-read back and its bank -- and every foot and needle is this act's: (4)(f) the rows of Watkins's Table 4, (4)(g) the control of the
-polynomials (part 3's own foot, tools/b870_polynomials.py :129) and its search, (4) the edition, (5)(a) to (e), (7) the search, (6) the gate
-and the entry, (9) the dated line of ERRATA, the registry block and the row of BIBLIOGRAPHY, (17) the table and its reader.
+b870's own, WRITTEN WHOLE for this act ((R480)(2)(ir): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS
+RULING'S OWN LINES, WRITTEN WHOLE ... and no line of a papers act's page is left standing in them"). Carried from tools/b867_ledgerlines.py by
+the standing carry at step zero (data/b870_carry_ledgerlines.txt); its form is kept -- the line of block [L] cut from the texts at their
+banked bytes, the seat's dispositions read from this act's banks by needles each anchored to its bank's own foot line, the file read at the
+papers' HEAD, the controls with a planted negative, one append, the read back and its bank -- and every foot and needle below is this act's:
+the saves of (3)(e) and (6) (tools/b870_saves.py :95), the edit stated of (4)(b) (data/b870_workflow.txt), the trial of (4)(e)
+(data/b870_trial.txt), the move of main of (4)(g) (data/b870_main_move.txt), the files differing of (5)(a), the run from source of (5)(c)
+and the restored read of (5)(e) (tools/b870_source_build.py :586, :612), and the comparison of (5)(d) (tools/b870_print_comparison.py :232).
 
-THE FEET THE SEAT'S OWN BANKS WRITE ARE FIXED HERE (FOOT_WATKINS, FOOT_SENT, FOOT_GATE, FOOT_SEARCH7, FOOT_BIB, FOOT_TABLE), and the scratch
-that writes each bank imports its form, so that the form the needle reads is the form the bank holds; the needles of the banks a carried
-tool writes (RX_EDITIONS, RX_WRITTEN, RX_REPIN, RX_BUILDER, RX_SCAN, RX_GLOSS, RX_SAFE, RX_SAFE_IN, RX_ERRATA, RX_REGISTRY, RX_TABLE_ROWS,
-RX_POLY, RX_PSEARCH) are read from that tool's own format line, each named beside it. The control `own dry` composes each foot from its form
-with planted figures and reads it back by its needle once, with a planted negative beside, before any bank stands ((R480)(2)(io): "a needle
-is run against its bank and its yield printed before it is committed").
+THE OUTCOME is chosen from those feet by (7): (b) where the run's foot is not THE SAVE ON MAIN MADE; (d) where the comparison reads a name of
+the 2,864 otherwise; (f) where one of the three names prints an axiom beyond the standard three; (e) where the restored read is not as (5)(e)
+wants; else (a). Each sentence is (7)'s own, quoted, with the figures (7) names beside it from the banks.
 
-  own  (R480)(9): [L1] of data/b870_texts.txt (:11) with the seat's dispositions; banks data/b870_ledgerlines.txt and .json.
+  own  (R480)(9): [L1] of data/b870_texts.txt (:13) with the seat's dispositions; banks data/b870_ledgerlines.txt and .json.
 
   python -X utf8 -I -u tools/b870_ledgerlines.py own dry|write
 
-No identifier or host form in what it appends; no value of a function and no zero ((15)); no git write; nothing fetched. REGISTRY.md is
-not written.
+No identifier or host form in what it appends; no value of a function and no zero ((15)); no git write; nothing fetched. REGISTRY.md,
+ERRATA.md, FINDINGS.md and BIBLIOGRAPHY.md are not written ((9)).
 """
 import hashlib
 import io
@@ -41,44 +39,41 @@ if hasattr(sys.stdout, 'reconfigure'):
 NL = '\n'
 OT = 'OPEN_TRAILS.md'
 D = os.path.join(RELAY, 'data')
-OT_END = 21082   # ### b870 step zero: OPEN_TRAILS ends with b869's [L1] at :21082 (read at the papers' HEAD aa690bff)
-OT_LAST = "[L1] WHICH MEMBERS OF THE FAMILY OF REAL COMBINATIONS OF THE ZETA FUNCTIONS OF THE IDEAL CLASSES"   # ### b869's [L1]
-TEXTS_SHA = '3e90e84f'   # ### b870's texts (data/b870_texts.txt, 34858 bytes)
-L1_HEAD = "[L1] THE CONTROL AT DISCRIMINANT −23 TAKES ITS ONE EDITION"
+OT_END = 21084   # ### b870: OPEN_TRAILS ends with b869's [L1] at :21084 (read at the papers' HEAD c289cf71)
+OT_LAST = "[L1] THE CONTROL AT DISCRIMINANT −23 TAKES ITS ONE EDITION"   # ### b869's [L1]
+TEXTS_SHA = '15f1f5bb'   # ### b870's texts (data/b870_texts.txt, 11516 bytes)
+L1_HEAD = "[L1] THE KERNEL'S WORKFLOW GIVES A RUN FROM SOURCE THE MEANS TO SAVE ITS BUILD"
 CLAUSE = 'Entered under `(R480)`(9).'
+MAIN_AT = '8228e207'
+V064_AT = '80f6d356'
+STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
 
-# ### THE FEET OF THE SEAT'S OWN BANKS, each written by the scratch that writes the bank, from this form by import
-FOOT_WATKINS = "### ### **(4)(f) WATKINS`S TABLE 4 AT ITS TEXT: ROWS READ {n} ; AS WANTED {ok} ; OTHERWISE {bad} ; {verdict}.**"
-RX_WATKINS = r'### ### \*\*\(4\)\(f\) WATKINS`S TABLE 4 AT ITS TEXT: ROWS READ (\d+) ; AS WANTED (\d+) ; OTHERWISE (\d+) ; (AS WANTED|NOT AS WANTED)\.\*\*'
-FOOT_SENT = ("### ### **(5)(d): KEYS OF GROUP G IN THE ONE EDITION {n} ; SAME {same} ; DIFFERS {differs} ; NOT READ {nr} ; THE VERSION KEY {v} ; "
-             "THE CONTROL OF (4)(g) {poly} ; {item}.**")
-RX_SENT = (r'### ### \*\*\(5\)\(d\): KEYS OF GROUP G IN THE ONE EDITION (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; NOT READ (\d+) ; THE VERSION KEY ([A-Z ]+) ; '
-           r'THE CONTROL OF \(4\)\(g\) ([^;*]+) ; ([^*]+)\.\*\*')
-FOOT_GATE = "### ### **THE SEAT`S READ OF THE GATE OF {title}: ITEMS {items} ; BESIDE THE ITEMS {beside} ; {entry}.**"
-RX_GATE = r'### ### \*\*THE SEAT`S READ OF THE GATE OF .+?: ITEMS (\d+) ; BESIDE THE ITEMS (\d+) ; ([^*]+)\.\*\*'
-FOOT_SEARCH7 = "### ### **(7): PAPERS {papers} ; LINES PRINTED {lines} ({per}) ; ITEMS {items} ; BESIDE THE ITEMS {beside} ; {count}.**"
-RX_SEARCH7 = r'### ### \*\*\(7\): PAPERS (\d+) ; LINES PRINTED (\d+) \(([^)]*)\) ; ITEMS (\d+) ; BESIDE THE ITEMS (\d+) ; ([^*]+)\.\*\*'
-FOOT_BIB = "### ### **(9) THE ROW OF BIBLIOGRAPHY.md FOR WATKINS: {what} ; BIBLIOGRAPHY.md :{line} ; READ BACK {rb}.**"
-RX_BIB = r'### ### \*\*\(9\) THE ROW OF BIBLIOGRAPHY\.md FOR WATKINS: ([^;*]+) ; BIBLIOGRAPHY\.md :(\d+) ; READ BACK (EQUAL|DIFFERS)\.\*\*'
-# ### the table reader's foot (tools/b870_table.py writes it by import), naming the table it is set beside ((R480)(17): b867's)
-FOOT_TABLE = "### ### **THE TABLE READER: ROWS {rows} ; BESIDE {beside} {verdict}.**"
-RX_TABLE = r'### ### \*\*THE TABLE READER: ROWS (\d+) ; BESIDE (data/b\d{3}_deposited_beside_inside\.txt) (EQUAL|DIFFERS[^*]*)\.\*\*'
+# ### THE NEEDLES, each read from the format line of the tool that writes its bank; a bank written twice (the saves) is read at its last foot
+RX_SAVES = r'(?m)^### ### \*\*THE SAVES: ENTRIES (\d+), ([\d.]+) MB ; THE THREE EXPECTED: FOUND (\d), NOT THERE (\d) ; NOTHING DELETED, NO SETTING CHANGED\.\*\*$'
+RX_EDIT = r'(?m)^### ### \*\*THE EDIT STATED: (\d+) PLACES, LINES ADDED (\d+), REMOVED (\d+) ; THE BUILD STEP :176 TO :351 (UNCHANGED|CHANGED) ; THE NEW FILE (\d+) LINES, sha256 ([0-9a-f]{16})\.\*\*$'
+RX_TRIAL = r'(?m)^### ### \*\*THE TRIAL: (\d+) OF (\d+) AS WANTED ; (THE TRIAL READS AS WANTED, NO MEND)[^*]*\*\*$'
+RX_MOVE = r'(?m)^### ### \*\*MAIN MOVED FORWARD ([0-9a-f]{8}) -> ([0-9a-f]{8}), READ BACK AT THE REMOTE AND IN THE CLONE ; NO TAG CUT OR MOVED ; THE BRANCH KEPT\.\*\*$'
+RX_SINCE = r'(?m)^### ### \*\*FILES DIFFERING (\d+) ; README\.md AND THE ONE FILE OF \(4\)\(c\) AND NO OTHER: (YES|NO)[^*]*\*\*$'
+RX_SOURCE = r'(?m)^### ### \*\*RUN (\d+): (\S+) ; (THE SAVE ON MAIN MADE, AS \(5\)\(c\) WANTS|NOT AS \(5\)\(c\) WANTS, \(7\)\(b\))\.\*\*$'
+RX_RESTORED = r'(?m)^### ### \*\*THE RESTORED READ: (AS \(5\)\(e\) WANTS, THE SAVE ON MAIN RESTORED|NOT AS \(5\)\(e\) WANTS)\.\*\*$'
+RX_RESTORED_RUN = r'(?m)^## \(R480\)\(5\)\(e\): THE RESTORED READ, RUN (\d+) \(dispatch (\d+)\), APPENDED'
+RX_PRINTS = (r'(?m)^### ### \*\*THE TWO PRINTS: names (\d+) \(b832`s run\) and (\d+) \(this run\), in both (\d+), differing (\d+) ; \(5\)\(d\) '
+             r'(AS WANTED: 2,864 THE SAME AND THE THREE NEW|NOT AS WANTED) ; CONTROLS (\d+) OF (\d+) AS WANTED\.\*\*$')
+RX_SAME = r'(?m)^  (AS WANTED|NOT AS WANTED) the names in both 2,864, each with the same list -- in both (\d+), differing lists (\d+)$'
+RX_THREE = r'(?m)^  (?:AS WANTED|NOT AS WANTED) each of the three printed with its list -- (.*)$'
+RX_BUILD = r'(?m)^## THE VERDICT (\S+) ; the build`s exit .* ; the run (\S+) min, the build (\S+) min ; the workflow at (\S+)$'
+RX_RESTARTS = r'(?m)^## THE RESTARTS (\d+)'
 
-# ### THE NEEDLES OF THE BANKS THE CARRIED TOOLS WRITE, each from that tool's own format line
-RX_POLY = r'### ### \*\*THE POLYNOMIALS AND THE LEAST INDEX: LINES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; (AS WANTED|NOT AS WANTED)\.\*\*'   # ### tools/b870_polynomials.py :129
-RX_PSEARCH = r'### ### \*\*THE SEARCH OF PART 3: (AS WANTED, NO HIT IN PART 3 OR IN THE ROUTINE IT IMPORTS|NOT AS WANTED)\.\*\*'   # ### scratch search869p.py
-RX_EDITIONS = (r'KEYS (\d+) IN (\d+) PAPERS \(GROUP G (\d+) ; VERSION (\d+)\) ; APPLIED (\d+) ; RETURNED UNDER \(4\)\(b\) (\d+) ; RETURNED UNDER \(4\)\(d\) (\d+) ; '
-               r'EDITIONS EQUAL TO PART 2 (\d+)')   # ### tools/b870_keys.py, its foot
-RX_WRITTEN = r'EDITIONS WRITTEN (\d+) OF (\d+), EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+) ; SOURCES UNCHANGED (\d+)'   # ### tools/b870_keys.py write
-RX_REPIN = r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS (\d+), GONE (\d+), UNREAD (\d+)'   # ### tools/b870_repin.py, its foot
-RX_BUILDER = r'THE POSITIVE CONTROL (AS WANTED|NOT AS WANTED) ; THE FIRING CONTROL (AS WANTED|NOT AS WANTED) ; THE ONE EDITION REFUSED (\d+)'   # ### tools/b870_builder.py
-RX_SCAN = r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ; THE EXPECTATION OF \(5\)\(c\)[^*]*?(HOLDS|DOES NOT HOLD)'   # ### tools/b870_plan.py scan, its last foot
-RX_GLOSS = r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS (\d+) ; STANDING (\d+) ; TWICE (\d+) ; THE KEYS IN A GLOSSARY (\d+) ; [^;]+ ; CONTROLS (\d+) OF (\d+) AS WANTED'   # ### tools/b870_glossary.py
-RX_SAFE = r'### THE COMMIT: ([0-9a-f]{8}) on push-b870-safe, its parent ([0-9a-f]{8})'   # ### tools/b870_safe.py
-RX_SAFE_IN = r'(\d+) PAPERS INSIDE, THE REPOSITORY (PRIVATE|PUBLIC)'   # ### tools/b870_safe.py, its foot
-RX_ERRATA = r'DATED LINES (\d+) ; ENTRIES FILED (\d+) ; ERRATA\.md :(\d+) TO :\d+ ; READ BACK (EQUAL|DIFFERS) ; CONTROLS (\d+) OF (\d+)'   # ### tools/b870_errata.py write
-RX_REGISTRY = r'LEDGERS: REGISTRY BLOCKS (\d+), [^;]+ ; ERRATA NONE ; REGISTRY A PREFIX ; CONTROLS (\d+) OF (\d+) AS WANTED ; WRITTEN'   # ### tools/b870_registry.py write
-RX_TABLE_ROWS = r'### ### \*\*THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+) ; NOT READ (\d+) ; NOTHING SENT TO ZENODO\.\*\*'   # ### tools/b870_table.py :176
+SENT = {
+    'a': ("By the workflow's file alone, the kernel's main stands above v0.64. A run from source at main completed under the hold, saved its "
+          "build under main, and printed every name of the print list: the 2,864 names of b832's run from source, each with the same axioms, "
+          "and the three the print step refused before. A second run restored the save whole, built nothing and printed the same. No Lean was "
+          "written and no tag was cut."),
+    'b': "The workflow's change stands on main and its trial read as wanted. The save under main was not made.",
+    'd': ("The run from source at main and b832's run from source print different axioms at the names listed, the Lean of the two commits "
+          "being one."),
+    'e': "The save under main was made. The run that restored it did not read as the run it restores.",
+}
 
 
 def sha(b):
@@ -93,79 +88,135 @@ def git(*a, repo=None):
 
 def rd(name):
     p = os.path.join(D, name)
-    return io.open(p, encoding='utf-8').read() if os.path.isfile(p) else None
+    return io.open(p, encoding='utf-8').read().replace('\r', '') if os.path.isfile(p) else None
+
+
+def foot_of(t):
+    """the bank's own foot: its last line opening '### ### '"""
+    L = [l for l in (t or '').split(NL) if l.startswith('### ### ')]
+    return L[-1] if L else ''
 
 
 def planted(case):
-    """the positive control: each foot composed from its form, or from the writing tool's own format, with planted figures, read back by
-    its needle once with those figures; beside each, a negative, the foot with one word changed, read by no needle"""
+    """the positive control: each foot composed in its writer's format with planted figures, read once by its needle; beside each a
+    negative, the foot with one word changed, read by no needle"""
     rows = (
-        ('Watkins', FOOT_WATKINS.format(n=6, ok=6, bad=0, verdict='AS WANTED'), RX_WATKINS, 3, 'AS WANTED', ('TABLE 4 AT', 'TABLE 5 AT')),
-        ('sentences', FOOT_SENT.format(n=9, same=8, differs=0, nr=1, v='SAME', poly='57 SAME', item='NO ITEM'), RX_SENT, 3, '1', ('GROUP G', 'GROUP F')),
-        ('gate', FOOT_GATE.format(title='The Control at Discriminant −23: a planted title', items=0, beside=2, entry='THE EDITION ENTERS BY (6)(d)'), RX_GATE, 1, '2', ('BESIDE THE', 'NEAR THE')),
-        ('search', FOOT_SEARCH7.format(papers=20, lines=12, per='THE CONTROL 9, EACH OTHER PAPER 0', items=0, beside=12, count='THE NAVIGATOR`S COUNT EQUAL'), RX_SEARCH7, 3, '0', ('LINES PRINTED', 'LINES SEEN')),
-        ('bibliography', FOOT_BIB.format(what='APPENDED AT THE END OF ITS CELL ON WHAT IS READ', line=77, rb='EQUAL'), RX_BIB, 1, '77', ('FOR WATKINS', 'FOR ANOTHER')),
-        ('table reader', FOOT_TABLE.format(rows=39, beside='data/b867_deposited_beside_inside.txt', verdict='DIFFERS AT ROWS 36'), RX_TABLE, 1, 'data/b867_deposited_beside_inside.txt', ('TABLE READER', 'TABLE READ')),
-        ('polynomials', '### ### **THE POLYNOMIALS AND THE LEAST INDEX: LINES %d ; SAME %d ; DIFFERS %d ; %s.**' % (57, 57, 0, 'AS WANTED'), RX_POLY, 1, '57', ('LEAST INDEX', 'LEAST FIELD')),
-        ('the table', '### ### **THE TABLE: ROWS %d ; AS DEPOSITED %d ; AHEAD %d ; NOT READ %d ; NOTHING SENT TO ZENODO.**' % (39, 17, 22, 0), RX_TABLE_ROWS, 2, '22', ('AS DEPOSITED', 'AS SENT')),
-        ('editions', '### ### **KEYS %d IN %d PAPERS (GROUP G %d ; VERSION %d) ; APPLIED %d ; RETURNED UNDER (4)(b) %d ; RETURNED UNDER (4)(d) %d ; EDITIONS EQUAL TO PART 2 %d, ' % (10, 1, 9, 1, 10, 0, 0, 1), RX_EDITIONS, 4, '10', ('GROUP G', 'GROUP F')),
-        ('errata', '### ### **DATED LINES 1 ; ENTRIES FILED 0 ; ERRATA.md :2572 TO :2572 ; READ BACK EQUAL ; CONTROLS 29 OF 29 AS WANTED.**', RX_ERRATA, 2, '2572', ('ENTRIES FILED', 'ENTRIES MADE')),
+        ('saves', '### ### **THE SAVES: ENTRIES 47, 10400.2 MB ; THE THREE EXPECTED: FOUND 2, NOT THERE 1 ; NOTHING DELETED, NO SETTING CHANGED.**', RX_SAVES, 0, '47', ('NOTHING DELETED', 'ONE DELETED')),
+        ('edit', '### ### **THE EDIT STATED: 8 PLACES, LINES ADDED 58, REMOVED 10 ; THE BUILD STEP :176 TO :351 UNCHANGED ; THE NEW FILE 502 LINES, sha256 575cf677bb0e34a4.**', RX_EDIT, 1, '58', ('THE NEW FILE', 'THE OLD FILE')),
+        ('trial', '### ### **THE TRIAL: 15 OF 15 AS WANTED ; THE TRIAL READS AS WANTED, NO MEND, MAIN MAY BE MOVED BY (4)(g).**', RX_TRIAL, 0, '15', ('NO MEND', 'ONE MEND')),
+        ('move', '### ### **MAIN MOVED FORWARD 80f6d356 -> 8228e207, READ BACK AT THE REMOTE AND IN THE CLONE ; NO TAG CUT OR MOVED ; THE BRANCH KEPT.**', RX_MOVE, 1, '8228e207', ('NO TAG', 'A TAG')),
+        ('since', '### ### **FILES DIFFERING 2 ; README.md AND THE ONE FILE OF (4)(c) AND NO OTHER: YES, THE RUN MAY BE SENT.**', RX_SINCE, 1, 'YES', ('NO OTHER', 'ONE OTHER')),
+        ('source', '### ### **RUN 52918710538: KERNEL ; THE SAVE ON MAIN MADE, AS (5)(c) WANTS.**', RX_SOURCE, 2, 'THE SAVE ON MAIN MADE, AS (5)(c) WANTS', ('KERNEL ;', 'KERNEL ,')),
+        ('restored', '### ### **THE RESTORED READ: AS (5)(e) WANTS, THE SAVE ON MAIN RESTORED.**', RX_RESTORED, None, 'AS (5)(e) WANTS, THE SAVE ON MAIN RESTORED', ('RESTORED READ', 'RESTORED RUN')),
+        ('prints', '### ### **THE TWO PRINTS: names 2864 (b832`s run) and 2867 (this run), in both 2864, differing 3 ; (5)(d) AS WANTED: 2,864 THE SAME AND THE THREE NEW ; CONTROLS 9 OF 9 AS WANTED.**', RX_PRINTS, 4, 'AS WANTED: 2,864 THE SAME AND THE THREE NEW', ('TWO PRINTS', 'TWO FILES')),
     )
     for name, foot, rx, k, want, (a, b) in rows:
         m = re.findall(rx, 'x\n' + foot + '\n')
         got = (m[0] if isinstance(m[0], str) else m[0][k]) if len(m) == 1 else None
-        case(got == want, 'PLANTED: the %s foot read once by its needle, field %d %r (%d)' % (name, k, got, len(m)))
+        case(got == want, 'PLANTED: the %s foot read once by its needle, field %s %r (%d)' % (name, k, got, len(m)))
         case(a in foot and not re.findall(rx, foot.replace(a, b)), 'PLANTED (negative): the %s foot with %r for %r read by no needle' % (name, b, a))
+    pt = '  AS WANTED each of the three printed with its list -- A.b [propext, Quot.sound] ; C.d [propext, sorryAx] ; E.f []'
+    ax = axioms_of_three(re.findall(RX_THREE, pt)[0])
+    case(ax == [('A.b', ['propext', 'Quot.sound']), ('C.d', ['propext', 'sorryAx']), ('E.f', [])], 'PLANTED: the three names` lists parsed (%r)' % (ax,))
+    case(beyond(ax) == ['C.d'], 'PLANTED (negative): sorryAx read as beyond the standard three, at C.d alone')
 
 
-def one(case, bank, rx, what):
+def axioms_of_three(s):
+    out = []
+    for part in s.split(' ; '):
+        m = re.match(r'^(\S+) \[(.*)\]$', part.strip())
+        if m:
+            out.append((m.group(1), [x.strip() for x in m.group(2).split(',') if x.strip()]))
+    return out
+
+
+def beyond(ax):
+    return [n for n, l in ax if any(x not in STANDARD for x in l) or l == ['ABSENT']]
+
+
+def one_foot(case, bank, rx, what, k=None):
+    """the needle read at the bank's own foot line, once; for a bank whose foot is not the needle's (source, restored), the needle once in the bank"""
     t = rd(bank)
-    m = re.findall(rx, t) if t is not None else []
-    case(len(m) == 1, '%s: its needle in %s found once (%s)' % (what, bank, len(m) if t is not None else 'NOT YET WRITTEN'))
-    return m[0] if len(m) == 1 else None
+    if t is None:
+        case(False, '%s: %s NOT YET WRITTEN' % (what, bank))
+        return None
+    m = re.findall(rx, t)
+    f = foot_of(t)
+    mf = re.findall(rx, f + NL)
+    if len(m) == 1:
+        case(True, '%s: its needle in %s found once' % (what, bank))
+        return m[0]
+    if len(mf) == 1:
+        case(True, '%s: its needle found %d times in %s, read at the bank`s own foot line' % (what, len(m), bank))
+        return mf[0]
+    case(False, '%s: its needle in %s found %d times, %d at its foot' % (what, bank, len(m), len(mf)))
+    return None
+
+
+def read_rows():
+    R = json.load(io.open(os.path.join(D, 'b870_dispatch_rows.json'), encoding='utf-8'))
+    return dict((str(r.get('run')), r) for r in R if r.get('kind') == 'read')
 
 
 def own(case):
-    """b870's [L1]: the texts' line :11 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
-    ((R480)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Where a part of (4)(f)
-    or (4)(g) is not as wanted, or the edition is not written or not entered, the dispositions say so with the cause ([L1]'s own last
-    sentence: "An edition, a row or an entry the closing prints as NOT WRITTEN, NOT ENTERED or carried is named there with its cause")."""
     TXB = rd('b870_texts.txt')
     TX = TXB.split(NL)
-    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b870`s texts at their banked bytes (%s)' % TEXTS_SHA)
-    case(TX[9].startswith('---- [L]') and TX[10].startswith(L1_HEAD) and TX[11].startswith('---- end [L]'),
-         'b870`s block [L] at :10 to :12, [L1] at :11')
-    wk = one(case, 'b870_watkins_rows.txt', RX_WATKINS, 'the rows of Watkins`s table, (4)(f)')
-    po = one(case, 'b870_polynomials.txt', RX_POLY, 'the control of the polynomials, (4)(g)')
-    ed = one(case, 'b870_editions.txt', RX_WRITTEN, 'the edition, (4)')
-    se = one(case, 'b870_sentences.txt', RX_SENT, 'the sentences, (5)(d)')
-    sr = one(case, 'b870_search.txt', RX_SEARCH7, 'the search, (7)')
-    ga = one(case, 'b870_gate_read_EPS.txt', RX_GATE, 'the gate read, (6)')
-    sa = one(case, 'b870_safe.txt', RX_SAFE, 'the entry, (6)(d)')
-    er = one(case, 'b870_errata.txt', RX_ERRATA, 'the ERRATA line, (9)')
-    bi = one(case, 'b870_bibliography.txt', RX_BIB, 'the row of BIBLIOGRAPHY, (9)')
-    tb = one(case, 'b870_deposited_beside_inside.txt', RX_TABLE_ROWS, 'the table, (17)')
-    if not (wk and po and tb):
-        return []
-    if wk[3] != 'AS WANTED' or po[3] != 'AS WANTED' or po[2] != '0':
-        cause = ('a row of Watkins`s table read otherwise (%s of %s as wanted)' % (wk[1], wk[0])) if wk[3] != 'AS WANTED' else (
-            'the control of the polynomials printed DIFFERS %s' % po[2])
-        F1 = (" THE SEAT'S DISPOSITIONS FROM THE BANKS: NO KEY APPLIED, THE PAPER CARRIED: %s (relay `data/b870_watkins_rows.txt`, "
-              "`data/b870_polynomials.txt`); The Control at Discriminant −23 stands at v1.31, carried by one line of the closing ((4)(f), (4)(g)); "
-              "the table of (17) rows %s, AS DEPOSITED %s, AHEAD %s. %s" % (cause, tb[0], tb[1], tb[2], CLAUSE))
-        return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b870_texts.txt` :11)')]
-    if not all((ed, se, sr, ga, er, bi)):
-        return []
-    ent = ('entered in the gated repository at %s in the place of v1.31 (`data/b870_safe.txt`)' % sa[0]) if sa else 'NOT ENTERED, the closing naming the cause'
-    F1 = (" THE SEAT'S DISPOSITIONS FROM THE BANKS: the rows of Watkins's Table 4 read at their text, %s of %s as wanted (relay "
-          "`data/b870_watkins_rows.txt`); the control of the polynomials, lines %s, SAME %s, DIFFERS %s (`data/b870_polynomials.txt`); the "
-          "edition v1.32 written by the 10 keys at part 2's digest, %s of %s, read back EQUAL %s (`data/b870_editions.txt`); its sentences "
-          "of group G SAME %s of %s, DIFFERS %s, NOT READ %s (`data/b870_sentences.txt`); its gate items %s (`data/b870_gate_read_EPS.txt`), "
-          "%s; its dated line at ERRATA.md :%s; the row of BIBLIOGRAPHY for Watkins at :%s; the search of (7) items %s; the table of (17) "
-          "rows %s, AS DEPOSITED %s, AHEAD %s. %s" % (
-              wk[1], wk[0], po[0], po[1], po[2], ed[0], ed[1], ed[2], se[1], se[0], se[2], se[3], ga[0], ent, er[2], bi[1], sr[3],
-              tb[0], tb[1], tb[2], CLAUSE))
-    return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b870_texts.txt` :11)')]
+    case(sha(open(os.path.join(D, 'b870_texts.txt'), 'rb').read()).startswith(TEXTS_SHA), 'b870`s texts at their banked bytes (%s)' % TEXTS_SHA)
+    case(TX[11].startswith('---- [L]') and TX[12].startswith(L1_HEAD) and TX[13].startswith('---- end [L]'), 'b870`s block [L] at :12 to :14, [L1] at :13')
+    sv = one_foot(case, 'b870_saves.txt', RX_SAVES, 'the saves read again, (6)')
+    st = rd('b870_saves.txt') or ''
+    case(len(re.findall(RX_SAVES, st)) == 2, 'the saves bank holds two readings, (3)(e) and (6) (%d)' % len(re.findall(RX_SAVES, st)))
+    ed = one_foot(case, 'b870_workflow.txt', RX_EDIT, 'the edit stated, (4)(b)')
+    tr = one_foot(case, 'b870_trial.txt', RX_TRIAL, 'the trial, (4)(e)')
+    mv = one_foot(case, 'b870_main_move.txt', RX_MOVE, 'the move of main, (4)(g)')
+    si = one_foot(case, 'b870_files_since_v063.txt', RX_SINCE, 'the files differing, (5)(a)')
+    so = one_foot(case, 'b870_source_build.txt', RX_SOURCE, 'the run from source, (5)(c)')
+    ro = one_foot(case, 'b870_source_build.txt', RX_RESTORED, 'the restored read, (5)(e)')
+    rr = one_foot(case, 'b870_source_build.txt', RX_RESTORED_RUN, 'the restored run`s number, (5)(e)')
+    bu = one_foot(case, 'b870_source_build.txt', RX_BUILD, 'the run from source`s minutes, (5)(c)')
+    rs = one_foot(case, 'b870_source_build.txt', RX_RESTARTS, 'the run from source`s restarts, (5)(c)')
+    pr = one_foot(case, 'b870_print_comparison.txt', RX_PRINTS, 'the comparison, (5)(d)')
+    sm = one_foot(case, 'b870_print_comparison.txt', RX_SAME, 'the 2,864 names, (5)(d)')
+    th = one_foot(case, 'b870_print_comparison.txt', RX_THREE, 'the three names, (5)(d)')
+    if not all((sv, ed, tr, mv, si, so)):
+        return [], None
+    if mv and mv[1] != MAIN_AT:
+        case(False, 'main moved to %s, not %s' % (mv[1], MAIN_AT))
+    R = read_rows()
+    src = R.get(so[0], {})
+    key = (src.get('cache') or {}).get('key') or '-'
+    fig_src = 'run %s, %s, the build %s min, restarts %s, the key `%s` under main' % (so[0], so[1], bu[2] if bu else '-', rs if rs else '-', key)
+    head = ("THE SEAT'S DISPOSITIONS FROM THE BANKS: the runner's saves read at step zero and again after (5), the last reading %s entries, "
+            "%s MB (relay `data/b870_saves.txt`); the edit stated, %s places, lines added %s and removed %s, the build step unchanged, the file "
+            "%s lines, sha256 %s (`data/b870_workflow.txt`); the trial %s of %s as wanted (`data/b870_trial.txt`); main moved %s -> %s by the one "
+            "file, no tag, v0.64 at %s (`data/b870_main_move.txt`)" % (sv[0], sv[1], ed[0], ed[1], ed[2], ed[4], ed[5], tr[0], tr[1], mv[0], mv[1], V064_AT))
+    if so[2] != 'THE SAVE ON MAIN MADE, AS (5)(c) WANTS':
+        out = 'b'
+        tail = '; the run from source %s: %s (`data/b870_source_build.txt`). "%s" The root names one more run.' % (fig_src, so[2], SENT['b'])
+    else:
+        ax = axioms_of_three(th) if th else []
+        bad3 = beyond(ax)
+        if not (pr and sm and th and ro and rr):
+            return [], None
+        rest = R.get(rr[0], {})
+        fig_rest = 'run %s, %s, %s min' % (rr[0], rest.get('verdict'), rest.get('run_min'))
+        figs = ('; the run from source %s (`data/b870_source_build.txt`); the prints names %s and %s, in both %s (`data/b870_print_comparison.txt`); '
+                'the restored read %s, %s' % (fig_src, pr[0], pr[1], pr[2], fig_rest, ro))
+        if sm[0] != 'AS WANTED':
+            out = 'd'
+            tail = '%s. "%s" In both %s, differing lists %s, each named in the bank; the save stands.' % (figs, SENT['d'], sm[1], sm[2])
+        elif ro != 'AS (5)(e) WANTS, THE SAVE ON MAIN RESTORED':
+            out = 'e'
+            tail = '%s. "%s" The Lean act does not open on that save until the navigator has read its lines.' % (figs, SENT['e'])
+        elif bad3 or pr[4] != 'AS WANTED: 2,864 THE SAME AND THE THREE NEW':
+            out = 'f'
+            tail = ('%s. The name%s %s print%s beyond the standard three, carried to the navigator with its print`s own lines; of the other names: "%s"' % (
+                figs, '' if len(bad3) == 1 else 's', ', '.join('`%s`' % n for n in bad3) or '(the comparison NOT AS WANTED)', 's' if len(bad3) == 1 else '', SENT['a']))
+        else:
+            out = 'a'
+            tail = '%s; the three names %s. "%s"' % (figs, ' ; '.join('`%s` [%s]' % (n, ', '.join(l)) for n, l in ax), SENT['a'])
+    F1 = ' ' + head + tail + ' ' + CLAUSE
+    return [('L1', 13, TX[12].rstrip() + F1 + ' (relay `data/b870_texts.txt` :13)')], out
 
 
 def run_own(how):
@@ -176,26 +227,25 @@ def run_own(how):
     def case(ok, w):
         ctl.append((bool(ok), w))
     planted(case)
-    paras = own(case)
+    paras, out = own(case)
     rc, ot = git('show', 'HEAD:%s' % OT)
     work = open(os.path.join(K.PP, OT), 'rb').read()
     case(rc == 0 and work == ot, 'OPEN_TRAILS.md: its working file its blob at the papers` HEAD')
     OL = ot.decode('utf-8').split(NL)
-    case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST),
-         'OPEN_TRAILS.md ends at :%d with b869`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+    case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST), 'OPEN_TRAILS.md ends at :%d with b869`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
     case('Entered under `(R480)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R480)(9)')
     case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b869`s [L1] fails' % (OT_END - 2))
     case('`a` b`'.count('`') % 2 == 1, 'PLANTED: an odd count of code marks is found')
     if paras:
-        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count(CLAUSE) == 1,
-             'one paragraph, [L1], the clause of (9) once in it')
+        case(len(paras) == 1 and paras[0][2].startswith(L1_HEAD) and paras[0][2].count(CLAUSE) == 1, 'one paragraph, [L1], the clause of (9) once in it')
     add = ''.join(NL + p + NL for _k, _n, p in paras)
     case(all(p.count('`') % 2 == 0 for _k, _n, p in paras), 'each paragraph`s code spans closed')
     case(HM.count(add) == 0 and not re.search(r'\d+\.\d{5,}', add), 'no host form and no figure of five places or more in what is appended')
-    case(not re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', add), 'no identifier of a person`s form in what is appended')
+    case(not re.search(r'\d{4}-\d{4}-\d{4}-\d{3}[\dX]', add) and '@' not in add, 'no identifier of a person`s form and no address in what is appended')
     new = ot + add.encode('utf-8')
     case(new.startswith(ot) and (not paras or new.count(b'\n') == ot.count(b'\n') + 2), 'the file a prefix of the composition, 2 line ends added (1 line)')
-    print('b870 -- (R480)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+    print('b870 -- (R480)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s) ; THE OUTCOME OF (7): %s' % (
+        how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), '(%s)' % out if out else 'NOT YET SET'))
     print()
     for _k, _n, p in paras:
         print('  ' + p)
@@ -207,7 +257,7 @@ def run_own(how):
         print('### ### **LEDGER LINES %d ; CONTROLS %d OF %d AS WANTED ; %s -- NOTHING WRITTEN.**' % (len(paras), good, len(ctl), 'DRY' if how != 'write' else 'REFUSED'))
         return 1 if how == 'write' else 0
     if how != 'write':
-        print('### ### **LEDGER LINES %d ; CONTROLS %d OF %d AS WANTED ; DRY.**' % (len(paras), good, len(ctl)))
+        print('### ### **LEDGER LINES %d ; THE OUTCOME (%s) ; CONTROLS %d OF %d AS WANTED ; DRY.**' % (len(paras), out, good, len(ctl)))
         return 0
     p = os.path.join(K.PP, OT)
     with open(p + '.tmp', 'wb') as f:
@@ -215,18 +265,18 @@ def run_own(how):
     os.replace(p + '.tmp', p)
     eq = open(p, 'rb').read() == new
     n1 = ot.count(b'\n') + 2
-    rows = [dict(key='L1', texts_line=11, ot_line=n1, sha=sha(paras[0][2])[:16])]
+    rows = [dict(key='L1', texts_line=13, ot_line=n1, sha=sha(paras[0][2])[:16], outcome=out)]
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     bank = ['b870 -- (R480)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b870_ledgerlines.py own write (%s)' % stamp, '',
-            '### OPEN_TRAILS.md: %d bytes, sha256 %s before; %d bytes, sha256 %s after; read back %s' % (len(ot), sha(ot)[:16], len(new), sha(new)[:16], 'EQUAL' if eq else 'DIFFERS'),
-            '### one line, [L1] of block [L] ((R480)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+            '### OPEN_TRAILS.md: %d bytes, sha256 %s before ; %d bytes, sha256 %s after ; read back %s' % (len(ot), sha(ot)[:16], len(new), sha(new)[:16], 'EQUAL' if eq else 'DIFFERS'),
+            '### one line, [L1] of block [L] ((R480)(9)) ; the outcome of (7)(%s) ; REGISTRY.md, ERRATA.md, FINDINGS.md and BIBLIOGRAPHY.md not written.' % out, '']
     bank += ["  [%s] b870`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
     bank += [''] + ['  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w) for ok, w in ctl]
-    bank += ['', '### ### **LEDGER LINES 1 ; OPEN_TRAILS.md :%d ; READ BACK %s ; CONTROLS %d OF %d AS WANTED.**' % (n1, 'EQUAL' if eq else 'DIFFERS', good, len(ctl))]
+    bank += ['', '### ### **LEDGER LINES 1 ; OPEN_TRAILS.md :%d ; THE OUTCOME (7)(%s) ; READ BACK %s ; CONTROLS %d OF %d AS WANTED.**' % (n1, out, 'EQUAL' if eq else 'DIFFERS', good, len(ctl))]
     with io.open(os.path.join(D, 'b870_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
         f.write(NL.join(bank) + NL)
     with io.open(os.path.join(D, 'b870_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
-        json.dump(dict(act='b870', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+        json.dump(dict(act='b870', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, outcome=out), f, indent=1)
     print(NL.join(bank))
     return 0 if eq else 1
 
