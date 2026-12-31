@@ -1,0 +1,18 @@
+b870 -- (R480)(4)(g): THE MOVE OF MAIN IN SIDE-explicit-formula, by tools/push_gated.sh with no tag, then commit.py ff main
+
+## THE REMOTE READ BEFORE THE PUSH (06:29Z, one ls-remote): main 80f6d356, push-b870-workflow 8228e207
+
+## THE PUSH`S CAPTURE (the account masked by the tool)
+  push_gated: capture on -> /d/relay/tools/../data/b870_SIDE-explicit-formula_push-b870-workflow_push_out.txt (2026-12-31T06:32:25Z)
+  push_gated: visibility -> SIDE-explicit-formula PUBLIC (relay data/repo_visibility.txt) ; the push date 2026-12-31
+  push_gated: pushcheck CLEAR -- branch push-b870-workflow stands; data/b870_steps.json committed
+  push_gated: repo /d/SIDE-explicit-formula ; branch push-b870-workflow ; tip 8228e2070ed1adf8bdfb8482df407ed1323188a9 ; checkout before push-b870-workflow
+  To https://github.com/<account>/SIDE-explicit-formula.git
+     80f6d35..8228e20  push-b870-workflow -> main
+  push_gated: main read back at the remote: 8228e2070ed1adf8bdfb8482df407ed1323188a9
+  push_gated: DONE -- main and 0 tag(s) pushed and read back
+
+## AFTER: the clone`s main 8228e207 ; the act`s branch 8228e207, not removed ; v0.64 at 80f6d356 (unmoved: YES) ; 80f6d356 an ancestor of main (a forward move): YES
+## THE RUNS GITHUB BEGAN AT A PUSH (gh run list --event push): 0 ; none awaited nor acted on
+
+### ### **MAIN MOVED FORWARD 80f6d356 -> 8228e207, READ BACK AT THE REMOTE AND IN THE CLONE ; NO TAG CUT OR MOVED ; THE BRANCH KEPT.**
