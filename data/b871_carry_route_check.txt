@@ -1,0 +1,41 @@
+b871 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b831_route_check.py -> tools/b871_route_check.py (2026-12-31T15:26:05Z)
+
+### the substitution alone (b831 -> b871, b830 -> b831, R441 -> R481, R440 -> R441); 154 lines, 10 changed
+### SHIFTED PAST WHAT EXISTS: :2 b871_route_check; :23 b871_route_check; :24 b871_route_check; :93 b871_route_check
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b831_route_check.py
+  +++ tools/b871_route_check.py
+  @@ -2,2 +2,2 @@
+  -"""b831_route_check.py -- (R441)(5): THE ROUTE CHECK, by one tool under this act's name, carried from tools/b830_route_check.py and
+  -committed before its run, which reads the new files and writes one bank, data/b831_route_check.txt.
+  +"""b871_route_check.py -- (R481)(5): THE ROUTE CHECK, by one tool under this act's name, carried from tools/b831_route_check.py and
+  +committed before its run, which reads the new files and writes one bank, data/b871_route_check.txt.
+  @@ -8,1 +8,1 @@
+  -THE READING (b830's, unchanged in kind). Each new file of tools/b831_worklist.py NEW_LEAN_FILES is read at a named commit of the kernel's
+  +THE READING (b831's, unchanged in kind). Each new file of tools/b871_worklist.py NEW_LEAN_FILES is read at a named commit of the kernel's
+  @@ -15,1 +15,1 @@
+  -(R441)(4)(d) "the arithmetic sides at the field ... and this one"), carries the field's pole term by the ruling's own word and is printed
+  +(R481)(4)(d) "the arithmetic sides at the field ... and this one"), carries the field's pole term by the ruling's own word and is printed
+  @@ -23,2 +23,2 @@
+  -  python -X utf8 -u tools/b831_route_check.py dry <sha>     prints the bank, writes nothing
+  -  python -X utf8 -u tools/b831_route_check.py write <sha>   writes data/b831_route_check.txt (whole, by a scratch name moved over it)
+  +  python -X utf8 -u tools/b871_route_check.py dry <sha>     prints the bank, writes nothing
+  +  python -X utf8 -u tools/b871_route_check.py write <sha>   writes data/b871_route_check.txt (whole, by a scratch name moved over it)
+  @@ -35,2 +35,2 @@
+  -import b831_worklist as K   # noqa: E402
+  -from b830_route_check import strip_comments, theorems, statement   # noqa: E402
+  +import b871_worklist as K   # noqa: E402
+  +from b831_route_check import strip_comments, theorems, statement   # noqa: E402
+  @@ -40,1 +40,1 @@
+  -OUT = os.path.join(D, 'b831_route_check.txt')
+  +OUT = os.path.join(D, 'b871_route_check.txt')
+  @@ -93,1 +93,1 @@
+  -    L = ['b831 -- THE ROUTE CHECK, (R441)(5), by tools/b831_route_check.py at SIDE-explicit-formula %s (the branch push-b829-psi)' % sha[:8], '',
+  +    L = ['b871 -- THE ROUTE CHECK, (R481)(5), by tools/b871_route_check.py at SIDE-explicit-formula %s (the branch push-b829-psi)' % sha[:8], '',
+
+### ### **CARRIED tools/b871_route_check.py ; LINES 154 ; CHANGED 10 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

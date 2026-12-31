@@ -2336,7 +2336,11 @@ NEW_LEAN_FILES_B854 = ()   # ### b867 step zero: (R477)(2), (15): no Lean of thi
 NEW_LEAN_FILES_B854 = ()   # ### b868 step zero: (R478)(2), (15): no Lean of this programme at that act; kept beside at b869
 NEW_LEAN_FILES_B854 = ()   # ### b869 step zero: (R479)(2), (15): no Lean of this programme at that act; kept beside at b870
 NEW_LEAN_FILES_B870 = ()   # ### b870 step zero: (R480)(2), (15): no Lean written at that act; kept beside at b871
-NEW_LEAN_FILES = ()   # ### b871 step zero: (R481)(3)(g): the list of the new Lean files, each with its path, its group and the files it imports, is set here by its own commit at step zero, banked before any is written; empty at the opening row
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/FamPair.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/Family.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Field23/ThreeChars.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/Field23/Psi/Criterion.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Field23/ThreeWeights.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/Field23/ClassChar.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/OffZero/Located.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/Field23/ThreeWeights.lean'))   # ### b871 step zero: (R481)(3)(g), the list banked as data/b871_new_files.txt before any is written; a group not begun leaves its file unwritten
 NEW_LEAN_FILES_B801 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXi.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamWide.lean', '(4)(a)', 'SIDEExplicitFormula/Chi/GammaWide.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXiControl.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),

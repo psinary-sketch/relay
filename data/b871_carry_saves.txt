@@ -1,0 +1,44 @@
+b871 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b870_saves.py -> tools/b871_saves.py (2026-12-31T15:22:07Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b870 -> b871, b869 -> b870, R480 -> R481, R479 -> R480); 114 lines, 10 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b870_tool_repairs.txt AND data/b870_repairdiff_saves.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b870; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b870_saves.py
+  +++ tools/b871_saves.py
+  @@ -2,1 +2,1 @@
+  -"""b870_saves.py -- (R480)(2)(ir), (3)(e), (6): THE READ OF THE RUNNER'S SAVES OF SIDE-explicit-formula, ONE NEW TOOL UNDER THIS ACT'S NAME.
+  +"""b871_saves.py -- (R481)(2)(ir), (3)(e), (6): THE READ OF THE RUNNER'S SAVES OF SIDE-explicit-formula, ONE NEW TOOL UNDER THIS ACT'S NAME.
+  @@ -6,1 +6,1 @@
+  -data/b870_saves.txt: each entry with the ref it stands under, its key, its size, the time it was made and the time it was last read; the
+  +data/b871_saves.txt: each entry with the ref it stands under, its key, its size, the time it was made and the time it was last read; the
+  @@ -13,3 +13,3 @@
+  -  python -X utf8 -u tools/b870_saves.py read dry       prints the reading, writes nothing
+  -  python -X utf8 -u tools/b870_saves.py read first     writes data/b870_saves.txt (new)
+  -  python -X utf8 -u tools/b870_saves.py read again     appends the reading of (6) after the bank's last line
+  +  python -X utf8 -u tools/b871_saves.py read dry       prints the reading, writes nothing
+  +  python -X utf8 -u tools/b871_saves.py read first     writes data/b871_saves.txt (new)
+  +  python -X utf8 -u tools/b871_saves.py read again     appends the reading of (6) after the bank's last line
+  @@ -28,1 +28,1 @@
+  -BANK = os.path.join(D, 'b870_saves.txt')
+  +BANK = os.path.join(D, 'b871_saves.txt')
+  @@ -74,1 +74,1 @@
+  -    L = ['## THE READING OF %s (%s), by tools/b870_saves.py read %s' % (now, '(R480)(3)(e), at step zero' if mode != 'again' else '(R480)(6), after (5)', mode)]
+  +    L = ['## THE READING OF %s (%s), by tools/b871_saves.py read %s' % (now, '(R481)(3)(e), at step zero' if mode != 'again' else '(R481)(6), after (5)', mode)]
+  @@ -100,1 +100,1 @@
+  -        head = ('b870 -- THE RUNNER`S SAVES OF SIDE-explicit-formula, (R480)(3)(e) and (6), by tools/b870_saves.py (GET alone, by the sign-in the sends use; '
+  +        head = ('b871 -- THE RUNNER`S SAVES OF SIDE-explicit-formula, (R481)(3)(e) and (6), by tools/b871_saves.py (GET alone, by the sign-in the sends use; '
+  @@ -104,1 +104,1 @@
+  -        print('WRITTEN data/b870_saves.txt')
+  +        print('WRITTEN data/b871_saves.txt')
+  @@ -109,1 +109,1 @@
+  -        print('APPENDED to data/b870_saves.txt')
+  +        print('APPENDED to data/b871_saves.txt')
+
+### ### **CARRIED tools/b871_saves.py ; LINES 114 ; CHANGED BY THE SUBSTITUTION 10 ; REPAIR SPANS AT b870 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

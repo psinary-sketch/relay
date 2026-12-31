@@ -1,0 +1,56 @@
+b871 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b870_price.py -> tools/b871_price.py (2026-12-31T15:29:55Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b870 -> b871, b869 -> b870, R480 -> R481, R479 -> R480); 160 lines, 14 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b870_tool_repairs.txt AND data/b870_repairdiff_price.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b870; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b870_price.py
+  +++ tools/b871_price.py
+  @@ -2,1 +2,1 @@
+  -"""b870 step zero, (R480)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b871 step zero, (R481)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,1 +4,1 @@
+  -Carried from tools/b869_price.py (data/b870_carry_price.txt) and WRITTEN AGAIN WHOLE for this act by (R480)(2)(ir) ("the price tool is
+  +Carried from tools/b870_price.py (data/b871_carry_price.txt) and WRITTEN AGAIN WHOLE for this act by (R481)(2)(ir) ("the price tool is
+  @@ -12,2 +12,2 @@
+  -wait is set apart; no pause stands at this table. No module is built and no dispatch is sent by this tool. Writes data/b870_price.txt and
+  -data/b870_price.json, each new.
+  +wait is set apart; no pause stands at this table. No module is built and no dispatch is sent by this tool. Writes data/b871_price.txt and
+  +data/b871_price.json, each new.
+  @@ -15,1 +15,1 @@
+  -  python -X utf8 -u tools/b870_price.py dry|write
+  +  python -X utf8 -u tools/b871_price.py dry|write
+  @@ -30,1 +30,1 @@
+  -RUN_MIN_832 = 198.2   # ### b832's run from source 50266615026, its run's minutes (data/b832_closing.txt :13; (R480)(3)(a))
+  +RUN_MIN_832 = 198.2   # ### b832's run from source 50266615026, its run's minutes (data/b832_closing.txt :13; (R481)(3)(a))
+  @@ -64,1 +64,1 @@
+  -OPEN = rows('b870')[0]
+  +OPEN = rows('b871')[0]
+  @@ -107,1 +107,1 @@
+  -L.append('b870 -- STEP ZERO, (R480)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  +L.append('b871 -- STEP ZERO, (R481)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  @@ -109,2 +109,2 @@
+  -L.append('### written by tools/b870_price.py, committed before its run, from the step rows of b832 and of b810 ((2)(ir), (3)(a), (b)); the parts neither act had by the')
+  -L.append('### seat`s estimates, each named; its json data/b870_price.json written by the same run. No dispatch is sent and no module built by this tool.')
+  +L.append('### written by tools/b871_price.py, committed before its run, from the step rows of b832 and of b810 ((2)(ir), (3)(a), (b)); the parts neither act had by the')
+  +L.append('### seat`s estimates, each named; its json data/b871_price.json written by the same run. No dispatch is sent and no module built by this tool.')
+  @@ -132,1 +132,1 @@
+  -L.append('## THE CEILING AND THE HOURS ((R480)(3)(a), (b), (c)): 8 hours of the clock from the opening row, the root`s wait apart, a pause at the author`s word outside it')
+  +L.append('## THE CEILING AND THE HOURS ((R481)(3)(a), (b), (c)): 8 hours of the clock from the opening row, the root`s wait apart, a pause at the author`s word outside it')
+  @@ -153,1 +153,1 @@
+  -    with open(os.path.join(D, 'b870_price.txt'), 'x', encoding='utf-8', newline='\n') as fh:
+  +    with open(os.path.join(D, 'b871_price.txt'), 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -155,1 +155,1 @@
+  -    with open(os.path.join(D, 'b870_price.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  +    with open(os.path.join(D, 'b871_price.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -157,1 +157,1 @@
+  -    print('WRITTEN data/b870_price.txt and data/b870_price.json')
+  +    print('WRITTEN data/b871_price.txt and data/b871_price.json')
+
+### ### **CARRIED tools/b871_price.py ; LINES 160 ; CHANGED BY THE SUBSTITUTION 14 ; REPAIR SPANS AT b870 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

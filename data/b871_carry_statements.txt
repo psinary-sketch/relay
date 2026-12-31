@@ -1,0 +1,57 @@
+b871 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b832_statements.py -> tools/b871_statements.py (2026-12-31T15:26:05Z)
+
+### the substitution alone (b832 -> b871, b831 -> b832, R442 -> R481, R441 -> R442); 289 lines, 15 changed
+### SHIFTED PAST WHAT EXISTS: :2 b871_statements; :16 b871_statements; :17 b871_statements; :18 b871_statements; :166 b871_statements
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 1
+  :56 data/b832_route_check.txt (the source line cited data/b831_route_check.txt)
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b832_statements.py
+  +++ tools/b871_statements.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b832_statements.py -- (R442)(5): THE BANK OF THE BUILD'S STATEMENTS, for the papers act, made while the run of (4) goes:
+  -data/b832_statements.txt, read from the files of SIDEExplicitFormula/Schema/Field23/Psi/ at the commit to be tagged (4a5ce557), read only
+  +"""tools/b871_statements.py -- (R481)(5): THE BANK OF THE BUILD'S STATEMENTS, for the papers act, made while the run of (4) goes:
+  +data/b871_statements.txt, read from the files of SIDEExplicitFormula/Schema/Field23/Psi/ at the commit to be tagged (4a5ce557), read only
+  @@ -7,1 +7,1 @@
+  -build wrote them (b829's four, b830's four, b831's six: the worklist's NEW_LEAN_FILES_B829, NEW_LEAN_FILES_B830, NEW_LEAN_FILES).
+  +build wrote them (b829's four, b830's four, b832's six: the worklist's NEW_LEAN_FILES_B829, NEW_LEAN_FILES_B830, NEW_LEAN_FILES).
+  @@ -11,1 +11,1 @@
+  -readings of the route checks of b829, b830 and b831, each by its bank and line (ROUTE below, each line read from its bank at the run).
+  +readings of the route checks of b829, b830 and b832, each by its bank and line (ROUTE below, each line read from its bank at the run).
+  @@ -16,3 +16,3 @@
+  -  python -X utf8 -u tools/b832_statements.py control                  the planted controls, printed
+  -  python -X utf8 -u tools/b832_statements.py dry <rev> [--tag <t>]    prints the bank, writes nothing
+  -  python -X utf8 -u tools/b832_statements.py write <rev> [--tag <t>]  writes data/b832_statements.txt (whole, by a scratch name moved over it)
+  +  python -X utf8 -u tools/b871_statements.py control                  the planted controls, printed
+  +  python -X utf8 -u tools/b871_statements.py dry <rev> [--tag <t>]    prints the bank, writes nothing
+  +  python -X utf8 -u tools/b871_statements.py write <rev> [--tag <t>]  writes data/b871_statements.txt (whole, by a scratch name moved over it)
+  @@ -31,1 +31,1 @@
+  -import b832_worklist as K   # noqa: E402
+  +import b871_worklist as K   # noqa: E402
+  @@ -37,1 +37,1 @@
+  -OUT = os.path.join(D, 'b832_statements.txt')
+  +OUT = os.path.join(D, 'b871_statements.txt')
+  @@ -56,1 +56,1 @@
+  -         ('b831', 'data/b831_route_check.txt', '### THE ROUTE CHECK:'))
+  +         ('b832', 'data/b832_route_check.txt', '### THE ROUTE CHECK:'))
+  @@ -166,1 +166,1 @@
+  -    L = ['b832 -- (R442)(5): THE BANK OF THE BUILD`S STATEMENTS, READ FROM %s AT %s (tools/b832_statements.py)' % (PSI, full[:8]), '']
+  +    L = ['b871 -- (R481)(5): THE BANK OF THE BUILD`S STATEMENTS, READ FROM %s AT %s (tools/b871_statements.py)' % (PSI, full[:8]), '']
+  @@ -271,1 +271,1 @@
+  -                # ### mended at b832 after the tag was cut: data/b832_statements.txt was pushed, and a pushed bank is never rewritten
+  +                # ### mended at b871 after the tag was cut: data/b871_statements.txt was pushed, and a pushed bank is never rewritten
+  @@ -273,1 +273,1 @@
+  -                out = os.path.join(D, 'b832_statements_tagged.txt')
+  +                out = os.path.join(D, 'b871_statements_tagged.txt')
+  @@ -276,1 +276,1 @@
+  -                print('WROTE data/b832_statements_tagged.txt', t.count(NL), 'lines')
+  +                print('WROTE data/b871_statements_tagged.txt', t.count(NL), 'lines')
+  @@ -282,1 +282,1 @@
+  -            print('WROTE data/b832_statements.txt', t.count(NL), 'lines')
+  +            print('WROTE data/b871_statements.txt', t.count(NL), 'lines')
+
+### ### **CARRIED tools/b871_statements.py ; LINES 289 ; CHANGED 15 ; SHIFTED 5 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 1**
