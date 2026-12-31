@@ -1,0 +1,46 @@
+b870 -- THE COMPARISON OF THE TWO PRINTS, (R480)(5)(d): THE AXIOMS FILE OF RUN 52918710538 (FROM SOURCE AT MAIN) BESIDE THAT OF RUN 50266615026 (b832`S RUN FROM SOURCE), NAME BY NAME (2026-12-31T08:52:06Z)
+
+### by tools/b870_print_comparison.py, sha256 ef2d8e86aaf9f51f, committed at relay 72a6a0af before its run; both artifacts read as text from the data volume`s
+### run folders of b832 and b870, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1)); "restored run" below names
+### b832`s run, the reference (the carried label)
+
+## THE TWO FILES
+  restored run 50266615026: built 4a5ce557 at leanprover/lean4:v4.34.0-rc1 ; lines 3138 ; sha256 f80fa61b1571bd28 ; entries 2864, of them wrapped 137, with no axiom 94 ; error lines 0 ; names printed twice 0
+  run from source 52918710538: built 8228e207 at leanprover/lean4:v4.34.0-rc1 ; lines 3141 ; sha256 52c81d271a97ab92 ; entries 2867, of them wrapped 137, with no axiom 94 ; error lines 0 ; names printed twice 0
+  the run from source`s memory log: COMPLETED UNDER THE HOLD 2026-12-31T08:48:45Z restarts 0 of cap 6 | LOW 4171
+  the files EQUAL BYTE FOR BYTE (carriage returns aside): False
+  (N3)`s figure: 2864 names ; the restored file`s entries read: 2864 ; the two EQUAL
+
+## THE COUNT
+  names in both 2864 ; only in the restored run 0 ; only in the run from source 3 ; in both with a different list 0 ; error lines 0 and 0
+
+## EACH NAME THAT DIFFERS (3)
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub
+    from source: 'SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re
+    from source: 'SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.DetectorDrops.γ0
+    from source: 'SIDEExplicitFormula.Schema.DetectorDrops.γ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## THE ERROR LINES
+  none in either file
+
+## AGAINST (R480)(5)(d) (the three read at main: SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub, SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re, SIDEExplicitFormula.Schema.DetectorDrops.γ0)
+  AS WANTED the names in both 2,864, each with the same list -- in both 2864, differing lists 0
+  AS WANTED the names in this run alone the three of print_targets.txt :358, :359, :2192 -- 3: SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub, SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re, SIDEExplicitFormula.Schema.DetectorDrops.γ0
+  AS WANTED each of the three printed with its list -- SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_one_sub [propext, Classical.choice, Quot.sound] ; SIDEExplicitFormula.Schema.ZQ.zqPair_Λ_eq_of_re [propext, Classical.choice, Quot.sound] ; SIDEExplicitFormula.Schema.DetectorDrops.γ0 [propext, Classical.choice, Quot.sound]
+  AS WANTED no name in b832`s run alone -- 0
+  AS WANTED no error line in this run`s file -- 0
+
+## THE CONTROLS
+  AS WANTED two equal files read AGREE -- (2, True)
+  AS WANTED a name absent from one file caught -- ['A.y']
+  AS WANTED a name whose list differs caught -- ['A.x']
+  AS WANTED a wrapped entry read whole, equal to its one-line form -- (1, ('propext', 'Classical.choice', 'Quot.sound'))
+  AS WANTED a wrapped entry differing only in a continuation line caught (a head-line reader reads both as [propext,) -- ['A.x']
+  AS WANTED an error line counted, the files not read AGREE -- ["error: unknown constant 'A.z'"]
+  AS WANTED a name printed twice caught -- ['A.x']
+  AS WANTED PLANTED: the restored file beside itself AGREE, every entry read -- (2864, 137)
+  AS WANTED PLANTED: the restored file with one name removed and one wrapped entry`s last axiom removed: both caught, nothing else -- (['SIDEExplicitFormula.Schema.liCoeffCfg'], ['SIDEExplicitFormula.Schema.norm_lt_norm_sub_one_of_re_lt_half'], [])
+
+### ### **THE TWO PRINTS: names 2864 (b832`s run) and 2867 (this run), in both 2864, differing 3 ; (5)(d) AS WANTED: 2,864 THE SAME AND THE THREE NEW ; CONTROLS 9 OF 9 AS WANTED.**
