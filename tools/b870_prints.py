@@ -225,7 +225,7 @@ def cmd_differ(mode, tip):
           '', '## (iii) THE SIX STATEMENTS b808 NAMED, EACH WHOLE AT BOTH']
     for (name, f), a, b, ok_ in zip(SIX, s0, s1, same):
         L += ['  %s (%s%s)' % (name, Z, f), '    at %s: %s' % (BASE_TAG, a), '    at %s: %s' % (tip[:8], b), '    THE SAME: %s' % ('YES' if ok_ else 'NO')]
-    ok = not ref and not absent and all(same) and fam_same and cok == len(ctl)
+    ok = not ref and not absent and all(same) and fam_same and cok == len(ctl) and [(r[0], r[1]) for r in rows] == [('M', WF)]   # ### mended at b870 step zero: its dry at 80f6d356 itself read the verdict with no file differing (a vacuous pass); the one file must differ
     L += ['', '## THE COUNT: files differing %d ; new %d ; of the list %d ; refusing the tag %d%s ; names absent %d ; the six the same %d of 6 ; '
           'Family.lean unaltered %s ; CONTROLS %d OF %d AS WANTED' % (len(rows), sum(1 for r in rows if r[0] == 'A'), sum(1 for r in rows if r[1] not in ref),
                                                                      len(ref), (' (%s)' % ', '.join(ref)) if ref else '', len(absent), sum(same),
