@@ -1,0 +1,73 @@
+b870 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b832_remote_heads.py -> tools/b870_remote_heads.py (2026-12-31T04:44:06Z)
+
+### the substitution alone (b832 -> b870, b831 -> b832, R442 -> R480, R441 -> R442); 291 lines, 22 changed
+### SHIFTED PAST WHAT EXISTS: :2 b870_remote_heads; :22 b870_remote_heads; :23 b870_remote_heads; :24 b870_remote_heads
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b832_remote_heads.py
+  +++ tools/b870_remote_heads.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b832_remote_heads.py -- (R442)(2), (R396)(2)(a) as (R442)(2) carries it: one read of each remote's head standing in the
+  -post-push suite's place; b831's reader (itself b830's, b829's and b825's) under this act's name ((R442)(2)(eh), scratch mk_rh832.py), b775's reference kept (each pushed
+  -repository read against the commit its last push read back), with the kernel's part set for b832: main and the tag v0.63 of (4)(iv).
+  +"""tools/b870_remote_heads.py -- (R480)(2), (R396)(2)(a) as (R480)(2) carries it: one read of each remote's head standing in the
+  +post-push suite's place; b832's reader (itself b830's, b829's and b825's) under this act's name ((R480)(2)(eh), scratch mk_rh832.py), b775's reference kept (each pushed
+  +repository read against the commit its last push read back), with the kernel's part set for b870: main and the tag v0.63 of (4)(iv).
+  @@ -7,2 +7,2 @@
+  -  the relay and the papers: main against the read-back of this act's last push capture of the repository, and no branch push-b832-* there;
+  -  the gated repository: no file at this act ((R442)(14)); main against the clone's HEAD, and no branch push-b832-* there;
+  +  the relay and the papers: main against the read-back of this act's last push capture of the repository, and no branch push-b870-* there;
+  +  the gated repository: no file at this act ((R480)(14)); main against the clone's HEAD, and no branch push-b870-* there;
+  @@ -13,1 +13,1 @@
+  -  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R442)(14)); main against the clone's main, the remote's tag set
+  +  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R480)(14)); main against the clone's main, the remote's tag set
+  @@ -15,1 +15,1 @@
+  -A read that is refused is printed UNREAD and not tried again. b824's planted controls, their act's name set to b832. No path, remote address
+  +A read that is refused is printed UNREAD and not tried again. b824's planted controls, their act's name set to b870. No path, remote address
+  @@ -18,1 +18,1 @@
+  -CHANGED FROM b831's: the act's name, and the kernel's main and v0.63 as above. compare(), remote(), controls() and read() as b824's.
+  +CHANGED FROM b832's: the act's name, and the kernel's main and v0.63 as above. compare(), remote(), controls() and read() as b824's.
+  @@ -20,1 +20,1 @@
+  -Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b832_remote_heads.txt stands.
+  +Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b870_remote_heads.txt stands.
+  @@ -22,3 +22,3 @@
+  -Usage: python -X utf8 -u tools/b832_remote_heads.py read           (prints; writes nothing)
+  -       python -X utf8 -u tools/b832_remote_heads.py read --bank    (writes data/b832_remote_heads.txt, LF, no BOM)
+  -       python -X utf8 -u tools/b832_remote_heads.py control        (the planted controls alone; no remote read)
+  +Usage: python -X utf8 -u tools/b870_remote_heads.py read           (prints; writes nothing)
+  +       python -X utf8 -u tools/b870_remote_heads.py read --bank    (writes data/b870_remote_heads.txt, LF, no BOM)
+  +       python -X utf8 -u tools/b870_remote_heads.py control        (the planted controls alone; no remote read)
+  @@ -39,1 +39,1 @@
+  -import b832_worklist as K  # noqa: E402
+  +import b870_worklist as K  # noqa: E402
+  @@ -41,1 +41,1 @@
+  -ACT = 'b832'
+  +ACT = 'b870'
+  @@ -95,1 +95,1 @@
+  -NEW_TAG = 'v0.63'          # ### (R442)(4)(iv): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+  +NEW_TAG = 'v0.63'          # ### (R480)(4)(iv): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+  @@ -98,1 +98,1 @@
+  -MAIN_BEFORE = 'ec8ac850'   # ### the kernel's main at this act's opening, b825's tag v0.62 (read at b832's step zero, data/b832_files_differ.txt)
+  +MAIN_BEFORE = 'ec8ac850'   # ### the kernel's main at this act's opening, b825's tag v0.62 (read at b870's step zero, data/b870_files_differ.txt)
+  @@ -130,1 +130,1 @@
+  -            # ### b832 ((R442)(14)), as b831: the gated repository takes no file at this act and has no capture of it; its reference is the
+  +            # ### b870 ((R480)(14)), as b832: the gated repository takes no file at this act and has no capture of it; its reference is the
+  @@ -158,2 +158,2 @@
+  -        out.append((kn, kp, [('refs/heads/main', 'commit', m, m, 'the clone`s main, no commit at b832 ((R442)(14))'),
+  -                             ('refs/tags/', 'tagset', '', tagset(kp), 'the remote`s tag names equal to the clone`s, no tag at b832')]))
+  +        out.append((kn, kp, [('refs/heads/main', 'commit', m, m, 'the clone`s main, no commit at b870 ((R480)(14))'),
+  +                             ('refs/tags/', 'tagset', '', tagset(kp), 'the remote`s tag names equal to the clone`s, no tag at b870')]))
+  @@ -228,2 +228,2 @@
+  -        compare({'refs/heads/main': a}, 'refs/heads/push-b832-', '', '', 'prefix')[1],
+  -        compare({'refs/heads/push-b832-preroot': a}, 'refs/heads/push-b832-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  +        compare({'refs/heads/main': a}, 'refs/heads/push-b870-', '', '', 'prefix')[1],
+  +        compare({'refs/heads/push-b870-preroot': a}, 'refs/heads/push-b870-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  @@ -238,1 +238,1 @@
+  -    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R442)(2) carries it; b775`s '
+  +    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R480)(2) carries it; b775`s '
+
+### ### **CARRIED tools/b870_remote_heads.py ; LINES 291 ; CHANGED 22 ; SHIFTED 4 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

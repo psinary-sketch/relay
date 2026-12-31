@@ -1,0 +1,45 @@
+b870 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b832_print_comparison.py -> tools/b870_print_comparison.py (2026-12-31T04:44:06Z)
+
+### the substitution alone (b832 -> b870, b831 -> b832, R442 -> R480, R441 -> R442); 227 lines, 12 changed
+### SHIFTED PAST WHAT EXISTS: :2 b870_print_comparison; :19 b870_print_comparison; :20 b870_print_comparison; :33 b870_print_comparison; :183 b870_print_comparison
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b832_print_comparison.py
+  +++ tools/b870_print_comparison.py
+  @@ -2,2 +2,2 @@
+  -"""tools/b832_print_comparison.py -- (R442)(4)(iii): THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE SET BESIDE THE AXIOMS FILE OF b825'S RUN
+  -FROM SOURCE 49986107085, NAME BY NAME. Carried from tools/b825_print_comparison.py by (R442)(2)(eh) (scratch mk_pc832.py); its reference,
+  +"""tools/b870_print_comparison.py -- (R480)(4)(iii): THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE SET BESIDE THE AXIOMS FILE OF b825'S RUN
+  +FROM SOURCE 49986107085, NAME BY NAME. Carried from tools/b825_print_comparison.py by (R480)(2)(eh) (scratch mk_pc832.py); its reference,
+  @@ -7,1 +7,1 @@
+  -  the run from source: the run named at the call, under the folder of b832's runs. A name of this act's run that the reference lacks is
+  +  the run from source: the run named at the call, under the folder of b870's runs. A name of this act's run that the reference lacks is
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -I -u tools/b832_print_comparison.py control
+  -  python -X utf8 -I -u tools/b832_print_comparison.py compare <run> dry|write      write: data/b832_print_comparison.txt, once (mode x)
+  +  python -X utf8 -I -u tools/b870_print_comparison.py control
+  +  python -X utf8 -I -u tools/b870_print_comparison.py compare <run> dry|write      write: data/b870_print_comparison.txt, once (mode x)
+  @@ -33,3 +33,3 @@
+  -SELF = 'tools/b832_print_comparison.py'
+  -BANK = 'data/b832_print_comparison.txt'
+  -RESTORED = 49986107085   # ### (R442)(4)(iii): b825's run from source (data/b825_closing.txt :23), named in (4)(iii)
+  +SELF = 'tools/b870_print_comparison.py'
+  +BANK = 'data/b870_print_comparison.txt'
+  +RESTORED = 49986107085   # ### (R480)(4)(iii): b825's run from source (data/b825_closing.txt :23), named in (4)(iii)
+  @@ -37,1 +37,1 @@
+  -SOURCE_DIR = 'D:/b832-runs'
+  +SOURCE_DIR = 'D:/b870-runs'
+  @@ -181,1 +181,1 @@
+  -    L = ['b832 -- THE COMPARISON OF THE TWO PRINTS, (R442)(4)(iii): THE AXIOMS FILE OF RUN %d (FROM SOURCE) BESIDE THAT OF RUN %d (b825`S RUN FROM SOURCE), NAME BY NAME (%s)' % (
+  +    L = ['b870 -- THE COMPARISON OF THE TWO PRINTS, (R480)(4)(iii): THE AXIOMS FILE OF RUN %d (FROM SOURCE) BESIDE THAT OF RUN %d (b825`S RUN FROM SOURCE), NAME BY NAME (%s)' % (
+  @@ -183,2 +183,2 @@
+  -         '### by tools/b832_print_comparison.py, sha256 %s, committed at relay %s before its run; both artifacts read as text from the data volume`s' % (sha[:16], commit),
+  -         '### run folders of b825 and b832, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))', '',
+  +         '### by tools/b870_print_comparison.py, sha256 %s, committed at relay %s before its run; both artifacts read as text from the data volume`s' % (sha[:16], commit),
+  +         '### run folders of b825 and b870, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1))', '',
+
+### ### **CARRIED tools/b870_print_comparison.py ; LINES 227 ; CHANGED 12 ; SHIFTED 5 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

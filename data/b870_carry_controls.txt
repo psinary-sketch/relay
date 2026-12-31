@@ -1,0 +1,139 @@
+b870 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b832_controls.py -> tools/b870_controls.py (2026-12-31T04:44:06Z)
+
+### the substitution alone (b832 -> b870, b831 -> b832, R442 -> R480, R441 -> R442); 769 lines, 46 changed
+### SHIFTED PAST WHAT EXISTS: :2 b870_controls; :3 b870_controls; :319 b870_controls; :728 b870_controls; :735 b870_controls
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b832_controls.py
+  +++ tools/b870_controls.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b832_controls.py -- (R442)(2)(eh), (4), (14): THE ONE DISPATCH OF b832 IN SIDE-explicit-formula ALONE, AND ITS READ.
+  -Carried from tools/b832_controls.py by (R442)(2)(eh) (b832's tools carry to b832, b825's send with the restore off among them), b832's
+  -as it left it (scratch mk_ct832.py, each replacement counted), with b825's item of the run from source: the one item of (R442)(4)(ii),
+  +"""tools/b870_controls.py -- (R480)(2)(eh), (4), (14): THE ONE DISPATCH OF b870 IN SIDE-explicit-formula ALONE, AND ITS READ.
+  +Carried from tools/b870_controls.py by (R480)(2)(eh) (b870's tools carry to b870, b825's send with the restore off among them), b870's
+  +as it left it (scratch mk_ct832.py, each replacement counted), with b825's item of the run from source: the one item of (R480)(4)(ii),
+  @@ -6,1 +6,1 @@
+  -the committed ferry data/b832_ferry.txt; the cap of the worklist (MAX_DISPATCHES 1); the hour by which it is begun ((R442)(3)(c): by
+  +the committed ferry data/b870_ferry.txt; the cap of the worklist (MAX_DISPATCHES 1); the hour by which it is begun ((R480)(3)(c): by
+  @@ -8,2 +8,2 @@
+  -(data/b832_kernel_bases.json: v0.62, ec8ac850). THE RESTORE BY ITEM ((R442)(4)(ii)): off for the run from source; any other pairing is
+  -refused before anything is sent. No kernel beyond SIDE-explicit-formula ((R442)(14)).
+  +(data/b870_kernel_bases.json: v0.62, ec8ac850). THE RESTORE BY ITEM ((R480)(4)(ii)): off for the run from source; any other pairing is
+  +refused before anything is sent. No kernel beyond SIDE-explicit-formula ((R480)(14)).
+  @@ -11,1 +11,1 @@
+  -THE ITEMS, each with its clause's line in data/b832_ferry.txt (the licence: the earliest relay commit whose bank carries it,
+  +THE ITEMS, each with its clause's line in data/b870_ferry.txt (the licence: the earliest relay commit whose bank carries it,
+  @@ -15,1 +15,1 @@
+  -THE CAP ((R442)(4)(ii), the worklist's MAX_DISPATCHES 1): the dispatches numbered 1, 2, ... across the act.
+  +THE CAP ((R480)(4)(ii), the worklist's MAX_DISPATCHES 1): the dispatches numbered 1, 2, ... across the act.
+  @@ -17,1 +17,1 @@
+  -THE HOUR ((R442)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
+  +THE HOUR ((R480)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
+  @@ -22,1 +22,1 @@
+  -  control [--bank]                                    the tool's planted controls, printed (data/b832_controls_control.txt with --bank)
+  +  control [--bank]                                    the tool's planted controls, printed (data/b870_controls_control.txt with --bank)
+  @@ -25,1 +25,1 @@
+  -                                                      data/b832_targets_ef_<sha8>.json for --targets-json
+  +                                                      data/b870_targets_ef_<sha8>.json for --targets-json
+  @@ -27,2 +27,2 @@
+  -                                                      the dispatch's row before the send, written to data/b832_dispatch_pre.json,
+  -                                                      committed before the send ((R442)(2)(eh); carried from tools/b793_controls.py)
+  +                                                      the dispatch's row before the send, written to data/b870_dispatch_pre.json,
+  +                                                      committed before the send ((R480)(2)(eh); carried from tools/b793_controls.py)
+  @@ -54,1 +54,1 @@
+  -import b832_worklist as K        # noqa: E402
+  +import b870_worklist as K        # noqa: E402
+  @@ -60,5 +60,5 @@
+  -ACT = 'b832'
+  -ROWS = os.path.join(D, 'b832_dispatch_rows.json')
+  -CONTROL_BANK = os.path.join(D, 'b832_controls_control.txt')
+  -PRE = os.path.join(D, 'b832_dispatch_pre.json')   # ### (R442)(2)(eh): the rows before the send, carried from tools/b793_controls.py
+  -RUNS = 'D:/b832-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
+  +ACT = 'b870'
+  +ROWS = os.path.join(D, 'b870_dispatch_rows.json')
+  +CONTROL_BANK = os.path.join(D, 'b870_controls_control.txt')
+  +PRE = os.path.join(D, 'b870_dispatch_pre.json')   # ### (R480)(2)(eh): the rows before the send, carried from tools/b793_controls.py
+  +RUNS = 'D:/b870-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
+  @@ -72,3 +72,3 @@
+  -OPENING = '2026-12-18T09:02:52Z'       # ### the opening row, relay 18ceb31b (step 1); b832's stale value (b832 :73, its own opening was 04:30:00Z) set here by (R442)(2)(eh)
+  -LAST_BEGUN = {'source': '2026-12-18T10:02:52Z'}   # ### (R442)(3)(c): the run from source begun by hour 1
+  -FERRY = 'data/b832_ferry.txt'
+  +OPENING = '2026-12-18T09:02:52Z'       # ### the opening row, relay 18ceb31b (step 1); b870's stale value (b870 :73, its own opening was 04:30:00Z) set here by (R480)(2)(eh)
+  +LAST_BEGUN = {'source': '2026-12-18T10:02:52Z'}   # ### (R480)(3)(c): the run from source begun by hour 1
+  +FERRY = 'data/b870_ferry.txt'
+  @@ -76,2 +76,2 @@
+  -ITEM_RESTORE = {'source': 'off'}   # ### (R442)(4)(ii): the run from source with the restore off
+  -ITEM_CAP = {'source': 1}          # ### (R442)(4)(ii): "one dispatch at that commit"
+  +ITEM_RESTORE = {'source': 'off'}   # ### (R480)(4)(ii): the run from source with the restore off
+  +ITEM_CAP = {'source': 1}          # ### (R480)(4)(ii): "one dispatch at that commit"
+  @@ -131,1 +131,1 @@
+  -        return 'an item (R442) does not order: %r (%s)' % (item, ' | '.join(sorted(ITEMS)))
+  +        return 'an item (R480) does not order: %r (%s)' % (item, ' | '.join(sorted(ITEMS)))
+  @@ -141,1 +141,1 @@
+  -        return 'the restore %r for the item %s, whose restore is %s ((R442)(4)(ii))' % (restore, bad[0], ITEM_RESTORE[bad[0]])
+  +        return 'the restore %r for the item %s, whose restore is %s ((R480)(4)(ii))' % (restore, bad[0], ITEM_RESTORE[bad[0]])
+  @@ -144,1 +144,1 @@
+  -            return 'the item %s sent %d time(s) already, its cap ((R442)(4)(ii))' % (p, ITEM_CAP[p])
+  +            return 'the item %s sent %d time(s) already, its cap ((R480)(4)(ii))' % (p, ITEM_CAP[p])
+  @@ -151,1 +151,1 @@
+  -        return 'dispatch %d past the act`s %d ((R442)(3))' % (n, K.MAX_DISPATCHES)
+  +        return 'dispatch %d past the act`s %d ((R480)(3))' % (n, K.MAX_DISPATCHES)
+  @@ -165,1 +165,1 @@
+  -        return 'the first dispatch of %s at %s, past the hour %s by which that part is begun ((R442)(3)(c))' % ('+'.join(late), now, LAST_BEGUN[late[0]])
+  +        return 'the first dispatch of %s at %s, past the hour %s by which that part is begun ((R480)(3)(c))' % ('+'.join(late), now, LAST_BEGUN[late[0]])
+  @@ -191,1 +191,1 @@
+  -    if not os.path.basename(p).startswith('b832_targets_') or not os.path.exists(p):
+  +    if not os.path.basename(p).startswith('b870_targets_') or not os.path.exists(p):
+  @@ -211,1 +211,1 @@
+  -    base = os.path.join(d, 'b832_targets_%s_%s' % (k.lower(), full[:8]))
+  +    base = os.path.join(d, 'b870_targets_%s_%s' % (k.lower(), full[:8]))
+  @@ -268,1 +268,1 @@
+  -    why = pre_refusal(ph, k, n, item, full, branch, target) or (None if same else 'the row before the send not committed: the working data/b832_dispatch_pre.json differs from HEAD`s ((R442)(2)(eh))')
+  +    why = pre_refusal(ph, k, n, item, full, branch, target) or (None if same else 'the row before the send not committed: the working data/b870_dispatch_pre.json differs from HEAD`s ((R480)(2)(eh))')
+  @@ -319,1 +319,1 @@
+  -LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b832_controls.py before the send'
+  +LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b870_controls.py before the send'
+  @@ -373,1 +373,1 @@
+  -# ================================================================================ (R442)(2)(eh): the row before the send
+  +# ================================================================================ (R480)(2)(eh): the row before the send
+  @@ -379,1 +379,1 @@
+  -        return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R442)(2)(eh))' % (n, len(e))
+  +        return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R480)(2)(eh))' % (n, len(e))
+  @@ -383,1 +383,1 @@
+  -            return 'the row before the send for dispatch %s names %s %r, the send %r ((R442)(2)(eh))' % (n, key, str(e.get(key))[:60], str(want)[:60])
+  +            return 'the row before the send for dispatch %s names %s %r, the send %r ((R480)(2)(eh))' % (n, key, str(e.get(key))[:60], str(want)[:60])
+  @@ -393,1 +393,1 @@
+  -    r = subprocess.run(['git', '-C', RELAY, 'show', 'HEAD:data/b832_dispatch_pre.json'], capture_output=True)
+  +    r = subprocess.run(['git', '-C', RELAY, 'show', 'HEAD:data/b870_dispatch_pre.json'], capture_output=True)
+  @@ -422,1 +422,1 @@
+  -    print('  the row before the send, dispatch %s, %s in %s at %s on %s, %d modules, at %s -- written to data/b832_dispatch_pre.json; commit it before the send' % (
+  +    print('  the row before the send, dispatch %s, %s in %s at %s on %s, %d modules, at %s -- written to data/b870_dispatch_pre.json; commit it before the send' % (
+  @@ -552,1 +552,1 @@
+  -    # ### (R442)(2)(eh): b810's reader of a run from source carried (tools/b810_controls.py :600-:611): the stops, the restarts, the line
+  +    # ### (R480)(2)(eh): b810's reader of a run from source carried (tools/b810_controls.py :600-:611): the stops, the restarts, the line
+  @@ -649,3 +649,3 @@
+  -                       ('an item of b831 not ordered here', ('EF', 'rectangle', 1, [], rd, dk, early, 'on')),
+  -                       ('the run from source with the restore on ((R442)(4)(ii))', ('EF', 'source', 1, [], rd, dk, early, 'on')),
+  -                       ('a second run from source ((R442)(4)(ii))', ('EF', 'source', 2, [ds, rs], rd, dk, early, 'off')),
+  +                       ('an item of b832 not ordered here', ('EF', 'rectangle', 1, [], rd, dk, early, 'on')),
+  +                       ('the run from source with the restore on ((R480)(4)(ii))', ('EF', 'source', 1, [], rd, dk, early, 'on')),
+  +                       ('a second run from source ((R480)(4)(ii))', ('EF', 'source', 2, [ds, rs], rd, dk, early, 'off')),
+  @@ -722,1 +722,1 @@
+  -        'b832_targets_ef_ffffffff.json', 'b832_targets_ef_ffffffff_2.json', 'b832_targets_ef_ffffffff_3.json'], names)
+  +        'b870_targets_ef_ffffffff.json', 'b870_targets_ef_ffffffff_2.json', 'b870_targets_ef_ffffffff_3.json'], names)
+  @@ -728,1 +728,1 @@
+  -    L = ['## THE CONTROLS OF tools/b832_controls.py (%s)' % _now()]
+  +    L = ['## THE CONTROLS OF tools/b870_controls.py (%s)' % _now()]
+  @@ -735,1 +735,1 @@
+  -            'b832 -- THE CONTROLS OF tools/b832_controls.py, appended by its control --bank' + NL + NL)
+  +            'b870 -- THE CONTROLS OF tools/b870_controls.py, appended by its control --bank' + NL + NL)
+  @@ -739,1 +739,1 @@
+  -        print('appended to data/b832_controls_control.txt')
+  +        print('appended to data/b870_controls_control.txt')
+
+### ### **CARRIED tools/b870_controls.py ; LINES 769 ; CHANGED 46 ; SHIFTED 5 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**

@@ -1,0 +1,263 @@
+b870 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b869_close.py -> tools/b870_close.py (2026-12-31T04:44:25Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b869 -> b870, b868 -> b869, R479 -> R480, R478 -> R479); 402 lines, 100 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b869_tool_repairs.txt AND data/b869_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b869; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 1)
+  :9 OWN data/b870_ferry.txt :132 (the source line cited data/b869_ferry.txt :132)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b869_close.py
+  +++ tools/b870_close.py
+  @@ -2,4 +2,4 @@
+  -"""tools/b869_close.py -- b869, (R479)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  -b869's own: carried from tools/b867_close.py by the standing carry (data/b869_carry_close.txt) and its page WRITTEN WHOLE at step zero
+  -((R479)(2)(io): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN WHOLE, and
+  -no line of b867's parts or of b868's is left standing in them"). Its helpers are kept: the waits from the session file, each counted once
+  +"""tools/b870_close.py -- b870, (R480)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +b870's own: carried from tools/b867_close.py by the standing carry (data/b870_carry_close.txt) and its page WRITTEN WHOLE at step zero
+  +((R480)(2)(io): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN WHOLE, and
+  +no line of b867's parts or of b869's is left standing in them"). Its helpers are kept: the waits from the session file, each counted once
+  @@ -9,1 +9,1 @@
+  -(data/b869_ferry.txt :132), each read on its own from the bank that holds it. Each foot is read by the needle tools/b869_ledgerlines.py
+  +(data/b870_ferry.txt :132), each read on its own from the bank that holds it. Each foot is read by the needle tools/b870_ledgerlines.py
+  @@ -11,1 +11,1 @@
+  -  python -X utf8 -u tools/b869_close.py closing dry|write
+  +  python -X utf8 -u tools/b870_close.py closing dry|write
+  @@ -28,1 +28,1 @@
+  -import b869_worklist as K   # noqa: E402
+  +import b870_worklist as K   # noqa: E402
+  @@ -31,1 +31,1 @@
+  -import b869_ledgerlines as LL   # noqa: E402  (the feet's needles, one source with the banks' writers)
+  +import b870_ledgerlines as LL   # noqa: E402  (the feet's needles, one source with the banks' writers)
+  @@ -33,1 +33,1 @@
+  -ACT = 'b869'
+  +ACT = 'b870'
+  @@ -35,1 +35,1 @@
+  -OPENING = '2026-12-31T00:22:24Z'        # ### b869: the opening row, step 1 (relay dbf3d7bd)
+  +OPENING = '2026-12-31T00:22:24Z'        # ### b870: the opening row, step 1 (relay dbf3d7bd)
+  @@ -38,3 +38,3 @@
+  -SCANS = 'b869_close_scans'
+  -CLOSING = 'b869_closing.txt'
+  -HOOK_BANK = 'data/b869_hook_refusals.txt'
+  +SCANS = 'b870_close_scans'
+  +CLOSING = 'b870_closing.txt'
+  +HOOK_BANK = 'data/b870_hook_refusals.txt'
+  @@ -52,1 +52,1 @@
+  -RELAY_CAP = 'b869_relay_push-b869-preroot_push_out.txt'
+  +RELAY_CAP = 'b870_relay_push-b870-preroot_push_out.txt'
+  @@ -58,1 +58,1 @@
+  -NOT_RUN = 'the records tool, the READMEs tool, the levelling route and the plan tool`s records part ((16)) ; the routine that decides a field (tools/b868_fields.py) ((12))'
+  +NOT_RUN = 'the records tool, the READMEs tool, the levelling route and the plan tool`s records part ((16)) ; the routine that decides a field (tools/b869_fields.py) ((12))'
+  @@ -60,1 +60,1 @@
+  -NOT_TAKEN = (   # ### (R479)(12), NOT TAKEN UP, one line a matter
+  +NOT_TAKEN = (   # ### (R480)(12), NOT TAKEN UP, one line a matter
+  @@ -68,1 +68,1 @@
+  -    'A run of the routine that decides a field: not taken up ; the test is b868`s and banked ((12)).',
+  +    'A run of the routine that decides a field: not taken up ; the test is b869`s and banked ((12)).',
+  @@ -71,1 +71,1 @@
+  -LEFT = (   # ### (R479)(12), LEFT WITH ITS REASON and CARRIED, one line a matter
+  +LEFT = (   # ### (R480)(12), LEFT WITH ITS REASON and CARRIED, one line a matter
+  @@ -73,1 +73,1 @@
+  -    'CLASS NUMBER 8 AND ABOVE, where the class family has four weights or more, and members with complex weights: not computed and not registered, as b868`s registration says at its [P](9) ((12)).',
+  +    'CLASS NUMBER 8 AND ABOVE, where the class family has four weights or more, and members with complex weights: not computed and not registered, as b869`s registration says at its [P](9) ((12)).',
+  @@ -79,1 +79,1 @@
+  -    'THE ACT ROOTS of b864, b866, b867 and b868: not made at their closes and not ordered here ((12)).',
+  +    'THE ACT ROOTS of b864, b866, b867 and b869: not made at their closes and not ordered here ((12)).',
+  @@ -81,1 +81,1 @@
+  -    'WHAT (R478)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b868_ferry.txt), each matter by its line below ((12)).',
+  +    'WHAT (R479)(12) AND THE RULINGS IT NAMES LEAVE stands as written there (data/b869_ferry.txt), each matter by its line below ((12)).',
+  @@ -83,1 +83,1 @@
+  -DEFAULTS = (   # ### (R479)(11), in its order
+  +DEFAULTS = (   # ### (R480)(11), in its order
+  @@ -133,1 +133,1 @@
+  -RX_INSIDE = r'### ### \*\*INSIDE AT 2cffb4e9: PAPERS (\d+) ; EQUAL TO THEIR BLOBS AT THE PAPERS` HEAD (\d+) ; THE SOURCE OF PART 2 (EQUAL|NOT EQUAL)\.\*\*'   # ### data/b869_inside.txt
+  +RX_INSIDE = r'### ### \*\*INSIDE AT 2cffb4e9: PAPERS (\d+) ; EQUAL TO THEIR BLOBS AT THE PAPERS` HEAD (\d+) ; THE SOURCE OF PART 2 (EQUAL|NOT EQUAL)\.\*\*'   # ### data/b870_inside.txt
+  @@ -135,2 +135,2 @@
+  -RX_DRY = r'(?m)^  DRY (tools/b869_[a-z]+\.py): (RUN DRY TO ITS END|NOT TO ITS END[^\n]*|SET AT [^\n]*)$'   # ### data/b869_tools_dry.txt, a row a tool (scratch tooldry869.py)
+  -# ### b869 at the close (02:46Z), by the Edit tool: the two needles set at step zero read their banks more than once each (the hook bank's
+  +RX_DRY = r'(?m)^  DRY (tools/b870_[a-z]+\.py): (RUN DRY TO ITS END|NOT TO ITS END[^\n]*|SET AT [^\n]*)$'   # ### data/b870_tools_dry.txt, a row a tool (scratch tooldry869.py)
+  +# ### b870 at the close (02:46Z), by the Edit tool: the two needles set at step zero read their banks more than once each (the hook bank's
+  @@ -138,1 +138,1 @@
+  -# ### since the opening row (relay dbf3d7bd); each now anchored to its bank's own foot line, found once (data/b869_defects.txt (i))
+  +# ### since the opening row (relay dbf3d7bd); each now anchored to its bank's own foot line, found once (data/b870_defects.txt (i))
+  @@ -167,1 +167,1 @@
+  -    price = jl0('b869_price.json', {})
+  +    price = jl0('b870_price.json', {})
+  @@ -171,4 +171,4 @@
+  -    ev = tagged(('b869_events.txt',), r'^    \((\d+)\) ')
+  -    df = tagged(('b869_defects.txt',), r'^    \(([a-z]+)\) ')
+  -    hr = [l for l in lines_of('b869_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  -    steps = (jl0('b869_steps.json', {}) or {}).get('rows', [])
+  +    ev = tagged(('b870_events.txt',), r'^    \((\d+)\) ')
+  +    df = tagged(('b870_defects.txt',), r'^    \(([a-z]+)\) ')
+  +    hr = [l for l in lines_of('b870_hook_refusals.txt') if l.strip() and not l.startswith('#')]
+  +    steps = (jl0('b870_steps.json', {}) or {}).get('rows', [])
+  @@ -192,17 +192,17 @@
+  -    sa_pre = S('b869_polynomials_search.txt', LL.RX_PSEARCH)
+  -    dry = [m for m in re.findall(RX_DRY, C.rd('b869_tools_dry.txt'))] if os.path.isfile(os.path.join(D, 'b869_tools_dry.txt')) else []
+  -    wk = S('b869_watkins_rows.txt', LL.RX_WATKINS)
+  -    wrows = [l.strip() for l in lines_of('b869_watkins_rows.txt') if re.match(r'^  (CLASS NUMBER|ROW) ', l)]
+  -    po = S('b869_polynomials.txt', LL.RX_POLY)
+  -    ed = S('b869_editions.txt', LL.RX_EDITIONS)
+  -    wr = S('b869_editions.txt', LL.RX_WRITTEN)
+  -    ins = S('b869_inside.txt', RX_INSIDE)
+  -    hk = S('b869_hook_control.txt', RX_HOOK)
+  -    mk = S('b869_hook_mask_control.txt', RX_MASK)
+  -    rp = S('b869_repin.txt', LL.RX_REPIN)
+  -    bl = S('b869_builder_check.txt', LL.RX_BUILDER)
+  -    rs = S('b869_reader_scan.txt', LL.RX_SCAN)
+  -    gl = S('b869_glossary.txt', LL.RX_GLOSS)
+  -    se = S('b869_sentences.txt', LL.RX_SENT)
+  -    sr = S('b869_search.txt', LL.RX_SEARCH7)
+  -    ga = S('b869_gate_read_EPS.txt', LL.RX_GATE)
+  +    sa_pre = S('b870_polynomials_search.txt', LL.RX_PSEARCH)
+  +    dry = [m for m in re.findall(RX_DRY, C.rd('b870_tools_dry.txt'))] if os.path.isfile(os.path.join(D, 'b870_tools_dry.txt')) else []
+  +    wk = S('b870_watkins_rows.txt', LL.RX_WATKINS)
+  +    wrows = [l.strip() for l in lines_of('b870_watkins_rows.txt') if re.match(r'^  (CLASS NUMBER|ROW) ', l)]
+  +    po = S('b870_polynomials.txt', LL.RX_POLY)
+  +    ed = S('b870_editions.txt', LL.RX_EDITIONS)
+  +    wr = S('b870_editions.txt', LL.RX_WRITTEN)
+  +    ins = S('b870_inside.txt', RX_INSIDE)
+  +    hk = S('b870_hook_control.txt', RX_HOOK)
+  +    mk = S('b870_hook_mask_control.txt', RX_MASK)
+  +    rp = S('b870_repin.txt', LL.RX_REPIN)
+  +    bl = S('b870_builder_check.txt', LL.RX_BUILDER)
+  +    rs = S('b870_reader_scan.txt', LL.RX_SCAN)
+  +    gl = S('b870_glossary.txt', LL.RX_GLOSS)
+  +    se = S('b870_sentences.txt', LL.RX_SENT)
+  +    sr = S('b870_search.txt', LL.RX_SEARCH7)
+  +    ga = S('b870_gate_read_EPS.txt', LL.RX_GATE)
+  @@ -210,9 +210,9 @@
+  -    sa = S('b869_safe.txt', LL.RX_SAFE)
+  -    sf = S('b869_safe.txt', LL.RX_SAFE_IN)
+  -    er = S('b869_errata.txt', LL.RX_ERRATA)
+  -    bi = S('b869_bibliography.txt', LL.RX_BIB)
+  -    rg = S('b869_registry.txt', LL.RX_REGISTRY)
+  -    tb = S('b869_deposited_beside_inside.txt', LL.RX_TABLE_ROWS)
+  -    tr = S('b869_table.txt', LL.RX_TABLE)
+  -    lo = jl0('b869_ledgerlines.json', {})
+  -    sm = jl0('b869_summaries.json', {}).get('rows', [])   # ### (2)(iq): each summary met, with the call that followed it, banked from the session file at each part's close
+  +    sa = S('b870_safe.txt', LL.RX_SAFE)
+  +    sf = S('b870_safe.txt', LL.RX_SAFE_IN)
+  +    er = S('b870_errata.txt', LL.RX_ERRATA)
+  +    bi = S('b870_bibliography.txt', LL.RX_BIB)
+  +    rg = S('b870_registry.txt', LL.RX_REGISTRY)
+  +    tb = S('b870_deposited_beside_inside.txt', LL.RX_TABLE_ROWS)
+  +    tr = S('b870_table.txt', LL.RX_TABLE)
+  +    lo = jl0('b870_ledgerlines.json', {})
+  +    sm = jl0('b870_summaries.json', {}).get('rows', [])   # ### (2)(iq): each summary met, with the call that followed it, banked from the session file at each part's close
+  @@ -220,2 +220,2 @@
+  -                        C.rd('b869_deposited_beside_inside.txt')) if os.path.isfile(os.path.join(D, 'b869_deposited_beside_inside.txt')) else []
+  -    mono = S('b869_deposited_beside_inside.txt', r'the monograph`s file (\S+\.md) inside at [0-9a-f]{8}, (UNCHANGED|CHANGED) since f35f3f15 ; sha256 ([0-9a-f]{16})')
+  +                        C.rd('b870_deposited_beside_inside.txt')) if os.path.isfile(os.path.join(D, 'b870_deposited_beside_inside.txt')) else []
+  +    mono = S('b870_deposited_beside_inside.txt', r'the monograph`s file (\S+\.md) inside at [0-9a-f]{8}, (UNCHANGED|CHANGED) since f35f3f15 ; sha256 ([0-9a-f]{16})')
+  @@ -246,1 +246,1 @@
+  -        'a carry of a tool of b867 the route refuses': 'NOT USED: each of the %d carried by the route, exit 0 (data/b869_carry_<tool>.txt)' % len(CARRIED),
+  +        'a carry of a tool of b867 the route refuses': 'NOT USED: each of the %d carried by the route, exit 0 (data/b870_carry_<tool>.txt)' % len(CARRIED),
+  @@ -253,2 +253,2 @@
+  -               ' ; THE RULE HELD AT %d OF %d' % (sum(1 for r in sm if r['held']), len(sm))) if sm else NY + ': data/b869_summaries.json'
+  -    G = ['%s -- THE CLOSING PAGE, (R479), A RECORD CLOSE IN THE WORDS OF (R390)(2) (tools/b869_close.py closing %s, %s)' % (ACT, mode, now), '',
+  +               ' ; THE RULE HELD AT %d OF %d' % (sum(1 for r in sm if r['held']), len(sm))) if sm else NY + ': data/b870_summaries.json'
+  +    G = ['%s -- THE CLOSING PAGE, (R480), A RECORD CLOSE IN THE WORDS OF (R390)(2) (tools/b870_close.py closing %s, %s)' % (ACT, mode, now), '',
+  @@ -265,2 +265,2 @@
+  -         '  THE LEFTOVERS OF b868 BY (1): its last push capture, the appends to this act`s scan bank and the hook`s refusals, each TAKEN at the opening row (relay %s) ; its closing read at 142 line ends (data/b869_corrigendum.txt).' % OPENING_COMMIT,
+  -         '  THE TOOLS OF (2)(io): %d carried from b867 by tools/standing/carry.py, which takes its source by its path, each with its bank (data/b869_carry_<tool>.txt): %s ; THEIR DRY RUNS (data/b869_tools_dry.txt): %s.' % (
+  +         '  THE LEFTOVERS OF b869 BY (1): its last push capture, the appends to this act`s scan bank and the hook`s refusals, each TAKEN at the opening row (relay %s) ; its closing read at 142 line ends (data/b870_corrigendum.txt).' % OPENING_COMMIT,
+  +         '  THE TOOLS OF (2)(io): %d carried from b867 by tools/standing/carry.py, which takes its source by its path, each with its bank (data/b870_carry_<tool>.txt): %s ; THEIR DRY RUNS (data/b870_tools_dry.txt): %s.' % (
+  @@ -268,2 +268,2 @@
+  -         '  PART 3: tools/b869_polynomials.py, 9126 bytes, sha256 a66a4aeaee0d685b, beside the delivery`s 9126 bytes, a66a4aeaee0d685b: EQUAL ; READ WHOLE AND COMMITTED WITH NO LINE CHANGED (relay 2deed7fd) ; ITS SEARCH (data/b869_polynomials_search.txt): %s.' % (sa_pre or NY),
+  -         '  THE READ OF (4)(f) (data/b869_watkins_rows.txt): %s ; ITS FOOT: rows read %s ; as wanted %s ; otherwise %s ; %s.' % (
+  +         '  PART 3: tools/b870_polynomials.py, 9126 bytes, sha256 a66a4aeaee0d685b, beside the delivery`s 9126 bytes, a66a4aeaee0d685b: EQUAL ; READ WHOLE AND COMMITTED WITH NO LINE CHANGED (relay 2deed7fd) ; ITS SEARCH (data/b870_polynomials_search.txt): %s.' % (sa_pre or NY),
+  +         '  THE READ OF (4)(f) (data/b870_watkins_rows.txt): %s ; ITS FOOT: rows read %s ; as wanted %s ; otherwise %s ; %s.' % (
+  @@ -271,3 +271,3 @@
+  -         '  THE CONTROL OF (4)(g) (data/b869_polynomials.txt): ITS FOOT: lines %s ; SAME %s ; DIFFERS %s ; %s.' % pfx(po, 4),
+  -         '  THE 10 KEYS OF PART 2 IN 1 PAPER (data/b869_editions.txt): keys %s in %s papers (group G %s ; version %s) ; APPLIED %s ; returned under (4)(b) %s, under (4)(d) %s ; editions equal to part 2 %s.' % pfx(ed, 8),
+  -         '  THE SOURCE AND ITS COPY INSIDE (data/b869_inside.txt): papers inside %s ; equal to their blobs at the papers` head %s ; the source of part 2 %s.' % pfx(ins, 3),
+  +         '  THE CONTROL OF (4)(g) (data/b870_polynomials.txt): ITS FOOT: lines %s ; SAME %s ; DIFFERS %s ; %s.' % pfx(po, 4),
+  +         '  THE 10 KEYS OF PART 2 IN 1 PAPER (data/b870_editions.txt): keys %s in %s papers (group G %s ; version %s) ; APPLIED %s ; returned under (4)(b) %s, under (4)(d) %s ; editions equal to part 2 %s.' % pfx(ed, 8),
+  +         '  THE SOURCE AND ITS COPY INSIDE (data/b870_inside.txt): papers inside %s ; equal to their blobs at the papers` head %s ; the source of part 2 %s.' % pfx(ins, 3),
+  @@ -277,2 +277,2 @@
+  -         '  THE SYNTHETIC ROWS OF (2)(io): as the keys tool`s controls print them (data/b869_editions.txt).',
+  -         '  THE SCAN`S TWO CONTROLS AND THE HOOK`S TWO: the mask control %s (data/b869_hook_mask_control.txt) ; the hook`s control %s (data/b869_hook_control.txt).' % (
+  +         '  THE SYNTHETIC ROWS OF (2)(io): as the keys tool`s controls print them (data/b870_editions.txt).',
+  +         '  THE SCAN`S TWO CONTROLS AND THE HOOK`S TWO: the mask control %s (data/b870_hook_mask_control.txt) ; the hook`s control %s (data/b870_hook_control.txt).' % (
+  @@ -280,8 +280,8 @@
+  -         '  THE RE-PIN READER (data/b869_repin.txt): rows %s ; dispositions %s: SAME %s, MOVED %s, STATEMENT DIFFERS %s, GONE %s, UNREAD %s.' % pfx(rp, 7),
+  -         '  THE BUILDER`S CHECK (data/b869_builder_check.txt): the positive control %s ; the firing control %s ; THE ONE EDITION REFUSED %s.' % pfx(bl, 3),
+  -         '  THE READER`S SCAN (data/b869_reader_scan.txt): table D hits %s, each by paper, line and kind there ; table E strings %s ; the contribution statement read in each of the twenty ; its expectation %s.' % pfx(rs, 3),
+  -         '  THE CHECK OF (5)(d) (data/b869_sentences.txt): the keys of group G %s ; SAME %s ; DIFFERS %s ; NOT READ %s ; the version key %s ; the control of (4)(g) %s ; %s ; the five parts apart, each key with its readings there.' % pfx(se, 7),
+  -         '  THE COMPARISON OF (5)(e) (data/b869_glossary.txt): papers %s ; editions %s ; standing %s ; names standing twice %s ; the keys in a Glossary %s ; controls %s of %s ; the one entry written: The class family of a field ; a member ; a weight.' % pfx(gl, 7),
+  -         '  THE SEARCH OF (7) (data/b869_search.txt): papers %s ; lines printed %s (%s) ; ITEMS %s ; beside the items %s ; %s ; its lines a paper at a time there.' % pfx(sr, 6),
+  -         '  THE GATE (data/b869_gate_read_EPS.txt): ITEMS %s ; BESIDE THE ITEMS %s, each place printed for the navigator ; %s ; each section read by (6)(b) before an item was entered.' % pfx(ga, 3),
+  -         '  THE ENTRY WITHOUT A QUESTION: %s.' % (('The Control at Discriminant −23, v1.32, in the place of v1.31, at the gated %s (its parent %s) ; %s PAPERS INSIDE, THE REPOSITORY %s ; the two maps rebuilt (data/b869_safe.txt)' % (
+  +         '  THE RE-PIN READER (data/b870_repin.txt): rows %s ; dispositions %s: SAME %s, MOVED %s, STATEMENT DIFFERS %s, GONE %s, UNREAD %s.' % pfx(rp, 7),
+  +         '  THE BUILDER`S CHECK (data/b870_builder_check.txt): the positive control %s ; the firing control %s ; THE ONE EDITION REFUSED %s.' % pfx(bl, 3),
+  +         '  THE READER`S SCAN (data/b870_reader_scan.txt): table D hits %s, each by paper, line and kind there ; table E strings %s ; the contribution statement read in each of the twenty ; its expectation %s.' % pfx(rs, 3),
+  +         '  THE CHECK OF (5)(d) (data/b870_sentences.txt): the keys of group G %s ; SAME %s ; DIFFERS %s ; NOT READ %s ; the version key %s ; the control of (4)(g) %s ; %s ; the five parts apart, each key with its readings there.' % pfx(se, 7),
+  +         '  THE COMPARISON OF (5)(e) (data/b870_glossary.txt): papers %s ; editions %s ; standing %s ; names standing twice %s ; the keys in a Glossary %s ; controls %s of %s ; the one entry written: The class family of a field ; a member ; a weight.' % pfx(gl, 7),
+  +         '  THE SEARCH OF (7) (data/b870_search.txt): papers %s ; lines printed %s (%s) ; ITEMS %s ; beside the items %s ; %s ; its lines a paper at a time there.' % pfx(sr, 6),
+  +         '  THE GATE (data/b870_gate_read_EPS.txt): ITEMS %s ; BESIDE THE ITEMS %s, each place printed for the navigator ; %s ; each section read by (6)(b) before an item was entered.' % pfx(ga, 3),
+  +         '  THE ENTRY WITHOUT A QUESTION: %s.' % (('The Control at Discriminant −23, v1.32, in the place of v1.31, at the gated %s (its parent %s) ; %s PAPERS INSIDE, THE REPOSITORY %s ; the two maps rebuilt (data/b870_safe.txt)' % (
+  @@ -291,1 +291,1 @@
+  -         '  THE TABLE OF (17) (data/b869_deposited_beside_inside.txt): ROWS %s ; AS DEPOSITED %s ; AHEAD %s ; NOT READ %s ; beside b867`s table (data/b869_table.txt): %s.' % (
+  +         '  THE TABLE OF (17) (data/b870_deposited_beside_inside.txt): ROWS %s ; AS DEPOSITED %s ; AHEAD %s ; NOT READ %s ; beside b867`s table (data/b870_table.txt): %s.' % (
+  @@ -293,1 +293,1 @@
+  -         '  THIS ACT`S LEDGER LINE: [L1] at OPEN_TRAILS.md :%s, read back %s (data/b869_ledgerlines.txt).' % (
+  +         '  THIS ACT`S LEDGER LINE: [L1] at OPEN_TRAILS.md :%s, read back %s (data/b870_ledgerlines.txt).' % (
+  @@ -295,6 +295,6 @@
+  -         '  ITS DATED LINE OF ERRATA (data/b869_errata.txt): dated lines %s ; entries filed %s ; at ERRATA.md :%s ; read back %s.' % pfx(er, 4)[:4],
+  -         '  THE REGISTRY ROW (data/b869_registry.txt): blocks %s ; controls %s of %s.' % pfx(rg, 3),
+  -         '  THE ROW OF BIBLIOGRAPHY (data/b869_bibliography.txt): %s ; at BIBLIOGRAPHY.md :%s ; read back %s.' % pfx(bi, 3),
+  -         '  THE CORRIGENDUM LINES: (ob) to (og) of block [C], entered in data/b869_corrigendum.txt with the corrigenda row (relay ff8919a1).',
+  -         '  THE ENTRIES OF [W]: the author`s word and the root`s answer, each banked verbatim before a clause rests on it (data/b869_author_words.txt).',
+  -         '  THE CLAUSES OF (2): each with the step at which it was used, or NOT USED, in the events bank (data/b869_events.txt) ; (2)(io) at steps 4 and 5 and the settings after them ; (2)(iq) below.',
+  +         '  ITS DATED LINE OF ERRATA (data/b870_errata.txt): dated lines %s ; entries filed %s ; at ERRATA.md :%s ; read back %s.' % pfx(er, 4)[:4],
+  +         '  THE REGISTRY ROW (data/b870_registry.txt): blocks %s ; controls %s of %s.' % pfx(rg, 3),
+  +         '  THE ROW OF BIBLIOGRAPHY (data/b870_bibliography.txt): %s ; at BIBLIOGRAPHY.md :%s ; read back %s.' % pfx(bi, 3),
+  +         '  THE CORRIGENDUM LINES: (ob) to (og) of block [C], entered in data/b870_corrigendum.txt with the corrigenda row (relay ff8919a1).',
+  +         '  THE ENTRIES OF [W]: the author`s word and the root`s answer, each banked verbatim before a clause rests on it (data/b870_author_words.txt).',
+  +         '  THE CLAUSES OF (2): each with the step at which it was used, or NOT USED, in the events bank (data/b870_events.txt) ; (2)(io) at steps 4 and 5 and the settings after them ; (2)(iq) below.',
+  @@ -303,1 +303,1 @@
+  -         '  THE LIST OF (3)(d): data/b869_writes_after_lock.txt, banked at step zero.',
+  +         '  THE LIST OF (3)(d): data/b870_writes_after_lock.txt, banked at step zero.',
+  @@ -307,1 +307,1 @@
+  -         '', '## THE TWENTY PAPERS INSIDE AFTER THE ACT, the one of this act and the nineteen that stand, by file, size and sha256 (data/b869_deposited_beside_inside.txt)']
+  +         '', '## THE TWENTY PAPERS INSIDE AFTER THE ACT, the one of this act and the nineteen that stand, by file, size and sha256 (data/b870_deposited_beside_inside.txt)']
+  @@ -314,1 +314,1 @@
+  -    w_now, b_now = table_words('b869_deposited_beside_inside.txt')
+  +    w_now, b_now = table_words('b870_deposited_beside_inside.txt')
+  @@ -319,1 +319,1 @@
+  -          b36.count('THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_3') == 2 and 'v1_31.md' in b36 and 'v1_32.md' in b36 and 'by b864' in b36 and 'by b869' in b36)
+  +          b36.count('THE_CONTROL_AT_DISCRIMINANT_MINUS_23_v1_3') == 2 and 'v1_31.md' in b36 and 'v1_32.md' in b36 and 'by b864' in b36 and 'by b870' in b36)
+  @@ -339,1 +339,1 @@
+  -    G += ['  (R478)(12): ' + x for x in LEFT_R478()]
+  +    G += ['  (R479)(12): ' + x for x in LEFT_R479()]
+  @@ -347,1 +347,1 @@
+  -          '  THE QUESTION, put once before this page through the composer, the relay pushed and read back before it was composed (data/b869_put_1.json).',
+  +          '  THE QUESTION, put once before this page through the composer, the relay pushed and read back before it was composed (data/b870_put_1.json).',
+  @@ -352,1 +352,1 @@
+  -          '  %s' % (('The Control at Discriminant −23 stands at v1.32, entered in the gated repository in the place of v1.31: it sets the principal form among the real combinations of the zeta functions of its field`s ideal classes, enters the theorem that the principal form shows its sign last among its family at class numbers 2 and 3 with its two proofs in a new Appendix B, and reports b868`s registered test at class numbers 4 to 7 as a result.') if entered else
+  +          '  %s' % (('The Control at Discriminant −23 stands at v1.32, entered in the gated repository in the place of v1.31: it sets the principal form among the real combinations of the zeta functions of its field`s ideal classes, enters the theorem that the principal form shows its sign last among its family at class numbers 2 and 3 with its two proofs in a new Appendix B, and reports b869`s registered test at class numbers 4 to 7 as a result.') if entered else
+  @@ -357,1 +357,1 @@
+  -          '### ### **b869 CLOSED AS A RECORD CLOSE: WATKINS`S ROWS %s ; THE POLYNOMIALS %s ; THE EDITION %s ; THE GATE ITEMS %s ; (5)(d) DIFFERS %s ; THE TABLE AS DEPOSITED %s, AHEAD %s ; NO KERNEL WRITTEN ; NO TAG CUT OR MOVED ; NOTHING BUILT ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  +          '### ### **b870 CLOSED AS A RECORD CLOSE: WATKINS`S ROWS %s ; THE POLYNOMIALS %s ; THE EDITION %s ; THE GATE ITEMS %s ; (5)(d) DIFFERS %s ; THE TABLE AS DEPOSITED %s, AHEAD %s ; NO KERNEL WRITTEN ; NO TAG CUT OR MOVED ; NOTHING BUILT ; NOTHING SENT TO ZENODO ; LEDGER LINES %d ; THE PAGE AT HOUR %.2f OF %.2f WITH THE WAITS APART.**' % (
+  @@ -384,3 +384,3 @@
+  -def LEFT_R478():
+  -    """what (R478)(12) and the rulings it names leave, one line a matter, cut from b868's ferry at its clause (12) by its own words"""
+  -    t = C.rd('b868_ferry.txt') if os.path.isfile(os.path.join(D, 'b868_ferry.txt')) else ''
+  +def LEFT_R479():
+  +    """what (R479)(12) and the rulings it names leave, one line a matter, cut from b869's ferry at its clause (12) by its own words"""
+  +    t = C.rd('b869_ferry.txt') if os.path.isfile(os.path.join(D, 'b869_ferry.txt')) else ''
+  @@ -389,1 +389,1 @@
+  -        return ['NOT READ: clause (12) of data/b868_ferry.txt found %d times' % len(c)]
+  +        return ['NOT READ: clause (12) of data/b869_ferry.txt found %d times' % len(c)]
+  @@ -393,1 +393,1 @@
+  -        return ['NOT READ: the matters of clause (12) of data/b868_ferry.txt not found by their first words']
+  +        return ['NOT READ: the matters of clause (12) of data/b869_ferry.txt not found by their first words']
+
+### ### **CARRIED tools/b870_close.py ; LINES 402 ; CHANGED BY THE SUBSTITUTION 100 ; REPAIR SPANS AT b869 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

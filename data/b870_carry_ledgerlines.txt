@@ -1,0 +1,164 @@
+b870 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b869_ledgerlines.py -> tools/b870_ledgerlines.py (2026-12-31T04:47:01Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b869 -> b870, b868 -> b869, R479 -> R480, R478 -> R479); 242 lines, 60 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b869_tool_repairs.txt AND data/b869_repairdiff_ledgerlines.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b869; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b869_ledgerlines.py
+  +++ tools/b870_ledgerlines.py
+  @@ -1,1 +1,1 @@
+  -"""tools/b869_ledgerlines.py -- b869, (R479)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md, AND THE FEET OF ITS BANKS.
+  +"""tools/b870_ledgerlines.py -- b870, (R480)(9): THIS ACT'S LEDGER LINE [L1] TO OPEN_TRAILS.md, AND THE FEET OF ITS BANKS.
+  @@ -3,3 +3,3 @@
+  -b869's own: carried from tools/b867_ledgerlines.py by the standing carry (data/b869_carry_ledgerlines.txt) and WRITTEN WHOLE at step zero
+  -((R479)(2)(io): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN WHOLE, and no
+  -line of b867's parts or of b868's is left standing in them"). Its form is b867's -- the line of block [L] with the seat's dispositions read
+  +b870's own: carried from tools/b867_ledgerlines.py by the standing carry (data/b870_carry_ledgerlines.txt) and WRITTEN WHOLE at step zero
+  +((R480)(2)(io): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN WHOLE, and no
+  +line of b867's parts or of b869's is left standing in them"). Its form is b867's -- the line of block [L] with the seat's dispositions read
+  @@ -8,1 +8,1 @@
+  -polynomials (part 3's own foot, tools/b869_polynomials.py :129) and its search, (4) the edition, (5)(a) to (e), (7) the search, (6) the gate
+  +polynomials (part 3's own foot, tools/b870_polynomials.py :129) and its search, (4) the edition, (5)(a) to (e), (7) the search, (6) the gate
+  @@ -15,1 +15,1 @@
+  -with planted figures and reads it back by its needle once, with a planted negative beside, before any bank stands ((R479)(2)(io): "a needle
+  +with planted figures and reads it back by its needle once, with a planted negative beside, before any bank stands ((R480)(2)(io): "a needle
+  @@ -18,1 +18,1 @@
+  -  own  (R479)(9): [L1] of data/b869_texts.txt (:11) with the seat's dispositions; banks data/b869_ledgerlines.txt and .json.
+  +  own  (R480)(9): [L1] of data/b870_texts.txt (:11) with the seat's dispositions; banks data/b870_ledgerlines.txt and .json.
+  @@ -20,1 +20,1 @@
+  -  python -X utf8 -I -u tools/b869_ledgerlines.py own dry|write
+  +  python -X utf8 -I -u tools/b870_ledgerlines.py own dry|write
+  @@ -44,3 +44,3 @@
+  -OT_END = 21082   # ### b869 step zero: OPEN_TRAILS ends with b868's [L1] at :21082 (read at the papers' HEAD aa690bff)
+  -OT_LAST = "[L1] WHICH MEMBERS OF THE FAMILY OF REAL COMBINATIONS OF THE ZETA FUNCTIONS OF THE IDEAL CLASSES"   # ### b868's [L1]
+  -TEXTS_SHA = '3e90e84f'   # ### b869's texts (data/b869_texts.txt, 34858 bytes)
+  +OT_END = 21082   # ### b870 step zero: OPEN_TRAILS ends with b869's [L1] at :21082 (read at the papers' HEAD aa690bff)
+  +OT_LAST = "[L1] WHICH MEMBERS OF THE FAMILY OF REAL COMBINATIONS OF THE ZETA FUNCTIONS OF THE IDEAL CLASSES"   # ### b869's [L1]
+  +TEXTS_SHA = '3e90e84f'   # ### b870's texts (data/b870_texts.txt, 34858 bytes)
+  @@ -48,1 +48,1 @@
+  -CLAUSE = 'Entered under `(R479)`(9).'
+  +CLAUSE = 'Entered under `(R480)`(9).'
+  @@ -63,1 +63,1 @@
+  -# ### the table reader's foot (tools/b869_table.py writes it by import), naming the table it is set beside ((R479)(17): b867's)
+  +# ### the table reader's foot (tools/b870_table.py writes it by import), naming the table it is set beside ((R480)(17): b867's)
+  @@ -68,1 +68,1 @@
+  -RX_POLY = r'### ### \*\*THE POLYNOMIALS AND THE LEAST INDEX: LINES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; (AS WANTED|NOT AS WANTED)\.\*\*'   # ### tools/b869_polynomials.py :129
+  +RX_POLY = r'### ### \*\*THE POLYNOMIALS AND THE LEAST INDEX: LINES (\d+) ; SAME (\d+) ; DIFFERS (\d+) ; (AS WANTED|NOT AS WANTED)\.\*\*'   # ### tools/b870_polynomials.py :129
+  @@ -71,11 +71,11 @@
+  -               r'EDITIONS EQUAL TO PART 2 (\d+)')   # ### tools/b869_keys.py, its foot
+  -RX_WRITTEN = r'EDITIONS WRITTEN (\d+) OF (\d+), EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+) ; SOURCES UNCHANGED (\d+)'   # ### tools/b869_keys.py write
+  -RX_REPIN = r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS (\d+), GONE (\d+), UNREAD (\d+)'   # ### tools/b869_repin.py, its foot
+  -RX_BUILDER = r'THE POSITIVE CONTROL (AS WANTED|NOT AS WANTED) ; THE FIRING CONTROL (AS WANTED|NOT AS WANTED) ; THE ONE EDITION REFUSED (\d+)'   # ### tools/b869_builder.py
+  -RX_SCAN = r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ; THE EXPECTATION OF \(5\)\(c\)[^*]*?(HOLDS|DOES NOT HOLD)'   # ### tools/b869_plan.py scan, its last foot
+  -RX_GLOSS = r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS (\d+) ; STANDING (\d+) ; TWICE (\d+) ; THE KEYS IN A GLOSSARY (\d+) ; [^;]+ ; CONTROLS (\d+) OF (\d+) AS WANTED'   # ### tools/b869_glossary.py
+  -RX_SAFE = r'### THE COMMIT: ([0-9a-f]{8}) on push-b869-safe, its parent ([0-9a-f]{8})'   # ### tools/b869_safe.py
+  -RX_SAFE_IN = r'(\d+) PAPERS INSIDE, THE REPOSITORY (PRIVATE|PUBLIC)'   # ### tools/b869_safe.py, its foot
+  -RX_ERRATA = r'DATED LINES (\d+) ; ENTRIES FILED (\d+) ; ERRATA\.md :(\d+) TO :\d+ ; READ BACK (EQUAL|DIFFERS) ; CONTROLS (\d+) OF (\d+)'   # ### tools/b869_errata.py write
+  -RX_REGISTRY = r'LEDGERS: REGISTRY BLOCKS (\d+), [^;]+ ; ERRATA NONE ; REGISTRY A PREFIX ; CONTROLS (\d+) OF (\d+) AS WANTED ; WRITTEN'   # ### tools/b869_registry.py write
+  -RX_TABLE_ROWS = r'### ### \*\*THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+) ; NOT READ (\d+) ; NOTHING SENT TO ZENODO\.\*\*'   # ### tools/b869_table.py :176
+  +               r'EDITIONS EQUAL TO PART 2 (\d+)')   # ### tools/b870_keys.py, its foot
+  +RX_WRITTEN = r'EDITIONS WRITTEN (\d+) OF (\d+), EACH A NEW FILE BESIDE ITS SOURCE ; READ BACK EQUAL (\d+) ; SOURCES UNCHANGED (\d+)'   # ### tools/b870_keys.py write
+  +RX_REPIN = r'ROWS (\d+) ; DISPOSITIONS (\d+): SAME (\d+), MOVED (\d+), STATEMENT DIFFERS (\d+), GONE (\d+), UNREAD (\d+)'   # ### tools/b870_repin.py, its foot
+  +RX_BUILDER = r'THE POSITIVE CONTROL (AS WANTED|NOT AS WANTED) ; THE FIRING CONTROL (AS WANTED|NOT AS WANTED) ; THE ONE EDITION REFUSED (\d+)'   # ### tools/b870_builder.py
+  +RX_SCAN = r'TABLE D HITS (\d+) ; TABLE E STRINGS (\d+) ; THE EXPECTATION OF \(5\)\(c\)[^*]*?(HOLDS|DOES NOT HOLD)'   # ### tools/b870_plan.py scan, its last foot
+  +RX_GLOSS = r'\(5\)\(e\): PAPERS (\d+) ; EDITIONS (\d+) ; STANDING (\d+) ; TWICE (\d+) ; THE KEYS IN A GLOSSARY (\d+) ; [^;]+ ; CONTROLS (\d+) OF (\d+) AS WANTED'   # ### tools/b870_glossary.py
+  +RX_SAFE = r'### THE COMMIT: ([0-9a-f]{8}) on push-b870-safe, its parent ([0-9a-f]{8})'   # ### tools/b870_safe.py
+  +RX_SAFE_IN = r'(\d+) PAPERS INSIDE, THE REPOSITORY (PRIVATE|PUBLIC)'   # ### tools/b870_safe.py, its foot
+  +RX_ERRATA = r'DATED LINES (\d+) ; ENTRIES FILED (\d+) ; ERRATA\.md :(\d+) TO :\d+ ; READ BACK (EQUAL|DIFFERS) ; CONTROLS (\d+) OF (\d+)'   # ### tools/b870_errata.py write
+  +RX_REGISTRY = r'LEDGERS: REGISTRY BLOCKS (\d+), [^;]+ ; ERRATA NONE ; REGISTRY A PREFIX ; CONTROLS (\d+) OF (\d+) AS WANTED ; WRITTEN'   # ### tools/b870_registry.py write
+  +RX_TABLE_ROWS = r'### ### \*\*THE TABLE: ROWS (\d+) ; AS DEPOSITED (\d+) ; AHEAD (\d+) ; NOT READ (\d+) ; NOTHING SENT TO ZENODO\.\*\*'   # ### tools/b870_table.py :176
+  @@ -89,1 +89,1 @@
+  -    import b869_worklist as K
+  +    import b870_worklist as K
+  @@ -129,2 +129,2 @@
+  -    """b869's [L1]: the texts' line :11 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
+  -    ((R479)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Where a part of (4)(f)
+  +    """b870's [L1]: the texts' line :11 as the navigator wrote it, cut from the bank, with the seat's dispositions from this act's banks
+  +    ((R480)(9): "its figures and dispositions set by the seat from the banks"), each figure by a needle found once. Where a part of (4)(f)
+  @@ -133,1 +133,1 @@
+  -    TXB = rd('b869_texts.txt')
+  +    TXB = rd('b870_texts.txt')
+  @@ -135,1 +135,1 @@
+  -    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b869`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  +    case(sha(TXB.encode('utf-8')).startswith(TEXTS_SHA), 'b870`s texts at their banked bytes (%s)' % TEXTS_SHA)
+  @@ -137,11 +137,11 @@
+  -         'b869`s block [L] at :10 to :12, [L1] at :11')
+  -    wk = one(case, 'b869_watkins_rows.txt', RX_WATKINS, 'the rows of Watkins`s table, (4)(f)')
+  -    po = one(case, 'b869_polynomials.txt', RX_POLY, 'the control of the polynomials, (4)(g)')
+  -    ed = one(case, 'b869_editions.txt', RX_WRITTEN, 'the edition, (4)')
+  -    se = one(case, 'b869_sentences.txt', RX_SENT, 'the sentences, (5)(d)')
+  -    sr = one(case, 'b869_search.txt', RX_SEARCH7, 'the search, (7)')
+  -    ga = one(case, 'b869_gate_read_EPS.txt', RX_GATE, 'the gate read, (6)')
+  -    sa = one(case, 'b869_safe.txt', RX_SAFE, 'the entry, (6)(d)')
+  -    er = one(case, 'b869_errata.txt', RX_ERRATA, 'the ERRATA line, (9)')
+  -    bi = one(case, 'b869_bibliography.txt', RX_BIB, 'the row of BIBLIOGRAPHY, (9)')
+  -    tb = one(case, 'b869_deposited_beside_inside.txt', RX_TABLE_ROWS, 'the table, (17)')
+  +         'b870`s block [L] at :10 to :12, [L1] at :11')
+  +    wk = one(case, 'b870_watkins_rows.txt', RX_WATKINS, 'the rows of Watkins`s table, (4)(f)')
+  +    po = one(case, 'b870_polynomials.txt', RX_POLY, 'the control of the polynomials, (4)(g)')
+  +    ed = one(case, 'b870_editions.txt', RX_WRITTEN, 'the edition, (4)')
+  +    se = one(case, 'b870_sentences.txt', RX_SENT, 'the sentences, (5)(d)')
+  +    sr = one(case, 'b870_search.txt', RX_SEARCH7, 'the search, (7)')
+  +    ga = one(case, 'b870_gate_read_EPS.txt', RX_GATE, 'the gate read, (6)')
+  +    sa = one(case, 'b870_safe.txt', RX_SAFE, 'the entry, (6)(d)')
+  +    er = one(case, 'b870_errata.txt', RX_ERRATA, 'the ERRATA line, (9)')
+  +    bi = one(case, 'b870_bibliography.txt', RX_BIB, 'the row of BIBLIOGRAPHY, (9)')
+  +    tb = one(case, 'b870_deposited_beside_inside.txt', RX_TABLE_ROWS, 'the table, (17)')
+  @@ -153,2 +153,2 @@
+  -        F1 = (" THE SEAT'S DISPOSITIONS FROM THE BANKS: NO KEY APPLIED, THE PAPER CARRIED: %s (relay `data/b869_watkins_rows.txt`, "
+  -              "`data/b869_polynomials.txt`); The Control at Discriminant −23 stands at v1.31, carried by one line of the closing ((4)(f), (4)(g)); "
+  +        F1 = (" THE SEAT'S DISPOSITIONS FROM THE BANKS: NO KEY APPLIED, THE PAPER CARRIED: %s (relay `data/b870_watkins_rows.txt`, "
+  +              "`data/b870_polynomials.txt`); The Control at Discriminant −23 stands at v1.31, carried by one line of the closing ((4)(f), (4)(g)); "
+  @@ -156,1 +156,1 @@
+  -        return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b869_texts.txt` :11)')]
+  +        return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b870_texts.txt` :11)')]
+  @@ -159,1 +159,1 @@
+  -    ent = ('entered in the gated repository at %s in the place of v1.31 (`data/b869_safe.txt`)' % sa[0]) if sa else 'NOT ENTERED, the closing naming the cause'
+  +    ent = ('entered in the gated repository at %s in the place of v1.31 (`data/b870_safe.txt`)' % sa[0]) if sa else 'NOT ENTERED, the closing naming the cause'
+  @@ -161,3 +161,3 @@
+  -          "`data/b869_watkins_rows.txt`); the control of the polynomials, lines %s, SAME %s, DIFFERS %s (`data/b869_polynomials.txt`); the "
+  -          "edition v1.32 written by the 10 keys at part 2's digest, %s of %s, read back EQUAL %s (`data/b869_editions.txt`); its sentences "
+  -          "of group G SAME %s of %s, DIFFERS %s, NOT READ %s (`data/b869_sentences.txt`); its gate items %s (`data/b869_gate_read_EPS.txt`), "
+  +          "`data/b870_watkins_rows.txt`); the control of the polynomials, lines %s, SAME %s, DIFFERS %s (`data/b870_polynomials.txt`); the "
+  +          "edition v1.32 written by the 10 keys at part 2's digest, %s of %s, read back EQUAL %s (`data/b870_editions.txt`); its sentences "
+  +          "of group G SAME %s of %s, DIFFERS %s, NOT READ %s (`data/b870_sentences.txt`); its gate items %s (`data/b870_gate_read_EPS.txt`), "
+  @@ -168,1 +168,1 @@
+  -    return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b869_texts.txt` :11)')]
+  +    return [('L1', 11, TX[10].rstrip() + F1 + ' (relay `data/b870_texts.txt` :11)')]
+  @@ -172,1 +172,1 @@
+  -    import b869_worklist as K
+  +    import b870_worklist as K
+  @@ -185,3 +185,3 @@
+  -         'OPEN_TRAILS.md ends at :%d with b868`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  -    case('Entered under `(R479)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R479)(9)')
+  -    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b868`s [L1] fails' % (OT_END - 2))
+  +         'OPEN_TRAILS.md ends at :%d with b869`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
+  +    case('Entered under `(R480)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R480)(9)')
+  +    case(not OL[OT_END - 3].startswith(OT_LAST), 'PLANTED (negative): :%d read as b869`s [L1] fails' % (OT_END - 2))
+  @@ -198,1 +198,1 @@
+  -    print('b869 -- (R479)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    print('b870 -- (R480)(9): THIS ACT`S LEDGER LINE FOR OPEN_TRAILS.md, mode own, %s (%s)' % (how, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -220,1 +220,1 @@
+  -    bank = ['b869 -- (R479)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b869_ledgerlines.py own write (%s)' % stamp, '',
+  +    bank = ['b870 -- (R480)(9): THIS ACT`S LEDGER LINE [L1] APPENDED TO OPEN_TRAILS.md BY tools/b870_ledgerlines.py own write (%s)' % stamp, '',
+  @@ -222,2 +222,2 @@
+  -            '### one line, [L1] of block [L] ((R479)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  -    bank += ["  [%s] b869`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  +            '### one line, [L1] of block [L] ((R480)(9)); REGISTRY.md, ERRATA.md and FINDINGS.md not written.', '']
+  +    bank += ["  [%s] b870`s texts :%d -> OPEN_TRAILS.md :%d, sha256 %s" % (r['key'], r['texts_line'], r['ot_line'], r['sha']) for r in rows]
+  @@ -226,1 +226,1 @@
+  -    with io.open(os.path.join(D, 'b869_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  +    with io.open(os.path.join(D, 'b870_ledgerlines.txt'), 'x', encoding='utf-8', newline='\n') as f:
+  @@ -228,2 +228,2 @@
+  -    with io.open(os.path.join(D, 'b869_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  -        json.dump(dict(act='b869', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+  +    with io.open(os.path.join(D, 'b870_ledgerlines.json'), 'x', encoding='utf-8', newline='\n') as f:
+  +        json.dump(dict(act='b870', mode='own', rows=rows, before=sha(ot), after=sha(new), read_back=eq, l2_place=None), f, indent=1)
+
+### ### **CARRIED tools/b870_ledgerlines.py ; LINES 242 ; CHANGED BY THE SUBSTITUTION 60 ; REPAIR SPANS AT b869 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

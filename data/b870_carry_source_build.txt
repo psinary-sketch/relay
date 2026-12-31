@@ -1,0 +1,74 @@
+b870 -- THE CARRY BY DIFF (tools/standing/carry.py): tools/b810_source_build.py -> tools/b870_source_build.py (2026-12-31T04:44:06Z)
+
+### the substitution alone (b810 -> b870, b809 -> b810, R420 -> R480, R419 -> R420); 535 lines, 22 changed
+### SHIFTED PAST WHAT EXISTS: :2 b870_source_build; :23 b870_source_build; :24 b870_source_build; :40 b870_source_build; :394 b870_source_build; :479 b870_source_build
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b810_source_build.py
+  +++ tools/b870_source_build.py
+  @@ -2,1 +2,1 @@
+  -"""b810_source_build.py -- (R420)(3)(e) AND (4)(b): THE READ OF THE STOPPED RUN 49164959202 AND OF b767'S COMPLETED RUN FROM SOURCE BESIDE
+  +"""b870_source_build.py -- (R480)(3)(e) AND (4)(b): THE READ OF THE STOPPED RUN 49164959202 AND OF b767'S COMPLETED RUN FROM SOURCE BESIDE
+  @@ -5,1 +5,1 @@
+  -Carried from tools/b767_source_build.py by (R420)(2)(bt) ("from b767 ... its reader of a run's artifact (tools/b767_source_build.py),
+  +Carried from tools/b767_source_build.py by (R480)(2)(bt) ("from b767 ... its reader of a run's artifact (tools/b767_source_build.py),
+  @@ -20,1 +20,1 @@
+  -THE ROUTE ((R420)(4)(b)): the seat's statement, in ROUTE below, written after the read and before the trial, committed before its write;
+  +THE ROUTE ((R480)(4)(b)): the seat's statement, in ROUTE below, written after the read and before the trial, committed before its write;
+  @@ -23,2 +23,2 @@
+  -  python -X utf8 -I -u tools/b810_source_build.py dry      the read and the controls printed; nothing written
+  -  python -X utf8 -I -u tools/b810_source_build.py write    data/b810_source_build.txt (whole, by a scratch name moved over it)
+  +  python -X utf8 -I -u tools/b870_source_build.py dry      the read and the controls printed; nothing written
+  +  python -X utf8 -I -u tools/b870_source_build.py write    data/b870_source_build.txt (whole, by a scratch name moved over it)
+  @@ -40,2 +40,2 @@
+  -SELF = 'tools/b810_source_build.py'
+  -BANK = 'data/b810_source_build.txt'
+  +SELF = 'tools/b870_source_build.py'
+  +BANK = 'data/b870_source_build.txt'
+  @@ -44,1 +44,1 @@
+  -V060 = 'b969d759'          # ### (R420)(4)(c): the commit of v0.60, the trial's ref
+  +V060 = 'b969d759'          # ### (R480)(4)(c): the commit of v0.60, the trial's ref
+  @@ -57,1 +57,1 @@
+  -ROUTE = (   # ### (R420)(4)(b): set at Component 1 (07:07Z), after the read of step zero (06:55:20Z), committed before the write that banks it
+  +ROUTE = (   # ### (R480)(4)(b): set at Component 1 (07:07Z), after the read of step zero (06:55:20Z), committed before the write that banks it
+  @@ -66,1 +66,1 @@
+  -    'restart, as before. The workflow`s file alone changes, on push-b810-source cut from b969d759 ((R420)(4)(c), (d)).',
+  +    'restart, as before. The workflow`s file alone changes, on push-b870-source cut from b969d759 ((R480)(4)(c), (d)).',
+  @@ -293,1 +293,1 @@
+  -    L = ['b810 -- THE BUILD FROM SOURCE: THE READ OF THE STOPPED RUN %d AND OF b767`S COMPLETED RUN %d BESIDE IT, (R420)(3)(e); THE ROUTE, (4)(b); '
+  +    L = ['b870 -- THE BUILD FROM SOURCE: THE READ OF THE STOPPED RUN %d AND OF b767`S COMPLETED RUN %d BESIDE IT, (R480)(3)(e); THE ROUTE, (4)(b); '
+  @@ -374,1 +374,1 @@
+  -    L += ['', '## THE ROUTE ((R420)(4)(b))']
+  +    L += ['', '## THE ROUTE ((R480)(4)(b))']
+  @@ -384,1 +384,1 @@
+  -    """b810 Component 1 (push refused 07:12:35Z, 'A PUSHED BANK REWRITTEN'): the bank was pushed at step zero with the route PENDING; the
+  +    """b870 Component 1 (push refused 07:12:35Z, 'A PUSHED BANK REWRITTEN'): the bank was pushed at step zero with the route PENDING; the
+  @@ -393,2 +393,2 @@
+  -    L = ['', '## THE ROUTE ((R420)(4)(b)), STATED AT COMPONENT 1 (%s), APPENDED to this bank as pushed at relay %s with the route PENDING; the' % (at, pushed_at),
+  -         '## PENDING line above stands as pushed and is superseded by this section; the read above is unchanged. By tools/b810_source_build.py,',
+  +    L = ['', '## THE ROUTE ((R480)(4)(b)), STATED AT COMPONENT 1 (%s), APPENDED to this bank as pushed at relay %s with the route PENDING; the' % (at, pushed_at),
+  +         '## PENDING line above stands as pushed and is superseded by this section; the read above is unchanged. By tools/b870_source_build.py,',
+  @@ -397,1 +397,1 @@
+  -    L += ['', '### ### **THE ROUTE STATED ((R420)(4)(b)): [T](2)(ii), THE PART RUN AGAIN AFTER A STOP, CAP 6, BEFORE THE TRIAL.**']
+  +    L += ['', '### ### **THE ROUTE STATED ((R480)(4)(b)): [T](2)(ii), THE PART RUN AGAIN AFTER A STOP, CAP 6, BEFORE THE TRIAL.**']
+  @@ -426,2 +426,2 @@
+  -TRIAL1 = 49237776631   # ### b810 dispatch 1, the first trial (route (ii)), read STOPPED UNDER THE HOLD at the cap
+  -ROUTE2 = (   # ### (R420)(4)(b): the route of the second trial, stated after the read of the first and before the second is sent
+  +TRIAL1 = 49237776631   # ### b870 dispatch 1, the first trial (route (ii)), read STOPPED UNDER THE HOLD at the cap
+  +ROUTE2 = (   # ### (R480)(4)(b): the route of the second trial, stated after the read of the first and before the second is sent
+  @@ -477,3 +477,3 @@
+  -    body = text(TRIAL1, 'D:/b810-runs', 'build_times.txt')
+  -    rl = trial_read(TRIAL1, 'D:/b810-runs')
+  -    L = ['', '## THE FIRST TRIAL READ, AND THE ROUTE OF THE SECOND ((R420)(4)(b), (e)), APPENDED (%s) by tools/b810_source_build.py, sha256 %s, committed at' % (
+  +    body = text(TRIAL1, 'D:/b870-runs', 'build_times.txt')
+  +    rl = trial_read(TRIAL1, 'D:/b870-runs')
+  +    L = ['', '## THE FIRST TRIAL READ, AND THE ROUTE OF THE SECOND ((R480)(4)(b), (e)), APPENDED (%s) by tools/b870_source_build.py, sha256 %s, committed at' % (
+  @@ -489,1 +489,1 @@
+  -    L += ['', '### ### **THE FIRST TRIAL STOPPED UNDER THE HOLD AT THE CAP ; THE ROUTE OF THE SECOND STATED ((R420)(4)(b)): [T](2)(i) BESIDE (ii), FOUR AT A TIME.**']
+  +    L += ['', '### ### **THE FIRST TRIAL STOPPED UNDER THE HOLD AT THE CAP ; THE ROUTE OF THE SECOND STATED ((R480)(4)(b)): [T](2)(i) BESIDE (ii), FOUR AT A TIME.**']
+
+### ### **CARRIED tools/b870_source_build.py ; LINES 535 ; CHANGED 22 ; SHIFTED 6 (WRITTEN BY --shifted) ; CITES OF AN ABSENT BANK 0**
