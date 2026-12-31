@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""b871, (R481)(2)(ir), (4)(c), (4)(g), (15): THE PLANTED CONTROL OF THE KERNEL ROUTE FOR b871 (key ROUTE), in the frame of
-tools/b810_repair_controls.py (the last act that edited the workflow's file; its frame carried whole: git, snapshot, probe, version_of,
-two_revisions, main), its ROUTE probe of commit.py's pure tables and refusals set to b871, its branch push-b871-workflow and the one kernel
+"""b871, (R481)(2)(iu), (4), (5)(f), (15): THE PLANTED CONTROL OF THE KERNEL ROUTE FOR b871 (key ROUTE), in the frame of
+tools/b810_repair_controls.py (its frame carried whole: git, snapshot, probe, version_of, two_revisions, main), carried from b870's and set
+at b871 step zero: its ROUTE probe of commit.py's pure tables and refusals set to b871, its branch push-b871-three and the one kernel
 SIDE-explicit-formula; the kernels of commit.py's KERNELS as v1.40.30 left them (eight) and the step route's kernels of
-tools/standing/fold/record.tpl read equal; the openings b810, b832, b841 and b855 made read unmoved; a tag refused for b871 at every kernel
-((15) "NO TAG IS CUT, MOVED OR DELETED"). The control is committed before its first run. It reads the fault at the commit before the repair
+tools/standing/fold/record.tpl read equal; the openings b810, b832, b841, b855 and b870 made read unmoved; the `tag` write (TAG_ACTS)
+refused for b871 at every kernel, the one tag v0.65 being cut with main's forward move by tools/push_gated.sh as b832 cut v0.63. The control is committed before its first run. It reads the fault at the commit before the repair
 and reads clean at the repair's commit, both printed. Read-only over the relay: each revision's files are taken by `git show <rev>:<path>`
 into a scratch folder of the system's temporary directory (removed after), and each revision is probed in its own interpreter
 (`python -I`); the probe executes the standing tool's pure tables and functions apart, runs no git command and prints one JSON line. AFTER
@@ -86,7 +86,7 @@ def two_revisions(paths, before, after, code, prefix):
 
 # ================================================================================ [ROUTE] THE KERNEL ROUTE FOR b871
 ROUTE_PATHS = ('tools/standing/commit.py', 'tools/standing/fold/record.tpl', 'tools/standing/VERSION')
-ROUTE_VERSION = 'v1.40.31'
+ROUTE_VERSION = 'v1.40.32'   # ### set at b871 step zero: the version the route's commit takes
 ROUTE_PROBE = r'''
 import ast, json, os, re, sys
 snap = sys.argv[1]
@@ -130,12 +130,13 @@ out = dict(
     b855=[none(ns['repo_refusal'](k, 'b855')) for k in ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer')]
          + [none(ns['ff_refusal'](k, 'b855')) for k in ('SIDE-kernel', 'SIDE-grh-transfer')]
          + ([] if tr is None else [none(tr('SIDE-cosmo', 'b855', ['v0.3.2', 'x'])), none(tr('SIDE-trivium', 'b855', ['v0.1.3', 'x']))]),
-    other=[none(ns['repo_refusal'](EF, a)) for a in ('b870', 'b871')] + [none(ns['ff_refusal'](EF, a)) for a in ('b870', 'b871')],
-    branch=[none(ns['kernel_branch_refusal']('b871', 'push-b871-workflow')), none(ns['merge_branch_refusal']('b871', 'push-b871-workflow')),
+    other=[none(ns['repo_refusal'](EF, a)) for a in ('b869', 'b872')] + [none(ns['ff_refusal'](EF, a)) for a in ('b869', 'b872')],
+    b870=[none(ns['repo_refusal'](EF, 'b870')), none(ns['ff_refusal'](EF, 'b870'))],
+    branch=[none(ns['kernel_branch_refusal']('b871', 'push-b871-three')), none(ns['merge_branch_refusal']('b871', 'push-b871-three')),
             none(ns['kernel_branch_refusal']('b871', 'main')), none(ns['merge_branch_refusal']('b871', 'main')),
             none(ns['merge_branch_refusal']('b871', 'push-b829-psi')), none(ns['kernel_branch_refusal']('b871', 'push-b832-source'))],
     named=[none(ns['conflict_refusal']('b871', EF, ['print_targets.txt']))],
-    holds=[none(ns['rdelete_refusal'](EF, 'b871', n, kept=())) for n in ('push-b871-workflow', 'push-b829-psi', 'push-b810-source')],
+    holds=[none(ns['rdelete_refusal'](EF, 'b871', n, kept=())) for n in ('push-b871-three', 'push-b829-psi', 'push-b810-source')],
     rows=dict((t, sorted(ns.get(t, {}))) for t in ('KERNEL_ACTS', 'FF_ACTS', 'PUSHTO_ACTS', 'TAG_ACTS', 'RDELETE_ACTS', 'NAMED_CONFLICTS', 'FORCED_DELETES', 'NOCOMMIT_ACTS', 'CONTINUED_BRANCHES')),
     b871_rows=dict((t, sorted(ns.get(t, {}).get('b871', ()))) for t in ('KERNEL_ACTS', 'FF_ACTS', 'PUSHTO_ACTS', 'TAG_ACTS', 'NOCOMMIT_ACTS', 'CONTINUED_BRANCHES', 'RDELETE_ACTS', 'FORCED_DELETES')),
     kernels=K, step=step)
@@ -151,10 +152,11 @@ def control_route(before, after):
     SIDE-explicit-formula for b871 (no act's row), so the branch, the commit of (4)(c) and the move of (4)(g) are refused before anything is
     read. CLEAN: SIDE-explicit-formula opened for b871 in KERNEL_ACTS and FF_ACTS and every other kernel refused there; the push to a named
     branch refused at every kernel; a tag refused for b871 at every kernel; the add, the restore, the merge and the commit not refused by
-    nocommit_refusal; a planted kernel refused; b810's, b832's, b841's and b855's openings unmoved; b870 and b871 refused; push-b871-workflow
-    admitted as the act's branch and as HEAD, main, push-b829-psi and push-b832-source refused; no conflicted merge named; the removal at a
-    remote refused for the act's branch, push-b829-psi and push-b810-source; the only rows added b871's, in KERNEL_ACTS and FF_ACTS; the
-    kernels eight and the step route's the same eight; VERSION v1.40.31."""
+    nocommit_refusal; a planted kernel refused; b810's, b832's, b841's, b855's and b870's openings unmoved; b869 and b872 refused;
+    push-b871-three admitted as the act's branch and as HEAD, main, push-b829-psi and push-b832-source refused; no conflicted merge named; the
+    removal at a remote refused for the act's branch, push-b829-psi and push-b810-source; the only rows added b871's, in KERNEL_ACTS and FF_ACTS
+    (the tag v0.65 cut with main's forward move by tools/push_gated.sh, as b832 cut v0.63, so TAG_ACTS takes no row); the kernels eight and
+    the step route's the same eight; VERSION v1.40.32. Set at b871 step zero."""
     L, res = [], {}
     for name, rev, got, j, ver in two_revisions(ROUTE_PATHS, before, after, ROUTE_PROBE, 'b871route_'):
         if 'error' in j:
@@ -170,10 +172,10 @@ def control_route(before, after):
             sq(j['pushto']), 'tag_refusal ABSENT' if j['tag'] is None else sq(j['tag'])))
         L.append('    (nocommit) SIDE-explicit-formula for b871, add restore merge commit: %s ; (planted) a planted kernel: repo %s, ff %s, without the plant %s' % (
             (sq(j['nocommit']),) + tuple(nn(v) for v in j['planted'])))
-        L.append('    (earlier)  b810 %s ; b832 %s ; b841 %s ; b855 %s ; (other) b870 and b871, repo then ff: %s' % (
-            sq(j['b810']), sq(j['b832']), sq(j['b841']), sq(j['b855']), sq(j['other'])))
-        L.append('    (branch)   push-b871-workflow as branch %s, as HEAD %s ; main as branch %s, as HEAD %s ; push-b829-psi as HEAD %s ; push-b832-source as branch %s' % tuple(nn(v) for v in j['branch']))
-        L.append('    (named)    print_targets.txt in a conflicted merge: %s ; (holds) rdelete push-b871-workflow %s, push-b829-psi %s, push-b810-source %s' % (
+        L.append('    (earlier)  b810 %s ; b832 %s ; b841 %s ; b855 %s ; b870 %s ; (other) b869 and b872, repo then ff: %s' % (
+            sq(j['b810']), sq(j['b832']), sq(j['b841']), sq(j['b855']), sq(j['b870']), sq(j['other'])))
+        L.append('    (branch)   push-b871-three as branch %s, as HEAD %s ; main as branch %s, as HEAD %s ; push-b829-psi as HEAD %s ; push-b832-source as branch %s' % tuple(nn(v) for v in j['branch']))
+        L.append('    (named)    print_targets.txt in a conflicted merge: %s ; (holds) rdelete push-b871-three %s, push-b829-psi %s, push-b810-source %s' % (
             (sq(j['named']),) + tuple(nn(v) for v in j['holds'])))
         L.append('    (rows)     %s' % ' ; '.join('%s %d rows%s' % (t, len(v), ' (b871 among them)' if 'b871' in v else '') for t, v in sorted(j['rows'].items())))
         L.append('    (b871)     %s' % ' ; '.join('%s %s' % (t, ', '.join(v) or 'none') for t, v in sorted(j['b871_rows'].items())))
@@ -184,7 +186,7 @@ def control_route(before, after):
                      'RDELETE_ACTS': [], 'FORCED_DELETES': []}
         clean = (j['open_ef'] == [True, True] and not any(j['others']) and not any(j['pushto'])
                  and j['tag'] is not None and not any(j['tag']) and all(j['nocommit']) and not any(j['planted'])
-                 and all(j['b810']) and all(j['b832']) and all(j['b841']) and all(j['b855']) and len(j['b855']) == 8 and not any(j['other'])
+                 and all(j['b810']) and all(j['b832']) and all(j['b841']) and all(j['b855']) and len(j['b855']) == 8 and all(j['b870']) and not any(j['other'])
                  and j['branch'] == [True, True, False, False, False, False] and not any(j['named']) and not any(j['holds'])
                  and j['b871_rows'] == b871_want
                  and all('b871' not in v for t, v in j['rows'].items() if t not in ('KERNEL_ACTS', 'FF_ACTS'))
