@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""b871_source_build.py -- AT b871 (R481)(5)(c) AND (5)(e): THE READ OF THE ACT'S RUN FROM SOURCE AT MAIN THAT SAVES, b832'S RUN BESIDE IT,
+"""b871_source_build.py -- SET AT b871 COMPONENT 4 FOR (R481)(5)(c), (d): the `source` mode reads the run of (5)(c) at push-b871-three, the
+item `run`, the restore off and the save off, against KERNEL, exit 0, COMPLETED UNDER THE HOLD with no stop after it, no sorry, the built ref
+equal, nothing restored and no save made, b870's run from source 52918710538 at 8228e207 beside it. The text below is as carried.
+AT b871 (R481)(5)(c) AND (5)(e):THE READ OF THE ACT'S RUN FROM SOURCE AT MAIN THAT SAVES, b832'S RUN BESIDE IT,
 AND THE RESTORED READ APPENDED (set at b871 component 3, before its run):
   python -X utf8 -u tools/b871_source_build.py source dry|write <run>               data/b871_source_build.txt (x)
   python -X utf8 -u tools/b871_source_build.py restored dry|write <run> <source run>  the restored read appended to it
@@ -515,8 +518,9 @@ def main_trial2(a):
 # ### Set at b871 component 3, before its run: the read of this act's run from source at main and of the restored read after it, each from
 # ### its downloaded artifact as text and its read row in data/b871_dispatch_rows.json, b832's run from source 50266615026 at 4a5ce557 beside
 # ### the first ((4)(f): its parts, restarts and prints). The modes above read b810's runs and are not run at b871.
-B832_RUN, B832_DIR, B832_ROWS = 50266615026, 'D:/b832-runs', 'data/b832_dispatch_rows.json'
+B832_RUN, B832_DIR, B832_ROWS = 52918710538, 'D:/b870-runs', 'data/b870_dispatch_rows.json'   # ### SET AT b871 component 4 ((R481)(5)(d), (e)): b870's run from source at 8228e207 (data/b870_source_build.txt :6), the reference; the name B832_RUN kept as carried
 ACT_DIR, ACT_ROWS = 'D:/b871-runs', 'data/b871_dispatch_rows.json'
+ACT_ITEM, ACT_REF = 'run', 'push-b871-three'   # ### (R481)(5)(c): the run at the commit to be tagged, the head of the act's branch, the restore off and the save off
 
 
 def _read_row(rows_path, run):
@@ -551,17 +555,19 @@ def source_lines(run, commit, sha):
     rd, dp = _read_row(ACT_ROWS, run)
     f, g = run_facts(run, ACT_DIR), run_facts(B832_RUN, B832_DIR)
     c = rd.get('cache') or {}
-    ctl = [('the read row of run %d stands, dispatch %s, the item source' % (run, rd.get('n')), bool(rd) and dp.get('item') == 'source'),
-           ('the dispatch at main, the restore off, the save on', dp.get('at_ref') == 'main' and dp.get('restore') == 'off' and dp.get('save') == 'on'),
+    ctl = [('the read row of run %d stands, dispatch %s, the item %s' % (run, rd.get('n'), ACT_ITEM), bool(rd) and dp.get('item') == ACT_ITEM),
+           ('the dispatch at %s, the restore off, the save off' % ACT_REF, dp.get('at_ref') == ACT_REF and dp.get('restore') == 'off' and dp.get('save') == 'off'),
            ('the commit built the dispatch`s', bool(f['ref']) and f['ref'][0] == dp.get('sha'))]
     want = [('KERNEL', rd.get('verdict') == 'KERNEL', rd.get('verdict')),
+            ('the build`s exit 0', f['ex'] == '0', f['ex']),
             ('COMPLETED UNDER THE HOLD, no stop after it', bool(f['completed']) and rd.get('stop_after_completed') == 0, (f['completed'] or ['none'])[-1]),
-            ('the build from source (no key restored, no file before the build)', bool(c.get('from_source')), '%s, %s' % (c.get('matched'), c.get('files_before'))),
-            ('the key not held before the save', c.get('present_before') != 'true', c.get('present_before')),
-            ('the save step success', c.get('save') == 'success', c.get('save')),
-            ('the save input on in the record', c.get('save_input') == 'on', c.get('save_input')),
+            ('no sorry', rd.get('sorry_warnings') == 0 and not rd.get('sorryAx'), '%s, %s' % (rd.get('sorry_warnings'), rd.get('sorryAx'))),
+            ('the built ref equal', rd.get('built_equal') is True, rd.get('built_equal')),
+            ('nothing restored (the build from source, no key restored)', bool(c.get('from_source')) and not c.get('restored'), '%s, %s, %s' % (c.get('matched'), c.get('files_before'), c.get('restored'))),
+            ('no save made', c.get('save') != 'success' and not c.get('saved'), '%s, %s' % (c.get('save'), c.get('saved'))),
+            ('the save input off in the record', c.get('save_input') == 'off', c.get('save_input')),
             ('the print step`s self-test as wanted', rd.get('selftest') == 'AS WANTED', rd.get('selftest'))]
-    L = ['b871 -- (R481)(5)(c): THE RUN FROM SOURCE AT MAIN THAT SAVES, RUN %d (dispatch %s), READ; b832`S RUN %d BESIDE IT ((4)(f)) (%s)' % (
+    L = ['b871 -- (R481)(5)(c), (d): THE RUN FROM SOURCE AT THE COMMIT TO BE TAGGED, RUN %d (dispatch %s), READ; b870`S RUN %d BESIDE IT (%s)' % (
         run, rd.get('n'), B832_RUN, utc()), '',
          '### by %s, sha256 %s, committed at relay %s before its run; the artifacts read as text, nothing of them run; the read row' % (SELF, sha[:16], commit),
          '### of data/b871_dispatch_rows.json written by tools/b871_controls.py read beside them', '',
@@ -575,7 +581,7 @@ def source_lines(run, commit, sha):
          '## THE PARTS: %s ; chunks %d, attempts %d' % (' | '.join(f['parts']), f['chunks'], f['attempts']),
          '## THE CACHE`S RECORD, WHOLE (out/cache_kernel.txt)'] + ['    ' + x for x in f['ck'].split(NL)] + [
          '## THE BUILD`S TIMES, WHOLE (out/build_times.txt)'] + ['    ' + x for x in f['bt'].split(NL)] + ['',
-         '## b832`S RUN %d AT %s BESIDE IT ((4)(f)): the build %s min ; the parts %s ; chunks %d, attempts %d ; stops %d ; restarts %d ; ended stopped %d ;' % (
+         '## b870`S RUN %d AT %s BESIDE IT: the build %s min ; the parts %s ; chunks %d, attempts %d ; stops %d ; restarts %d ; ended stopped %d ;' % (
              B832_RUN, (g['ref'] or ['none'])[0][:8], '%.1f' % g['mins'] if g['mins'] is not None else '-', ' | '.join(g['parts']), g['chunks'], g['attempts'],
              len(g['stops']), len(g['restarts']), len(g['ended'])),
          '    restarts.txt: %s ; its line: %s' % (g['rs'], (g['completed'] or ['NONE (its memory log not in its artifact)'])[-1]),
@@ -583,7 +589,7 @@ def source_lines(run, commit, sha):
          '## THE CONTROLS OF THE READ'] + ['  %s %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w) for w, ok in ctl] + ['',
          '## AGAINST (5)(c)'] + ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', w, v) for w, ok, v in want]
     good = all(ok for _w, ok in ctl) and all(ok for _w, ok, _v in want)
-    L += ['', '### ### **RUN %d: %s ; %s.**' % (run, rd.get('verdict'), 'THE SAVE ON MAIN MADE, AS (5)(c) WANTS' if good else 'NOT AS (5)(c) WANTS, (7)(b)'), '']
+    L += ['', '### ### **RUN %d: %s ; %s.**' % (run, rd.get('verdict'), 'AS (5)(d) WANTS: KERNEL, EXIT 0, COMPLETED UNDER THE HOLD, NOTHING RESTORED AND NO SAVE MADE' if good else 'NOT AS (5)(d) WANTS, (5)(g)'), '']
     return L, all(ok for _w, ok in ctl)
 
 
