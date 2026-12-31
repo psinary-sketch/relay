@@ -1,0 +1,97 @@
+b871 -- (R481)(5)(b), [T](6)(vii): THE FILES THAT DIFFER BETWEEN v0.64 (80f6d356) AND THE COMMIT TO BE TAGGED 48e0b264, WITH THE NAMES AND THE SIX STATEMENTS (tools/b871_prints.py)
+
+### git diff --name-status --no-renames 80f6d356 48e0b264 in SIDE-explicit-formula, read only; the allowance of (4)(f), (4)(h), (5)(b) and (15): the new
+### Lean files of (3)(g); print_targets.txt; SIDEExplicitFormula.lean where a line was needed; the workflow file, equal to main`s; Schema/ZQ/Family.lean at its five lines.
+### Any other file differing, a name of v0.64 absent, or one of the six statements not the same: NO RUN IS SENT AND NO TAG IS CUT ((R481)(5)(b)).
+
+## THE CONTROLS, BEFORE THE ROWS
+  Family.lean at the five lines of [T](7) admitted: AS WANTED
+  Family.lean at a sixth line (:18) caught: AS WANTED
+  Family.lean at a line reading otherwise than [T](7) caught: AS WANTED
+  Family.lean with a line added caught (the count 227): AS WANTED
+  Family.lean edited beyond the five caught: AS WANTED
+  the print list edited admitted: AS WANTED
+  the list of imports edited admitted: AS WANTED
+  a new file of the list admitted: AS WANTED
+  the workflow file at main`s blob admitted, at another caught: AS WANTED
+  FamLattice.lean edited caught: AS WANTED
+  FamLatticeB0.lean edited caught: AS WANTED
+  FamLatticeAll.lean edited caught: AS WANTED
+  FamTheta.lean edited caught: AS WANTED
+  FamThetaB0.lean edited caught: AS WANTED
+  FamThetaAll.lean edited caught: AS WANTED
+  Theta.lean edited caught: AS WANTED
+  a file of the control (Schema/ZQ/Main.lean) edited caught: AS WANTED
+  a vendored file of Zeta23 edited caught: AS WANTED
+  a file under Chi edited caught: AS WANTED
+  a Fam file one folder down (Schema/ZQ/OffZero/FamPlanted.lean) caught: AS WANTED
+  a removed file caught: AS WANTED
+  a new file outside the list caught: AS WANTED
+  a Fam file of the chain edited caught (EF/FamMain.lean): AS WANTED
+  a file of Schema/Wide edited caught (HalfScale.lean): AS WANTED
+  Schema/Config.lean edited caught: AS WANTED
+  a second workflow file edited caught: AS WANTED
+  a new workflow file caught: AS WANTED
+  the workflow file removed caught: AS WANTED
+  README.md edited caught ((15): no README): AS WANTED
+  lakefile.toml edited caught: AS WANTED
+  lake-manifest.json edited caught: AS WANTED
+  lean-toolchain edited caught: AS WANTED
+  the workflow at v0.64 read otherwise than main`s (b870`s edit, main moved forward): AS WANTED
+  ClassChar.lean edited caught ((3)(e): b825`s files not edited): AS WANTED
+  Duplication.lean edited caught: AS WANTED
+  FamSide.lean edited caught: AS WANTED
+  a new file in Field23/ outside Psi/ caught: AS WANTED
+  a file under Chi removed caught: AS WANTED
+  Schema/Field23.lean edited caught ((3)(e): not edited): AS WANTED
+  Schema/Instances.lean edited caught: AS WANTED
+  GRHWeil.lean edited caught: AS WANTED
+  a file of Criterion/ edited caught (Criterion.lean): AS WANTED
+  a new file in Psi/ caught: AS WANTED
+  the new files named by the list of (3)(g): AS WANTED
+  a name of v0.64 planted absent caught: AS WANTED
+  each of the six found at v0.64: AS WANTED
+  a statement planted altered caught: AS WANTED
+
+## (i) THE FILES
+  M .github/workflows/build-module.yml -- THE WORKFLOW FILE, ITS BLOB MAIN`S
+  A SIDEExplicitFormula/Schema/Field23/ThreeChars.lean -- NEW, OF THE LIST OF (3)(g)
+  A SIDEExplicitFormula/Schema/Field23/ThreeWeights.lean -- NEW, OF THE LIST OF (3)(g)
+  A SIDEExplicitFormula/Schema/ZQ/FamPair.lean -- NEW, OF THE LIST OF (3)(g)
+  M SIDEExplicitFormula/Schema/ZQ/Family.lean -- Family.lean, AT THE FIVE LINES OF [T](7) ALONE
+  M print_targets.txt -- STANDS AT v0.64, OF THE ALLOWANCE
+  the workflow file`s blob: at v0.64 bdb24a0d ; at main 8228e207 a0160a80 ; at 48e0b264 a0160a80 ; the tip`s the same as main`s: YES
+  lines added 717, removed 15 (git diff --numstat 80f6d356 48e0b264)
+  Family.lean (R481)(4)(h): AS [T](7) GIVES IT ; its lines 227 at v0.64, 227 at 48e0b264 ; the hunks [(17, 1, 17, 1), (19, 2, 19, 2), (150, 2, 150, 2)]
+    five lines removed and five added, at :17, :19, :20, :150 and :151 alone, each as [T](7) gives it
+
+## (ii) THE NAMES: the family`s files at v0.64 39, at 48e0b264 40 ; names declared at v0.64 451, at 48e0b264 479 ; of v0.64 absent at 48e0b264 0 ; new at 48e0b264 28 (famJoin, famJoinMult, famJoin_N, famJoin_carrier, famJoin_count, famJoin_edge, famJoin_mult, famJoin_ofWeil, famJoin_productLemma, famJoin_self_carrier, famJoin_self_iff, famJoin_self_mult, famJoin_zeroSide, famOn, famOn_of_mem, famOn_reflect, famReflect_mem_iff, ofWeil, ofWeil_N, ofWeil_carrier, ofWeil_count, ofWeil_count_of, ofWeil_criterion, ofWeil_edge, ofWeil_ef, ofWeil_field23, ofWeil_mult, ofWeil_zeroSide)
+
+## (iii) THE SIX STATEMENTS b808 NAMED, EACH WHOLE AT BOTH
+  familyBody_of_a_one_b_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.64: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    at 48e0b264: theorem familyBody_of_a_one_b_one : (Q : BinForm) → Q.a = 1 → Q.b = 1 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_a_one_b_zero (SIDEExplicitFormula/Schema/ZQ/EF/FamMainB0.lean)
+    at v0.64: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    at 48e0b264: theorem familyBody_of_a_one_b_zero : (Q : BinForm) → Q.a = 1 → Q.b = 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_represents_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.64: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    at 48e0b264: theorem familyBody_of_represents_one : (Q : BinForm) → famR Q 1 ≠ 0 → FamilyBody Q
+    THE SAME: YES
+  familyBody_of_shape (SIDEExplicitFormula/Schema/ZQ/EF/FamMain.lean)
+    at v0.64: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    at 48e0b264: theorem familyBody_of_shape : (Q : BinForm) → FamShape Q → FamilyBody Q
+    THE SAME: YES
+  familyBody_control_two_one_one (SIDEExplicitFormula/Schema/ZQ/EF/FamMainAll.lean)
+    at v0.64: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    at 48e0b264: theorem familyBody_control_two_one_one : FamilyBody formTwoOneOne
+    THE SAME: YES
+  famC_control (SIDEExplicitFormula/Schema/ZQ/EF/FamCoeffControl.lean)
+    at v0.64: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    at 48e0b264: theorem famC_control (m : ℕ) : famC control m = ZQ.cQ m
+    THE SAME: YES
+
+## THE COUNT: files differing 6 ; new 3 ; of the allowance 6 ; refusing the run 0 ; names absent 0 ; the six the same 6 of 6 ; Family.lean at the five lines YES ; CONTROLS 47 OF 47 AS WANTED
+## THE VERDICT: NO FILE DIFFERS BEYOND THE ALLOWANCE: THE RUN OF (5)(c) MAY BE SENT AT 48e0b264 ((R481)(5)(b))
