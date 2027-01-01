@@ -487,9 +487,9 @@ def closing(mode):
           '  THE SEAT`S PRICE FOR A GROUP NOT BUILT: none ; each of the four groups built',
           '  THE TOOLS NAMED NOT RUN: ' + NOT_RUN,
           '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
-    summaries = ('the summaries met, each with the two calls that followed it (data/b872_events.txt (3), (9), (10), (12), (17), (27)): :31757 NOT HELD, the find of the delivery '
+    summaries = ('the summaries met, each with the two calls that followed it (data/b872_events.txt (3), (9), (10), (12), (17), (27), (28)): :31757 NOT HELD, the find of the delivery '
                  'and scratch calls before the chain read (defects (a)) ; :32489 the two calls HELD, an edit of a tool before the read whole (defects (b)) ; :33316 HELD ; :34068 HELD ; '
-                 ':34952 HELD ; :36654 HELD')
+                 ':34952 HELD ; :36654 HELD ; :37275 HELD')
     papers = ('USED: the ledger line in one papers commit under the record close`s phase, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
     dd = dict(papers=papers, summaries=summaries)
