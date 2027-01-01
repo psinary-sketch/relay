@@ -127,6 +127,26 @@ def zero_exists(st):
     return False
 
 
+def aside_names(bodies):
+    """b872 mend (events (23)): the new theorems whose proof reaches ASIDE_CALL, by name in its own body or through a new theorem of the
+    files read that reaches it, to a fixed point. (R482)(5)(a) sets aside "the statement of [T](3)(ii) ... which says it of the control's
+    and calls zq_offline_zero_located"; [T](3)(ii) "may carry the box's four inequalities beside it", so the statement and its located form
+    stand as two theorems, the one called from the other. bodies: {name: proof body}. Returns {name: the name it reaches through}."""
+    got = {n: ASIDE_CALL for n, b in bodies.items() if re.search(r'(?<![\w.])%s(?![\w])' % re.escape(ASIDE_CALL), b)}
+    while True:
+        new = {}
+        for n, b in bodies.items():
+            if n in got:
+                continue
+            for m in got:
+                if m != n and re.search(r'(?<![\w.])%s(?![\w])' % re.escape(m), b):
+                    new[n] = m
+                    break
+        if not new:
+            return got
+        got.update(new)
+
+
 def body_statement(st):
     """The statement with its `theorem <name> <binders> :` head dropped, whitespace collapsed, pure."""
     s = re.sub(r'^theorem\s+\S+', '', st).strip()
@@ -188,6 +208,12 @@ def control():
     rows.append(('(R4) a point of a carrier read YES, set aside where its proof calls zq_offline_zero_located, one with no ∃ NO',
                  bool(h) and zero_exists(h[0][3]) and ASIDE_CALL in body_of(h_code, 't') and bool(i) and zero_exists(i[0][3])
                  and ASIDE_CALL not in body_of(_i, 'u') and bool(j) and not zero_exists(j[0][3])))
+    k_code, _k = read_file('theorem p : ∃ ρ ∈ zqZeroConfig.carrier, 1 / 2 < ρ.re ∧ True := by\n  obtain ⟨ρ, hρ, h⟩ := zq_offline_zero_located\n  exact ⟨ρ, hρ, h, trivial⟩\n'
+                           'theorem q : ∃ ρ ∈ zqZeroConfig.carrier, 1 / 2 < ρ.re := by\n  obtain ⟨ρ, hρ, h, _⟩ := p\n  exact ⟨ρ, hρ, h⟩\n'
+                           'theorem r : ∃ ρ ∈ zqZeroConfig.carrier, 1 / 2 < ρ.re := by\n  obtain ⟨ρ, hρ, h⟩ := planted_p\n  exact ⟨ρ, hρ, h⟩\n')
+    ka = aside_names({n: body_of(k_code, n) for n in ('p', 'q', 'r')})
+    rows.append(('(R4) mend: a statement reaching zq_offline_zero_located through a new theorem set aside, one through a name not of the files read YES',
+                 ka == {'p': ASIDE_CALL, 'q': 'p'}))
     pn = box_numerals('def x0 : ℝ := 7 / 9\ndef y1 : ℝ := 31\n')
     rows.append(('(R5) a planted box`s numerals found in a planted file, a file with none clean (the numerals not printed)',
                  bool(pn) and box_hits('theorem t : (1 / 2 : ℝ) < 7 / 9 := by norm_num\n', pn) == [1] and box_hits('theorem t : (1 / 2 : ℝ) < x0 := by norm_num [x0]\n', pn) == []))
@@ -213,6 +239,7 @@ def bank(sha):
         theirs[n] = body_statement(statement(strip_comments(t), n)) if t else None
     n_th, absent = 0, []
     r1_hyps, r1_fun, r2, r3, r3_again, r4, r4_aside, r5 = [], [], None, [], [], [], [], None
+    bodies, zeros = {}, []
     for p in FILES:
         text = show(sha, p)
         if text is None:
@@ -240,13 +267,20 @@ def bank(sha):
             for n, s in theirs.items():
                 if s and bs == s:
                     r3_again.append('%s :%d restates %s' % (name, line, n))
+            bodies[name] = body_of(code, name)
             if zero_exists(st):
-                (r4_aside if ASIDE_CALL in body_of(code, name) else r4).append('%s :%d' % (name, line))
+                zeros.append((name, line))
         r3 += ['%s :%d %s' % (f, i, n) for i, n in calls(code, [x for x, _p in CALLED])]
         if p == BOXFILE:
             bt = show(sha, BOX)
             nums = box_numerals(bt) if bt else set()
             r5 = ('THE BOX NOT READ' if not nums else ['%s :%d (the numeral not printed)' % (f, i) for i in box_hits(text, nums)])
+    aside = aside_names(bodies)
+    for name, line in zeros:
+        if name in aside:
+            r4_aside.append('%s :%d%s' % (name, line, '' if aside[name] == ASIDE_CALL else ' (through %s)' % aside[name]))
+        else:
+            r4.append('%s :%d' % (name, line))
     called = sorted({x.rsplit(' ', 1)[-1] for x in r3})
     all3 = len(called) == 3 and not r3_again
     L += ['', '## THE HYPOTHESES BOUND BY THE NEW THEOREMS, beyond their variables and the test class: %d' % len(r1_hyps)] + ['  ' + x for x in r1_hyps]
@@ -255,7 +289,7 @@ def bank(sha):
           '## (R2) THE PLANE STATEMENT BINDS ANYTHING BUT ITS REAL NUMBER: %s' % ('NOT AT THIS COMMIT' if r2 is None else (('YES ' + ' ; '.join(r2)) if r2 else 'NO')),
           '## (R3) field23_minus_control, lc_eq_zero_iff_mul AND rQ_six_ne CALLED BY NAME, NONE PROVED A SECOND TIME: %s%s' % (
               ('YES ' + ', '.join(r3)) if all3 else 'NO', (' ; called %s ; restated %s' % (', '.join(called) or 'none', ', '.join(r3_again) or 'none')) if not all3 else ''),
-          '## (R4) A NEW STATEMENT ASSERTS THAT A ZERO EXISTS, [T](3)(ii) ASIDE: %s ; set aside (their proofs call %s): %s' % (
+          '## (R4) A NEW STATEMENT ASSERTS THAT A ZERO EXISTS, [T](3)(ii) ASIDE: %s ; set aside (their proofs reach %s, by name or through a new theorem that does): %s' % (
               ('YES ' + ', '.join(r4)) if r4 else 'NO', ASIDE_CALL, ', '.join(r4_aside) or 'none'),
           '## (R5) THE FILE OF (4)(c) HOLDS A NUMERAL OF THE BOX: %s' % (
               'NOT AT THIS COMMIT' if r5 is None else (r5 if isinstance(r5, str) else (('YES ' + ', '.join(r5)) if r5 else 'NO')))]
