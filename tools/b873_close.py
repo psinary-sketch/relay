@@ -515,7 +515,7 @@ def closing(mode):
     sm = [re.search(r'\((\d+)\) THE SUMMARY at :(\d+) \((\S+)\): THE SEAT`?\'?S \[(CLOSE|CLAIM)', l) for l in lines_of('b873_events.txt')]
     sm = [m for m in sm if m]
     summaries = 'the summaries met, each with the two calls that followed it: ' + ' ; '.join(
-        ':%s (%s) %s (events (%s))' % (m.group(2), m.group(3), 'HELD' if m.group(4) == 'CLOSE' else 'NOT HELD, the chain read not the next call (defects (b))', m.group(1)) for m in sm)
+        ':%s (%s) %s (events (%s))' % (m.group(2), m.group(3), 'HELD' if m.group(4) == 'CLOSE' else 'NOT HELD, the chain read not the next call (defects (%s))' % {'42952': 'e'}.get(m.group(2), 'b'), m.group(1)) for m in sm)
     papers = ('USED: the ledger lines in one papers commit under the record close`s phase, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
     dd = dict(papers=papers, summaries=summaries)
