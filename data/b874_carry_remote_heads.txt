@@ -1,0 +1,87 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_remote_heads.py -> tools/b874_remote_heads.py (2027-01-01T23:44:58Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 294 lines, 28 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_remote_heads.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_remote_heads.py
+  +++ tools/b874_remote_heads.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b873_remote_heads.py -- (R483)(2), (R396)(2)(a) as (R483)(2) carries it: one read of each remote's head standing in the
+  -post-push suite's place; b832's reader (itself b830's, b829's and b825's) under this act's name ((R483)(2)(eh), scratch mk_rh832.py), b775's reference kept (each pushed
+  -repository read against the commit its last push read back), with the kernel's part set for b873: main and the tag v0.63 of (4)(iv).
+  +"""tools/b874_remote_heads.py -- (R484)(2), (R396)(2)(a) as (R484)(2) carries it: one read of each remote's head standing in the
+  +post-push suite's place; b832's reader (itself b830's, b829's and b825's) under this act's name ((R484)(2)(eh), scratch mk_rh832.py), b775's reference kept (each pushed
+  +repository read against the commit its last push read back), with the kernel's part set for b874: main and the tag v0.63 of (4)(iv).
+  @@ -7,2 +7,2 @@
+  -  the relay and the papers: main against the read-back of this act's last push capture of the repository, and no branch push-b873-* there;
+  -  the gated repository: no file at this act ((R483)(14)); main against the clone's HEAD, and no branch push-b873-* there;
+  +  the relay and the papers: main against the read-back of this act's last push capture of the repository, and no branch push-b874-* there;
+  +  the gated repository: no file at this act ((R484)(14)); main against the clone's HEAD, and no branch push-b874-* there;
+  @@ -13,1 +13,1 @@
+  -  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R483)(14)); main against the clone's main, the remote's tag set
+  +  SIDE-kernel and SIDE-lv-conservation: no commit and no tag at this act ((R484)(14)); main against the clone's main, the remote's tag set
+  @@ -15,1 +15,1 @@
+  -A read that is refused is printed UNREAD and not tried again. b824's planted controls, their act's name set to b873. No path, remote address
+  +A read that is refused is printed UNREAD and not tried again. b824's planted controls, their act's name set to b874. No path, remote address
+  @@ -19,2 +19,2 @@
+  -SET AT b873 COMPONENT 4 ((R483)(5)(f), (15)): the tag v0.67 at e3c0ed39 where it is cut (absent where not), v0.66 unmoved at 244b880b with
+  -its object, main against the read-back of this act's push of it (else 244b880b, as b872 left it), and the branch push-b873-line against
+  +SET AT b874 COMPONENT 4 ((R484)(5)(f), (15)): the tag v0.67 at e3c0ed39 where it is cut (absent where not), v0.66 unmoved at 244b880b with
+  +its object, main against the read-back of this act's push of it (else 244b880b, as b873 left it), and the branch push-b874-line against
+  @@ -23,1 +23,1 @@
+  -Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b873_remote_heads.txt stands.
+  +Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b874_remote_heads.txt stands.
+  @@ -25,3 +25,3 @@
+  -Usage: python -X utf8 -u tools/b873_remote_heads.py read           (prints; writes nothing)
+  -       python -X utf8 -u tools/b873_remote_heads.py read --bank    (writes data/b873_remote_heads.txt, LF, no BOM)
+  -       python -X utf8 -u tools/b873_remote_heads.py control        (the planted controls alone; no remote read)
+  +Usage: python -X utf8 -u tools/b874_remote_heads.py read           (prints; writes nothing)
+  +       python -X utf8 -u tools/b874_remote_heads.py read --bank    (writes data/b874_remote_heads.txt, LF, no BOM)
+  +       python -X utf8 -u tools/b874_remote_heads.py control        (the planted controls alone; no remote read)
+  @@ -42,1 +42,1 @@
+  -import b873_worklist as K  # noqa: E402
+  +import b874_worklist as K  # noqa: E402
+  @@ -44,1 +44,1 @@
+  -ACT = 'b873'
+  +ACT = 'b874'
+  @@ -98,6 +98,6 @@
+  -NEW_TAG = 'v0.67'          # ### MENDED AT b873 component 4, (R483)(5)(f): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+  -TIP = 'e3c0ed39'  # ### the commit to be tagged, the head of push-b873-line (group (b)), by its prefix
+  -PREV_TAG, PREV_AT, PREV_OBJ = 'v0.66', '244b880bca4c0b0111c63b4d91dfca9a84d6dae3', '437feffdf2b8ca16f7a751802cf81a4725a7ce37'   # ### v0.66 unmoved (read in the clone at b873 component 4)
+  -MAIN_BEFORE = '244b880b'   # ### the kernel's main at this act's opening, as b872 left it (v0.66)
+  -BRANCH = 'push-b873-line'   # ### the act's branch of the kernel, the branch of the build
+  -BRANCH_RB = re.compile(r'^push_gated: branch push-b873-line read back at the remote: ([0-9a-f]{7,40})\s*$', re.M)
+  +NEW_TAG = 'v0.67'          # ### MENDED AT b874 component 4, (R484)(5)(f): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+  +TIP = 'e3c0ed39'  # ### the commit to be tagged, the head of push-b874-line (group (b)), by its prefix
+  +PREV_TAG, PREV_AT, PREV_OBJ = 'v0.66', '244b880bca4c0b0111c63b4d91dfca9a84d6dae3', '437feffdf2b8ca16f7a751802cf81a4725a7ce37'   # ### v0.66 unmoved (read in the clone at b874 component 4)
+  +MAIN_BEFORE = '244b880b'   # ### the kernel's main at this act's opening, as b873 left it (v0.66)
+  +BRANCH = 'push-b874-line'   # ### the act's branch of the kernel, the branch of the build
+  +BRANCH_RB = re.compile(r'^push_gated: branch push-b874-line read back at the remote: ([0-9a-f]{7,40})\s*$', re.M)
+  @@ -133,1 +133,1 @@
+  -            # ### b873 ((R483)(14)), as b832: the gated repository takes no file at this act and has no capture of it; its reference is the
+  +            # ### b874 ((R484)(14)), as b832: the gated repository takes no file at this act and has no capture of it; its reference is the
+  @@ -144,1 +144,1 @@
+  -             ('the read-back of %s' % mcap) if mrb else '244b880b, main as b872 left it: no push of main at this act'),
+  +             ('the read-back of %s' % mcap) if mrb else '244b880b, main as b873 left it: no push of main at this act'),
+  @@ -161,2 +161,2 @@
+  -        out.append((kn, kp, [('refs/heads/main', 'commit', m, m, 'the clone`s main, no commit at b873 ((R483)(14))'),
+  -                             ('refs/tags/', 'tagset', '', tagset(kp), 'the remote`s tag names equal to the clone`s, no tag at b873')]))
+  +        out.append((kn, kp, [('refs/heads/main', 'commit', m, m, 'the clone`s main, no commit at b874 ((R484)(14))'),
+  +                             ('refs/tags/', 'tagset', '', tagset(kp), 'the remote`s tag names equal to the clone`s, no tag at b874')]))
+  @@ -231,2 +231,2 @@
+  -        compare({'refs/heads/main': a}, 'refs/heads/push-b873-', '', '', 'prefix')[1],
+  -        compare({'refs/heads/push-b873-preroot': a}, 'refs/heads/push-b873-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  +        compare({'refs/heads/main': a}, 'refs/heads/push-b874-', '', '', 'prefix')[1],
+  +        compare({'refs/heads/push-b874-preroot': a}, 'refs/heads/push-b874-', '', '', 'prefix')[1]), 'EQUAL ; NOT EQUAL'))
+  @@ -241,1 +241,1 @@
+  -    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R483)(2) carries it; b775`s '
+  +    L = ['%s -- THE REMOTE HEADS AFTER THE PUSHES, IN THE POST-PUSH SUITE`S PLACE ((R396)(2)(a) as (R484)(2) carries it; b775`s '
+
+### ### **CARRIED tools/b874_remote_heads.py ; LINES 294 ; CHANGED BY THE SUBSTITUTION 28 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

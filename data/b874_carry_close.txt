@@ -1,0 +1,315 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_close.py -> tools/b874_close.py (2027-01-01T23:50:06Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 621 lines, 118 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_close.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_close.py
+  +++ tools/b874_close.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b873_close.py -- b873, (R483)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  +"""tools/b874_close.py -- b874, (R484)(2): THE RECORD CLOSE, AND THE COUNT OF (10).
+  @@ -4,3 +4,3 @@
+  -b873's own: carried from tools/b872_close.py by the fold and WRITTEN WHOLE here at component 4 from (R483)'s own lines, in the form of
+  -b872's page ((R483)(2)(ja): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN
+  -WHOLE, in the form of b872's page, and no line of b872's own outcome is left standing in them"). b790's close (tools/b790_close.py) is read
+  +b874's own: carried from tools/b873_close.py by the fold and WRITTEN WHOLE here at component 4 from (R484)'s own lines, in the form of
+  +b873's page ((R484)(2)(ja): "THE PAGE OF THE CLOSE TOOL AND THE FEET OF THE LEDGER-LINES TOOL ARE SET FROM THIS RULING'S OWN LINES, WRITTEN
+  +WHOLE, in the form of b873's page, and no line of b873's own outcome is left standing in them"). b790's close (tools/b790_close.py) is read
+  @@ -15,2 +15,2 @@
+  -  python -X utf8 -u tools/b873_close.py scans dry|bank
+  -  python -X utf8 -u tools/b873_close.py closing dry|write
+  +  python -X utf8 -u tools/b874_close.py scans dry|bank
+  +  python -X utf8 -u tools/b874_close.py closing dry|write
+  @@ -32,1 +32,1 @@
+  -import b873_worklist as K      # noqa: E402
+  +import b874_worklist as K      # noqa: E402
+  @@ -35,2 +35,2 @@
+  -import b873_ledgerlines as LL  # noqa: E402  (the feet's needles and (7)'s sentences, one source with the ledger lines)
+  -import b873_source_build as SB  # noqa: E402  (the facts of a run's artifact, read as text)
+  +import b874_ledgerlines as LL  # noqa: E402  (the feet's needles and (7)'s sentences, one source with the ledger lines)
+  +import b874_source_build as SB  # noqa: E402  (the facts of a run's artifact, read as text)
+  @@ -38,1 +38,1 @@
+  -ACT = 'b873'
+  +ACT = 'b874'
+  @@ -42,3 +42,3 @@
+  -SCANS = 'b873_close_scans'
+  -CLOSING = 'b873_closing.txt'
+  -HOOK_BANK = 'data/b873_hook_refusals.txt'
+  +SCANS = 'b874_close_scans'
+  +CLOSING = 'b874_closing.txt'
+  +HOOK_BANK = 'data/b874_hook_refusals.txt'
+  @@ -51,4 +51,4 @@
+  -MAIN_BEFORE = '244b880bca4c0b0111c63b4d91dfca9a84d6dae3'   # ### main as b872 left it, the commit of v0.66, the branch's base
+  -SAVE_AT = '48e0b2649045e1d60d96b4820ea9a8d731a038ae'       # ### the save under main the opening of (3)(e) read, made by b872's opening run
+  -BRANCH = 'push-b873-line'
+  -REF_RUN = 53085742108              # ### b872's run from source at 244b880b, the reference of (5)(e)
+  +MAIN_BEFORE = '244b880bca4c0b0111c63b4d91dfca9a84d6dae3'   # ### main as b873 left it, the commit of v0.66, the branch's base
+  +SAVE_AT = '48e0b2649045e1d60d96b4820ea9a8d731a038ae'       # ### the save under main the opening of (3)(e) read, made by b873's opening run
+  +BRANCH = 'push-b874-line'
+  +REF_RUN = 53085742108              # ### b873's run from source at 244b880b, the reference of (5)(e)
+  @@ -61,1 +61,1 @@
+  -RELAY_CAP = 'b873_relay_push-b873-preroot_push_out.txt'
+  +RELAY_CAP = 'b874_relay_push-b874-preroot_push_out.txt'
+  @@ -63,1 +63,1 @@
+  -RP = json.load(open(os.path.join(D, 'b873_price.json'), encoding='utf-8'))
+  +RP = json.load(open(os.path.join(D, 'b874_price.json'), encoding='utf-8'))
+  @@ -76,1 +76,1 @@
+  -STATEMENTS = (   # ### [T](1) to [T](4): the item, its group`s item, the seat's name(s); each read in data/b873_statements.txt for its file and line
+  +STATEMENTS = (   # ### [T](1) to [T](4): the item, its group`s item, the seat's name(s); each read in data/b874_statements.txt for its file and line
+  @@ -98,19 +98,19 @@
+  -    ('tools/b873_controls.py', 'b872', 'the fold`s carry (events (10)), set to this act`s six items at d78244ea', 'its controls before its first send ; each dispatch`s row committed before its send'),
+  -    ('tools/b873_saves.py', 'b872', 'the fold`s carry, its label mended at f74e060b (defects (a))', 'dry, then its read at step zero (data/b873_saves.txt) ; read again after (5)'),
+  -    ('tools/b873_prints.py', 'b872', 'the fold`s carry, set to v0.66 and b872`s four files at component 4', 'its files-differ at e3c0ed39, controls 52 of 52 (data/b873_files_differ.txt)'),
+  -    ('tools/b873_print_comparison.py', 'b872', 'the fold`s carry, its reference set to b872`s run 53085742108 at ffbda001 (defects (d))', 'its control form, 9 of 9, before its run'),
+  -    ('tools/b873_remote_heads.py', 'b872', 'the fold`s carry, set for v0.67 at ffbda001 (defects (d))', 'its controls 9 of 9 ; run after the last push'),
+  -    ('tools/b873_source_build.py', 'b872', 'the fold`s carry, its reference set at ffbda001 (defects (d))', 'its read of the run of (5)(c)'),
+  -    ('tools/b873_route_read.py', 'b872', 'the fold`s carry, set at step zero', 'dry, then run at step zero (data/b873_route_read.txt, controls 8 of 8)'),
+  -    ('tools/b873_route_check.py', 'b872', 'the fold`s carry, its five readings written for this act at 295fe9d8', 'dry, then written at e3c0ed39 (events (31))'),
+  -    ('tools/b873_statements.py', 'b872', 'the fold`s carry, set to this act`s five items', 'its controls 9 of 9, dry, then written while the run of (5)(c) went (events (37))'),
+  -    ('tools/b873_field_use.py', 'THIS ACT`S OWN', 'written with its planted controls, committed at f3c1bcd3 ; mended forward (events (30), (34), (35), (36))', 'its controls, dry, then written at e3c0ed39, controls 10 of 10 (events (37))'),
+  -    ('tools/b873_drops_table.py', 'THIS ACT`S OWN', 'written with its planted controls, committed at f3c1bcd3', 'its controls 8 of 8, dry, then written at e3c0ed39 (events (37))'),
+  -    ('tools/b873_table.py', 'b872', 'the fold`s carry', 'its dry before its run'),
+  -    ('tools/b873_close.py', 'b872', 'the fold`s carry, WRITTEN WHOLE from (R483) at component 4', 'this page dry before written'),
+  -    ('tools/b873_ledgerlines.py', 'b872', 'the fold`s carry, WRITTEN WHOLE for this act`s feet and [L2] at component 4', 'its dry before its write'),
+  -    ('tools/b873_price.py', 'b872', 'the fold`s carry', 'dry, then run at step zero (data/b873_price.txt)'),
+  -    ('tools/b873_worklist.py', 'b872', 'the fold`s carry, set at step zero (events (4))', 'read by the standing tools'),
+  -    ('tools/b873_address_scan.py', 'b872', 'the fold`s carry', 'run at each commit by the one-call tool'),
+  -    ('tools/b873_prepaths.py', 'b872', 'the fold`s carry', 'run at step zero'),
+  -    ('tools/b873_repair_controls.py', 'b872', 'the fold`s carry, set again at 3c017471 (events (21))', 'run once, BEFORE THE FAULT READ, AFTER CLEAN'),
+  +    ('tools/b874_controls.py', 'b873', 'the fold`s carry (events (10)), set to this act`s six items at d78244ea', 'its controls before its first send ; each dispatch`s row committed before its send'),
+  +    ('tools/b874_saves.py', 'b873', 'the fold`s carry, its label mended at f74e060b (defects (a))', 'dry, then its read at step zero (data/b874_saves.txt) ; read again after (5)'),
+  +    ('tools/b874_prints.py', 'b873', 'the fold`s carry, set to v0.66 and b873`s four files at component 4', 'its files-differ at e3c0ed39, controls 52 of 52 (data/b874_files_differ.txt)'),
+  +    ('tools/b874_print_comparison.py', 'b873', 'the fold`s carry, its reference set to b873`s run 53085742108 at ffbda001 (defects (d))', 'its control form, 9 of 9, before its run'),
+  +    ('tools/b874_remote_heads.py', 'b873', 'the fold`s carry, set for v0.67 at ffbda001 (defects (d))', 'its controls 9 of 9 ; run after the last push'),
+  +    ('tools/b874_source_build.py', 'b873', 'the fold`s carry, its reference set at ffbda001 (defects (d))', 'its read of the run of (5)(c)'),
+  +    ('tools/b874_route_read.py', 'b873', 'the fold`s carry, set at step zero', 'dry, then run at step zero (data/b874_route_read.txt, controls 8 of 8)'),
+  +    ('tools/b874_route_check.py', 'b873', 'the fold`s carry, its five readings written for this act at 295fe9d8', 'dry, then written at e3c0ed39 (events (31))'),
+  +    ('tools/b874_statements.py', 'b873', 'the fold`s carry, set to this act`s five items', 'its controls 9 of 9, dry, then written while the run of (5)(c) went (events (37))'),
+  +    ('tools/b874_field_use.py', 'THIS ACT`S OWN', 'written with its planted controls, committed at f3c1bcd3 ; mended forward (events (30), (34), (35), (36))', 'its controls, dry, then written at e3c0ed39, controls 10 of 10 (events (37))'),
+  +    ('tools/b874_drops_table.py', 'THIS ACT`S OWN', 'written with its planted controls, committed at f3c1bcd3', 'its controls 8 of 8, dry, then written at e3c0ed39 (events (37))'),
+  +    ('tools/b874_table.py', 'b873', 'the fold`s carry', 'its dry before its run'),
+  +    ('tools/b874_close.py', 'b873', 'the fold`s carry, WRITTEN WHOLE from (R484) at component 4', 'this page dry before written'),
+  +    ('tools/b874_ledgerlines.py', 'b873', 'the fold`s carry, WRITTEN WHOLE for this act`s feet and [L2] at component 4', 'its dry before its write'),
+  +    ('tools/b874_price.py', 'b873', 'the fold`s carry', 'dry, then run at step zero (data/b874_price.txt)'),
+  +    ('tools/b874_worklist.py', 'b873', 'the fold`s carry, set at step zero (events (4))', 'read by the standing tools'),
+  +    ('tools/b874_address_scan.py', 'b873', 'the fold`s carry', 'run at each commit by the one-call tool'),
+  +    ('tools/b874_prepaths.py', 'b873', 'the fold`s carry', 'run at step zero'),
+  +    ('tools/b874_repair_controls.py', 'b873', 'the fold`s carry, set again at 3c017471 (events (21))', 'run once, BEFORE THE FAULT READ, AFTER CLEAN'),
+  @@ -121,3 +121,3 @@
+  -    ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2: amendment row 1 ; data/b873_remote_heads.txt read in the post-push suite`s place'),
+  -    ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b873-preroot in the relay, moved forward before each push ; push-b873-line in the kernel, pushed by the gate with --scratch at each group`s commit (events (24)) ; nothing deleted'),
+  -    ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist set to (R483), the W list banked'),
+  +    ('(R396)(2)(a)', 'THE FOUR RUNS MOVED TO THE DEPOSIT ACT', 'USED at step 2: amendment row 1 ; data/b874_remote_heads.txt read in the post-push suite`s place'),
+  +    ('(R396)(2)(b)', 'THE LATER PUSHES', 'USED: push-b874-preroot in the relay, moved forward before each push ; push-b874-line in the kernel, pushed by the gate with --scratch at each group`s commit (events (24)) ; nothing deleted'),
+  +    ('(R396)(2)(c)', 'THE ARMS FOLLOW THE WORDS', 'USED at step zero: the worklist set to (R484), the W list banked'),
+  @@ -130,2 +130,2 @@
+  -    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'AS (R483)(2)(jc) below'),
+  -    ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2, straight after the opening row (data/b873_amendments.json)'),
+  +    ('(R397)(2)(m)', 'THE CHAIN READ FIRST AFTER A SUMMARY', 'AS (R484)(2)(jc) below'),
+  +    ('(R399)(2)(p)', 'THE AMENDMENT ROWS FIRST', 'USED at step 2, straight after the opening row (data/b874_amendments.json)'),
+  @@ -133,1 +133,1 @@
+  -    ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'AS (R483)(2)(jc) below ; the progress note written at the record close'),
+  +    ('(R399)(2)(s)', 'THE CHAIN READ FIRST, THE OPENING LINE OF THE PROGRESS NOTE', 'AS (R484)(2)(jc) below ; the progress note written at the record close'),
+  @@ -138,1 +138,1 @@
+  -    ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'AS (R483)(2)(jc) below'),
+  +    ('(R401)(2)(z)', 'AFTER A SUMMARY THE CHAIN READ IS THE NEXT CALL', 'AS (R484)(2)(jc) below'),
+  @@ -142,1 +142,1 @@
+  -    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED as (R483)(2)(jb) below'),
+  +    ('(R403)(2)(af)', 'EACH PART BANKED AND PUSHED BEFORE THE NEXT', 'USED as (R484)(2)(jb) below'),
+  @@ -145,2 +145,2 @@
+  -    ('(R483)(2)(ja)', 'THE TOOLS', 'USED: as THE TOOLS above ; each under this act`s name and committed before its run ; the kernel route`s allowance set to the print list and the list of imports'),
+  -    ('(R483)(2)(jb)', 'THE PARTS BY (2)(af)', 'USED: the read of (3)(e), each group in its order, the route check, the files differing and the send, the bank of statements with the read of the fields and the table of the rows, '
+  +    ('(R484)(2)(ja)', 'THE TOOLS', 'USED: as THE TOOLS above ; each under this act`s name and committed before its run ; the kernel route`s allowance set to the print list and the list of imports'),
+  +    ('(R484)(2)(jb)', 'THE PARTS BY (2)(af)', 'USED: the read of (3)(e), each group in its order, the route check, the files differing and the send, the bank of statements with the read of the fields and the table of the rows, '
+  @@ -148,1 +148,1 @@
+  -    ('(R483)(2)(jc)', 'THE REPEATS, RESTATED ; THE TWO CALLS AFTER A SUMMARY', '%(summaries)s'),
+  +    ('(R484)(2)(jc)', 'THE REPEATS, RESTATED ; THE TWO CALLS AFTER A SUMMARY', '%(summaries)s'),
+  @@ -164,3 +164,3 @@
+  -    ('an object of [T](0) at another line', 'both printed, the file governs', 'NOT USED: the route read found none at another line (data/b873_route_read.txt)'),
+  -    ('a file differing beyond the allowance before the run', 'no run, no tag, the file named', 'NOT USED: none (data/b873_files_differ.txt)'),
+  -    ('the word not naming the tag', 'the run read, no tag', 'NOT USED: the word names v0.67 (data/b873_author_words.txt :18)'),
+  +    ('an object of [T](0) at another line', 'both printed, the file governs', 'NOT USED: the route read found none at another line (data/b874_route_read.txt)'),
+  +    ('a file differing beyond the allowance before the run', 'no run, no tag, the file named', 'NOT USED: none (data/b874_files_differ.txt)'),
+  +    ('the word not naming the tag', 'the run read, no tag', 'NOT USED: the word names v0.67 (data/b874_author_words.txt :18)'),
+  @@ -172,1 +172,1 @@
+  -    ('(i)', 'THE COUNT BY THE DEFINITIONS', 'CHECKED AND USED: hcount_iff_cfgCount by Iff.rfl, (R4) YES (data/b873_route_check.txt)'),
+  +    ('(i)', 'THE COUNT BY THE DEFINITIONS', 'CHECKED AND USED: hcount_iff_cfgCount by Iff.rfl, (R4) YES (data/b874_route_check.txt)'),
+  @@ -190,1 +190,1 @@
+  -    'THE FOUR ROWS THAT STAY NOT DECIDED, strip, reflect_mem, mult_reflect and count: each read by (6)(c) (data/b873_field_use.txt) and stated by no theorem of this act ((12)).',
+  +    'THE FOUR ROWS THAT STAY NOT DECIDED, strip, reflect_mem, mult_reflect and count: each read by (6)(c) (data/b874_field_use.txt) and stated by no theorem of this act ((12)).',
+  @@ -193,1 +193,1 @@
+  -    'THE STATEMENT OF EACH OF THOSE FOUR ROWS: with the navigator, designed from data/b873_field_use.txt, for a Lean act under its own ruling where the author chooses one ((12)).',
+  +    'THE STATEMENT OF EACH OF THOSE FOUR ROWS: with the navigator, designed from data/b874_field_use.txt, for a Lean act under its own ruling where the author chooses one ((12)).',
+  @@ -195,1 +195,1 @@
+  -    'THE PAPERS ACT that writes what b871, b872 and this act built into the papers that tell them, Invariance Barriers in Analytic Number Theory at its passage on one field combined two ways and the criterion paper at its account of the criterion over configurations among them, with the rows that cite SIDE-explicit-formula set to the newest tag: under its own ruling after the navigator`s whole read of each paper ([W48], (12)).',
+  +    'THE PAPERS ACT that writes what b871, b873 and this act built into the papers that tell them, Invariance Barriers in Analytic Number Theory at its passage on one field combined two ways and the criterion paper at its account of the criterion over configurations among them, with the rows that cite SIDE-explicit-formula set to the newest tag: under its own ruling after the navigator`s whole read of each paper ([W48], (12)).',
+  @@ -199,1 +199,1 @@
+  -    'THE ACT ROOTS of b864, b866, b867, b868, b869, b870, b871 and b872, and of this act: not made at their closes and not ordered here ((12)).',
+  +    'THE ACT ROOTS of b864, b866, b867, b868, b869, b870, b871 and b873, and of this act: not made at their closes and not ordered here ((12)).',
+  @@ -213,1 +213,1 @@
+  -    L = ['%s -- (R483)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b873_close.py scans)' % (ACT, C.utc()), '',
+  +    L = ['%s -- (R484)(2): THE FERRY SCAN AND THE IDENTIFIER SCAN OVER EVERY BANK THE ACT WRITES (%s; tools/b874_close.py scans)' % (ACT, C.utc()), '',
+  @@ -268,1 +268,1 @@
+  -    return r[-1].strip() if r else 'NOT MADE (not ordered by (R483))'
+  +    return r[-1].strip() if r else 'NOT MADE (not ordered by (R484))'
+  @@ -277,1 +277,1 @@
+  -    rows = C.jl('b873_dispatch_rows.json')
+  +    rows = C.jl('b874_dispatch_rows.json')
+  @@ -297,2 +297,2 @@
+  -    """each reading of data/b873_saves.txt: (its head line, [entries], its foot)"""
+  -    t = C.rd('b873_saves.txt') if has('b873_saves.txt') else ''
+  +    """each reading of data/b874_saves.txt: (its head line, [entries], its foot)"""
+  +    t = C.rd('b874_saves.txt') if has('b874_saves.txt') else ''
+  @@ -314,1 +314,1 @@
+  -    S = C.rd('b873_statements.txt') if has('b873_statements.txt') else ''
+  +    S = C.rd('b874_statements.txt') if has('b874_statements.txt') else ''
+  @@ -341,1 +341,1 @@
+  -    """per field of data/b873_field_use.txt: the declarations h2_sign_cfg_imp_online calls that read it in the strict reading, by kind and name"""
+  +    """per field of data/b874_field_use.txt: the declarations h2_sign_cfg_imp_online calls that read it in the strict reading, by kind and name"""
+  @@ -343,1 +343,1 @@
+  -    L = lines_of('b873_field_use.txt')
+  +    L = lines_of('b874_field_use.txt')
+  @@ -367,3 +367,3 @@
+  -    rh = foot('b873_remote_heads.txt')
+  -    ev = tagged(('b873_events.txt',), r'^ +\((\d+)\) ')
+  -    df = tagged(('b873_defects.txt',), r'^ +\(([a-z]+)\) ')
+  +    rh = foot('b874_remote_heads.txt')
+  +    ev = tagged(('b874_events.txt',), r'^ +\((\d+)\) ')
+  +    df = tagged(('b874_defects.txt',), r'^ +\(([a-z]+)\) ')
+  @@ -380,1 +380,1 @@
+  -    sch = re.search(r'\((\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ); tools/b873_close.py scans\)', (lines_of(SCANS + '.txt') or [''])[0])
+  +    sch = re.search(r'\((\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ); tools/b874_close.py scans\)', (lines_of(SCANS + '.txt') or [''])[0])
+  @@ -389,1 +389,1 @@
+  -    led = C.jl('b873_ledgerlines.json') if has('b873_ledgerlines.json') else {}
+  +    led = C.jl('b874_ledgerlines.json') if has('b874_ledgerlines.json') else {}
+  @@ -394,2 +394,2 @@
+  -    cmpt = C.rd('b873_print_comparison.txt') if has('b873_print_comparison.txt') else ''
+  -    sbt = C.rd('b873_source_build.txt') if has('b873_source_build.txt') else ''
+  +    cmpt = C.rd('b874_print_comparison.txt') if has('b874_print_comparison.txt') else ''
+  +    sbt = C.rd('b874_source_build.txt') if has('b874_source_build.txt') else ''
+  @@ -398,2 +398,2 @@
+  -    ro = re.findall(LL.RX_ROUTE, C.rd('b873_route_check.txt')) if has('b873_route_check.txt') else []
+  -    dt = re.findall(LL.RX_DROPS, C.rd('b873_drops_table.txt')) if has('b873_drops_table.txt') else []
+  +    ro = re.findall(LL.RX_ROUTE, C.rd('b874_route_check.txt')) if has('b874_route_check.txt') else []
+  +    dt = re.findall(LL.RX_DROPS, C.rd('b874_drops_table.txt')) if has('b874_drops_table.txt') else []
+  @@ -402,1 +402,1 @@
+  -    caps_pp = [f for f in os.listdir(D) if f.startswith('b873_PLACE-papers_') and f.endswith('_push_out.txt')]
+  +    caps_pp = [f for f in os.listdir(D) if f.startswith('b874_PLACE-papers_') and f.endswith('_push_out.txt')]
+  @@ -410,3 +410,3 @@
+  -    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R483)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b873_close.py closing)' % (ACT, now), '',
+  -         '### The ruling (R483), delivered as one file, 100,217 bytes, sha256 bbc9e7583ec73b4e (data/b873_ferry.txt ; its texts data/b873_texts.txt).',
+  -         '### The opening row relay %s at %s ; the ceiling %.0f h ((3)(a), data/b873_price.txt), ending %s before the root`s wait ;'
+  +    G = ['%s -- THE CLOSING PAGE, A RECORD CLOSE ((R484)(2), (R390)(2)), THE ONE CLOSING PAGE OF THE ACT (%s ; tools/b874_close.py closing)' % (ACT, now), '',
+  +         '### The ruling (R484), delivered as one file, 100,217 bytes, sha256 bbc9e7583ec73b4e (data/b874_ferry.txt ; its texts data/b874_texts.txt).',
+  +         '### The opening row relay %s at %s ; the ceiling %.0f h ((3)(a), data/b874_price.txt), ending %s before the root`s wait ;'
+  @@ -423,1 +423,1 @@
+  -         '  THE LEFTOVERS OF b872 ((1)): TAKEN: its last push capture, the scan appends of its closing commits and its table reader`s yield data/b872_table.txt, never staged at its close, '
+  +         '  THE LEFTOVERS OF b873 ((1)): TAKEN: its last push capture, the scan appends of its closing commits and its table reader`s yield data/b873_table.txt, never staged at its close, '
+  @@ -425,2 +425,2 @@
+  -         '  THE CORRIGENDUM ((1)): ' + foot('b873_corrigendum.txt')[:300],
+  -         '    the lines (oq) to (ou) entered in this act`s corrigendum bank (data/b873_corrigendum.txt), in no ledger of the papers, open to the author`s strike',
+  +         '  THE CORRIGENDUM ((1)): ' + foot('b874_corrigendum.txt')[:300],
+  +         '    the lines (oq) to (ou) entered in this act`s corrigendum bank (data/b874_corrigendum.txt), in no ledger of the papers, open to the author`s strike',
+  @@ -429,1 +429,1 @@
+  -    G += ['  THE READ OF (3)(e) (data/b873_saves.txt, its first reading): %s' % (SR[0][2] if SR else 'NOT YET WRITTEN'),
+  +    G += ['  THE READ OF (3)(e) (data/b874_saves.txt, its first reading): %s' % (SR[0][2] if SR else 'NOT YET WRITTEN'),
+  @@ -432,2 +432,2 @@
+  -          '  THE LIST OF NEW FILES OF (3)(g) (data/b873_new_files.txt): ' + foot('b873_new_files.txt'),
+  -          '  THE ROUTE READ OF (3)(h) (data/b873_route_read.txt): ' + foot('b873_route_read.txt') + ' ; no object of [T](0) at another line or reading otherwise',
+  +          '  THE LIST OF NEW FILES OF (3)(g) (data/b874_new_files.txt): ' + foot('b874_new_files.txt'),
+  +          '  THE ROUTE READ OF (3)(h) (data/b874_route_read.txt): ' + foot('b874_route_read.txt') + ' ; no object of [T](0) at another line or reading otherwise',
+  @@ -453,1 +453,1 @@
+  -            n, s['item'], ('data/b873_ferry.txt :%s' % (s.get('licence') or {}).get('line')) if isinstance(s.get('licence'), dict) else s.get('licence'), s['at'], s.get('at_ref'),
+  +            n, s['item'], ('data/b874_ferry.txt :%s' % (s.get('licence') or {}).get('line')) if isinstance(s.get('licence'), dict) else s.get('licence'), s['at'], s.get('at_ref'),
+  @@ -460,4 +460,4 @@
+  -    G += ['  THE ROUTE CHECK OF (5)(a) (data/b873_route_check.txt): ' + foot('b873_route_check.txt'),
+  -          '  THE FILES DIFFERING OF (5)(b) (data/b873_files_differ.txt): ' + ' | '.join(l[3:].strip() for l in lines_of('b873_files_differ.txt') if l.startswith(('## THE COUNT', '## THE VERDICT')))]
+  -    G += ['  THE RUN OF (5)(c) (data/b873_source_build.txt): ' + (('; '.join(so[0])) if so else 'NOT YET WRITTEN')]
+  -    G += ['    ' + l for l in lines_of('b873_source_build.txt') if l.startswith(('## THE VERDICT', '## THE LINE', '## THE RESTARTS', '## THE PARTS'))]
+  +    G += ['  THE ROUTE CHECK OF (5)(a) (data/b874_route_check.txt): ' + foot('b874_route_check.txt'),
+  +          '  THE FILES DIFFERING OF (5)(b) (data/b874_files_differ.txt): ' + ' | '.join(l[3:].strip() for l in lines_of('b874_files_differ.txt') if l.startswith(('## THE COUNT', '## THE VERDICT')))]
+  +    G += ['  THE RUN OF (5)(c) (data/b874_source_build.txt): ' + (('; '.join(so[0])) if so else 'NOT YET WRITTEN')]
+  +    G += ['    ' + l for l in lines_of('b874_source_build.txt') if l.startswith(('## THE VERDICT', '## THE LINE', '## THE RESTARTS', '## THE PARTS'))]
+  @@ -467,1 +467,1 @@
+  -    G += ['  THE PRINTS BY NAME AND THE COMPARISON OF (5)(e) (data/b873_print_comparison.txt, beside b872`s run %d): %s' % (REF_RUN, foot('b873_print_comparison.txt'))]
+  +    G += ['  THE PRINTS BY NAME AND THE COMPARISON OF (5)(e) (data/b874_print_comparison.txt, beside b873`s run %d): %s' % (REF_RUN, foot('b874_print_comparison.txt'))]
+  @@ -474,3 +474,3 @@
+  -    G += ['  THE BANK OF STATEMENTS OF (6)(a) (data/b873_statements.txt): ' + foot('b873_statements.txt'),
+  -          '    with the tag, data/b873_statements_tagged.txt: ' + foot('b873_statements_tagged.txt'),
+  -          '  THE READ OF THE FIELDS OF (6)(c) (data/b873_field_use.txt): ' + foot('b873_field_use.txt')]
+  +    G += ['  THE BANK OF STATEMENTS OF (6)(a) (data/b874_statements.txt): ' + foot('b874_statements.txt'),
+  +          '    with the tag, data/b874_statements_tagged.txt: ' + foot('b874_statements_tagged.txt'),
+  +          '  THE READ OF THE FIELDS OF (6)(c) (data/b874_field_use.txt): ' + foot('b874_field_use.txt')]
+  @@ -482,2 +482,2 @@
+  -    G += ['  THE TABLE OF THE ROWS OF (6)(d) (data/b873_drops_table.txt): ' + foot('b873_drops_table.txt'),
+  -          '  THE READ OF (6)(b) (data/b873_saves.txt, its last reading): %s' % (SR[-1][2] if len(SR) >= 2 else 'NOT YET WRITTEN')]
+  +    G += ['  THE TABLE OF THE ROWS OF (6)(d) (data/b874_drops_table.txt): ' + foot('b874_drops_table.txt'),
+  +          '  THE READ OF (6)(b) (data/b874_saves.txt, its last reading): %s' % (SR[-1][2] if len(SR) >= 2 else 'NOT YET WRITTEN')]
+  @@ -494,3 +494,3 @@
+  -          '  THE TABLE OF (17) (data/b873_deposited_beside_inside.txt): %s' % (
+  -              ('DRAWN: ' + foot('b873_table.txt')) if has('b873_deposited_beside_inside.txt') else ('NOT DRAWN: no tag cut, b872`s table stands' if not tag_cut else 'NOT YET DRAWN')),
+  -          '    ' + ((foot('b873_deposited_beside_inside.txt')) if has('b873_deposited_beside_inside.txt') else '-'),
+  +          '  THE TABLE OF (17) (data/b874_deposited_beside_inside.txt): %s' % (
+  +              ('DRAWN: ' + foot('b874_table.txt')) if has('b874_deposited_beside_inside.txt') else ('NOT DRAWN: no tag cut, b873`s table stands' if not tag_cut else 'NOT YET DRAWN')),
+  +          '    ' + ((foot('b874_deposited_beside_inside.txt')) if has('b874_deposited_beside_inside.txt') else '-'),
+  @@ -499,1 +499,1 @@
+  -          '  THE LEDGER LINES OF (9): ' + foot('b873_ledgerlines.txt'),
+  +          '  THE LEDGER LINES OF (9): ' + foot('b874_ledgerlines.txt'),
+  @@ -504,1 +504,1 @@
+  -          '  THE ENTRIES OF [W] ([W1], [W3], [W5], [W6], [W44], [W48], [W54], [W56], [W60], [W61]): BANKED at data/b873_author_words.txt by tools/standing/append.py at 16:01:10Z, before any '
+  +          '  THE ENTRIES OF [W] ([W1], [W3], [W5], [W6], [W44], [W48], [W54], [W56], [W60], [W61]): BANKED at data/b874_author_words.txt by tools/standing/append.py at 16:01:10Z, before any '
+  @@ -510,1 +510,1 @@
+  -    G += ['  THE LIST OF (3)(d): data/b873_writes_after_lock.txt, banked at step zero ; at a record close it runs from the opening row',
+  +    G += ['  THE LIST OF (3)(d): data/b874_writes_after_lock.txt, banked at step zero ; at a record close it runs from the opening row',
+  @@ -515,1 +515,1 @@
+  -    sm = [re.search(r'\((\d+)\) THE SUMMARY at :(\d+) \((\S+)\): THE SEAT`?\'?S \[(CLOSE|CLAIM)', l) for l in lines_of('b873_events.txt')]
+  +    sm = [re.search(r'\((\d+)\) THE SUMMARY at :(\d+) \((\S+)\): THE SEAT`?\'?S \[(CLOSE|CLAIM)', l) for l in lines_of('b874_events.txt')]
+  @@ -541,2 +541,2 @@
+  -          '  events %d (data/b873_events.txt) ; defects %d (data/b873_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'none'),
+  -          '  the hook`s own bank: %s, its rows %d' % (HOOK_BANK, len([l for l in lines_of('b873_hook_refusals.txt') if l.strip()])), '',
+  +          '  events %d (data/b874_events.txt) ; defects %d (data/b874_defects.txt), lettered %s' % (len(ev), len(df), ', '.join(df) or 'none'),
+  +          '  the hook`s own bank: %s, its rows %d' % (HOOK_BANK, len([l for l in lines_of('b874_hook_refusals.txt') if l.strip()])), '',
+  @@ -560,1 +560,1 @@
+  -          '  (N6) %s -- %s' % ('HOLDS' if R[8] == 'YES' else 'DOES NOT HOLD', foot('b873_route_check.txt')),
+  +          '  (N6) %s -- %s' % ('HOLDS' if R[8] == 'YES' else 'DOES NOT HOLD', foot('b874_route_check.txt')),
+  @@ -562,2 +562,2 @@
+  -          '  (N8) %s -- %s' % ('HOLDS' if 'NO FILE DIFFERS' in ''.join(lines_of('b873_files_differ.txt')) else 'DOES NOT HOLD',
+  -                               ' | '.join(l[3:].strip() for l in lines_of('b873_files_differ.txt') if l.startswith('## THE COUNT'))[:200]),
+  +          '  (N8) %s -- %s' % ('HOLDS' if 'NO FILE DIFFERS' in ''.join(lines_of('b874_files_differ.txt')) else 'DOES NOT HOLD',
+  +                               ' | '.join(l[3:].strip() for l in lines_of('b874_files_differ.txt') if l.startswith('## THE COUNT'))[:200]),
+  @@ -566,1 +566,1 @@
+  -              (run or {}).get('run'), (run or {}).get('verdict'), len(runf['restarts']) if runf else '-', '%.1f' % bmin if bmin is not None else '-', foot('b873_print_comparison.txt')[:200]),
+  +              (run or {}).get('run'), (run or {}).get('verdict'), len(runf['restarts']) if runf else '-', '%.1f' % bmin if bmin is not None else '-', foot('b874_print_comparison.txt')[:200]),
+  @@ -572,1 +572,1 @@
+  -          '  (N12) %s -- in the strict reading of data/b873_field_use.txt, reflect_mem read by a projection in %d declaration(s) h2_sign_cfg_imp_online calls (%s) ; mult_reflect by a projection in %d (%s), '
+  +          '  (N12) %s -- in the strict reading of data/b874_field_use.txt, reflect_mem read by a projection in %d declaration(s) h2_sign_cfg_imp_online calls (%s) ; mult_reflect by a projection in %d (%s), '
+  @@ -575,1 +575,1 @@
+  -          '  THE TWO CALLS AFTER A SUMMARY: no expectation registered ((R483) ferry) ; each boundary read at (2)(jc) above',
+  +          '  THE TWO CALLS AFTER A SUMMARY: no expectation registered ((R484) ferry) ; each boundary read at (2)(jc) above',
+  @@ -585,2 +585,2 @@
+  -                    'No tag was cut: SIDE-explicit-formula stands at v0.66 as its newest tag, three past the tag deposited, v0.63 ; b872`s table stands.'),
+  -          '  WHAT THE AUTHOR THEN HAS: the table of the twelve hypotheses of the criterion over configurations with the word each row now carries (%s, data/b873_drops_table.txt) ; '
+  +                    'No tag was cut: SIDE-explicit-formula stands at v0.66 as its newest tag, three past the tag deposited, v0.63 ; b873`s table stands.'),
+  +          '  WHAT THE AUTHOR THEN HAS: the table of the twelve hypotheses of the criterion over configurations with the word each row now carries (%s, data/b874_drops_table.txt) ; '
+  @@ -589,2 +589,2 @@
+  -          'finite_window NOT BEGUN ; for each of the four rows that stay not decided, where the converse uses its field (data/b873_field_use.txt) ; %s ; the bank from which a papers '
+  -          'act can cite each statement (data/b873_statements.txt%s) ; the row of the BIBLIOGRAPHY for the database`s pages ; the records at Zenodo standing at the deposited tag, a record '
+  +          'finite_window NOT BEGUN ; for each of the four rows that stay not decided, where the converse uses its field (data/b874_field_use.txt) ; %s ; the bank from which a papers '
+  +          'act can cite each statement (data/b874_statements.txt%s) ; the row of the BIBLIOGRAPHY for the database`s pages ; the records at Zenodo standing at the deposited tag, a record '
+  @@ -593,2 +593,2 @@
+  -              ', data/b873_statements_tagged.txt' if has('b873_statements_tagged.txt') else '',
+  -              ('the table`s count, ' + foot('b873_deposited_beside_inside.txt')[:160]) if has('b873_deposited_beside_inside.txt') else 'no table of what is deposited drawn'),
+  +              ', data/b874_statements_tagged.txt' if has('b874_statements_tagged.txt') else '',
+  +              ('the table`s count, ' + foot('b874_deposited_beside_inside.txt')[:160]) if has('b874_deposited_beside_inside.txt') else 'no table of what is deposited drawn'),
+  @@ -596,1 +596,1 @@
+  -          '### ### **b873 CLOSED AS A RECORD CLOSE: THE OUTCOME (7)(%s) ; GROUPS BUILT %d OF 4 ; DISPATCHES %d OF 14 ; THE TAG %s %s ; MAIN AT %s ; '
+  +          '### ### **b874 CLOSED AS A RECORD CLOSE: THE OUTCOME (7)(%s) ; GROUPS BUILT %d OF 4 ; DISPATCHES %d OF 14 ; THE TAG %s %s ; MAIN AT %s ; '
+
+### ### **CARRIED tools/b874_close.py ; LINES 621 ; CHANGED BY THE SUBSTITUTION 118 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

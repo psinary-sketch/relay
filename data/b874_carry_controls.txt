@@ -1,0 +1,175 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_controls.py -> tools/b874_controls.py (2027-01-01T23:16:22Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 893 lines, 57 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_controls.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 0)
+  :75 MOVED b873 events (11) (the source line cited b872 events (11))
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_controls.py
+  +++ tools/b874_controls.py
+  @@ -2,3 +2,3 @@
+  -"""tools/b873_controls.py -- (R483)(4)(e), (5)(b), (5)(e), [T](3): THE DISPATCHES OF b873 IN SIDE-explicit-formula ALONE, AND THEIR READ.
+  -Carried from b872's dispatch tool by (R483)(2)(ix) (scratch fcarry871.py, data/b873_carry_controls.txt), then set at b873 step zero to
+  -this act's six items of (R483)(3)(e), (4) and (5)(c), each with the line of its clause in the committed ferry data/b873_ferry.txt, the
+  +"""tools/b874_controls.py -- (R484)(4)(e), (5)(b), (5)(e), [T](3): THE DISPATCHES OF b874 IN SIDE-explicit-formula ALONE, AND THEIR READ.
+  +Carried from b873's dispatch tool by (R484)(2)(ix) (scratch fcarry871.py, data/b874_carry_controls.txt), then set at b874 step zero to
+  +this act's six items of (R484)(3)(e), (4) and (5)(c), each with the line of its clause in the committed ferry data/b874_ferry.txt, the
+  @@ -6,3 +6,3 @@
+  -on the groups (twelve), the hours of (R483)(3)(c) from the opening row 65dbd033 (16:02:45Z), and the act's names read against the
+  -kernel's base (data/b873_kernel_bases.json). Any other pairing of an item with its restore, its save or its branch is refused before
+  -anything is sent. No kernel beyond SIDE-explicit-formula ((R483)(15)).
+  +on the groups (twelve), the hours of (R484)(3)(c) from the opening row 65dbd033 (16:02:45Z), and the act's names read against the
+  +kernel's base (data/b874_kernel_bases.json). Any other pairing of an item with its restore, its save or its branch is refused before
+  +anything is sent. No kernel beyond SIDE-explicit-formula ((R484)(15)).
+  @@ -10,1 +10,1 @@
+  -THE ITEMS, each with its clause's line in data/b873_ferry.txt (the licence: the earliest relay commit whose bank carries it,
+  +THE ITEMS, each with its clause's line in data/b874_ferry.txt (the licence: the earliest relay commit whose bank carries it,
+  @@ -19,1 +19,1 @@
+  -THE HOUR ((R483)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
+  +THE HOUR ((R484)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
+  @@ -24,1 +24,1 @@
+  -  control [--bank]                                    the tool's planted controls, printed (data/b873_controls_control.txt with --bank)
+  +  control [--bank]                                    the tool's planted controls, printed (data/b874_controls_control.txt with --bank)
+  @@ -27,1 +27,1 @@
+  -                                                      data/b873_targets_ef_<sha8>.json for --targets-json
+  +                                                      data/b874_targets_ef_<sha8>.json for --targets-json
+  @@ -29,2 +29,2 @@
+  -                                                      the dispatch's row before the send, written to data/b873_dispatch_pre.json,
+  -                                                      committed before the send ((R483)(2)(eh); carried from tools/b793_controls.py)
+  +                                                      the dispatch's row before the send, written to data/b874_dispatch_pre.json,
+  +                                                      committed before the send ((R484)(2)(eh); carried from tools/b793_controls.py)
+  @@ -56,1 +56,1 @@
+  -import b873_worklist as K        # noqa: E402
+  +import b874_worklist as K        # noqa: E402
+  @@ -62,5 +62,5 @@
+  -ACT = 'b873'
+  -ROWS = os.path.join(D, 'b873_dispatch_rows.json')
+  -CONTROL_BANK = os.path.join(D, 'b873_controls_control.txt')
+  -PRE = os.path.join(D, 'b873_dispatch_pre.json')   # ### (R483)(2)(eh): the rows before the send, carried from tools/b793_controls.py
+  -RUNS = 'D:/b873-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
+  +ACT = 'b874'
+  +ROWS = os.path.join(D, 'b874_dispatch_rows.json')
+  +CONTROL_BANK = os.path.join(D, 'b874_controls_control.txt')
+  +PRE = os.path.join(D, 'b874_dispatch_pre.json')   # ### (R484)(2)(eh): the rows before the send, carried from tools/b793_controls.py
+  +RUNS = 'D:/b874-runs'      # ### the artifacts' folder on the data volume, outside every repository; one new empty folder a run
+  @@ -74,4 +74,4 @@
+  -OPENING = '2027-01-01T16:02:45Z'       # ### the opening row, relay 65dbd033 (step 1), set at b873 step zero ((R483)(2)(ja))
+  -SOURCE_BY = '2027-01-01T20:02:45Z'     # ### (R483)(3)(c): the run from source of (5)(c) begun by hour 4 (or the price table's hour where sooner); moved only by a wait set apart of (3)(a), where an opening run is sent, in a commit of its own (b872 events (11), (18))
+  -CLOSE_BY = '2027-01-02T01:02:45Z'      # ### (R483)(3)(a), (c): the ceiling's hour, 9 hours from the opening row; moved only by a wait set apart, and by no other figure
+  -BR = 'push-b873-line'                  # ### (R483)(4): the act's branch, cut from main's head 244b880b, the commit of v0.66, in the form of the branches before it
+  +OPENING = '2027-01-01T16:02:45Z'       # ### the opening row, relay 65dbd033 (step 1), set at b874 step zero ((R484)(2)(ja))
+  +SOURCE_BY = '2027-01-01T20:02:45Z'     # ### (R484)(3)(c): the run from source of (5)(c) begun by hour 4 (or the price table's hour where sooner); moved only by a wait set apart of (3)(a), where an opening run is sent, in a commit of its own (b873 events (11), (18))
+  +CLOSE_BY = '2027-01-02T01:02:45Z'      # ### (R484)(3)(a), (c): the ceiling's hour, 9 hours from the opening row; moved only by a wait set apart, and by no other figure
+  +BR = 'push-b874-line'                  # ### (R484)(4): the act's branch, cut from main's head 244b880b, the commit of v0.66, in the form of the branches before it
+  @@ -81,1 +81,1 @@
+  -FERRY = 'data/b873_ferry.txt'
+  +FERRY = 'data/b874_ferry.txt'
+  @@ -94,1 +94,1 @@
+  -PAIR = {}   # ### b873: no item is paired with a dispatch before it; each group's dispatch restores the save under main
+  +PAIR = {}   # ### b874: no item is paired with a dispatch before it; each group's dispatch restores the save under main
+  @@ -145,1 +145,1 @@
+  -    why = _b873_refusal(item, rows, save, branch, sha, target)
+  +    why = _b874_refusal(item, rows, save, branch, sha, target)
+  @@ -151,1 +151,1 @@
+  -        return 'an item (R483) does not order: %r (%s)' % (item, ' | '.join(sorted(ITEMS)))
+  +        return 'an item (R484) does not order: %r (%s)' % (item, ' | '.join(sorted(ITEMS)))
+  @@ -161,1 +161,1 @@
+  -        return 'the restore %r for the item %s, whose restore is %s ((R483)(4)(ii))' % (restore, bad[0], ITEM_RESTORE[bad[0]])
+  +        return 'the restore %r for the item %s, whose restore is %s ((R484)(4)(ii))' % (restore, bad[0], ITEM_RESTORE[bad[0]])
+  @@ -164,1 +164,1 @@
+  -            return 'the item %s sent %d time(s) already, its cap ((R483)(4)(ii))' % (p, ITEM_CAP[p])
+  +            return 'the item %s sent %d time(s) already, its cap ((R484)(4)(ii))' % (p, ITEM_CAP[p])
+  @@ -171,1 +171,1 @@
+  -        return 'dispatch %d past the act`s %d ((R483)(3))' % (n, K.MAX_DISPATCHES)
+  +        return 'dispatch %d past the act`s %d ((R484)(3))' % (n, K.MAX_DISPATCHES)
+  @@ -185,1 +185,1 @@
+  -        return 'the first dispatch of %s at %s, past the hour %s by which that part is begun ((R483)(3)(c))' % ('+'.join(late), now, LAST_BEGUN[late[0]])
+  +        return 'the first dispatch of %s at %s, past the hour %s by which that part is begun ((R484)(3)(c))' % ('+'.join(late), now, LAST_BEGUN[late[0]])
+  @@ -189,2 +189,2 @@
+  -def _b873_refusal(item, rows, save, branch, sha, target):
+  -    """b873 component 1: the save, the branch and the pairing of each part, or None. Pure."""
+  +def _b874_refusal(item, rows, save, branch, sha, target):
+  +    """b874 component 1: the save, the branch and the pairing of each part, or None. Pure."""
+  @@ -193,1 +193,1 @@
+  -        return 'the input save %r: on or off is sent with every dispatch of b873 ((R483)(4))' % (save,)
+  +        return 'the input save %r: on or off is sent with every dispatch of b874 ((R484)(4))' % (save,)
+  @@ -196,1 +196,1 @@
+  -        return 'the save %r for the item %s, whose save is %s ((R483)(4)(e), (5))' % (save, bad[0], ITEM_SAVE[bad[0]])
+  +        return 'the save %r for the item %s, whose save is %s ((R484)(4)(e), (5))' % (save, bad[0], ITEM_SAVE[bad[0]])
+  @@ -199,1 +199,1 @@
+  -        return 'the branch %r for the item %s, which is sent at %s ((R483)(4)(e), (5))' % (branch, bad[0], ITEM_AT[bad[0]])
+  +        return 'the branch %r for the item %s, which is sent at %s ((R484)(4)(e), (5))' % (branch, bad[0], ITEM_AT[bad[0]])
+  @@ -206,1 +206,1 @@
+  -        return 'the run of (5)(c) with no group dispatched after the opening run ((R483)(3)(e), (5))'
+  +        return 'the run of (5)(c) with no group dispatched after the opening run ((R484)(3)(e), (5))'
+  @@ -212,1 +212,1 @@
+  -                return 'the item %s with no %s before it unpaired (%d sent, %d of %s) ((R483)(4)(e), (5)(e))' % (p, PAIR[p], len(done), len(prev), PAIR[p])
+  +                return 'the item %s with no %s before it unpaired (%d sent, %d of %s) ((R484)(4)(e), (5)(e))' % (p, PAIR[p], len(done), len(prev), PAIR[p])
+  @@ -214,1 +214,1 @@
+  -                return 'the item %s at %s, its %s at %s: the same ref ((R483)(4)(e), (5)(e))' % (p, str(sha)[:8], PAIR[p], str(prev[-1].get('sha'))[:8])
+  +                return 'the item %s at %s, its %s at %s: the same ref ((R484)(4)(e), (5)(e))' % (p, str(sha)[:8], PAIR[p], str(prev[-1].get('sha'))[:8])
+  @@ -216,1 +216,1 @@
+  -                return 'the item %s with targets other than its %s`s: the same target ((R483)(4)(e), (5)(e))' % (p, PAIR[p])
+  +                return 'the item %s with targets other than its %s`s: the same target ((R484)(4)(e), (5)(e))' % (p, PAIR[p])
+  @@ -242,1 +242,1 @@
+  -    if not os.path.basename(p).startswith('b873_targets_') or not os.path.exists(p):
+  +    if not os.path.basename(p).startswith('b874_targets_') or not os.path.exists(p):
+  @@ -262,1 +262,1 @@
+  -    base = os.path.join(d, 'b873_targets_%s_%s' % (k.lower(), full[:8]))
+  +    base = os.path.join(d, 'b874_targets_%s_%s' % (k.lower(), full[:8]))
+  @@ -319,1 +319,1 @@
+  -    why = pre_refusal(ph, k, n, item, full, branch, target, restore, save) or (None if same else 'the row before the send not committed: the working data/b873_dispatch_pre.json differs from HEAD`s ((R483)(2)(eh))')
+  +    why = pre_refusal(ph, k, n, item, full, branch, target, restore, save) or (None if same else 'the row before the send not committed: the working data/b874_dispatch_pre.json differs from HEAD`s ((R484)(2)(eh))')
+  @@ -371,1 +371,1 @@
+  -LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b873_controls.py before the send'
+  +LIBS_READ = 'the modules against the tree at the commit and the libraries against its lakefile.lean, by tools/b874_controls.py before the send'
+  @@ -425,1 +425,1 @@
+  -# ================================================================================ (R483)(2)(eh): the row before the send
+  +# ================================================================================ (R484)(2)(eh): the row before the send
+  @@ -431,1 +431,1 @@
+  -        return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R483)(2)(eh))' % (n, len(e))
+  +        return 'no row before the send for dispatch %s committed at the relay`s HEAD (%d rows of that number) ((R484)(2)(eh))' % (n, len(e))
+  @@ -436,1 +436,1 @@
+  -            return 'the row before the send for dispatch %s names %s %r, the send %r ((R483)(2)(eh))' % (n, key, str(e.get(key))[:60], str(want)[:60])
+  +            return 'the row before the send for dispatch %s names %s %r, the send %r ((R484)(2)(eh))' % (n, key, str(e.get(key))[:60], str(want)[:60])
+  @@ -446,1 +446,1 @@
+  -    r = subprocess.run(['git', '-C', RELAY, 'show', 'HEAD:data/b873_dispatch_pre.json'], capture_output=True)
+  +    r = subprocess.run(['git', '-C', RELAY, 'show', 'HEAD:data/b874_dispatch_pre.json'], capture_output=True)
+  @@ -475,1 +475,1 @@
+  -    print('  the row before the send, dispatch %s, %s in %s at %s on %s, %d modules, at %s -- written to data/b873_dispatch_pre.json; commit it before the send' % (
+  +    print('  the row before the send, dispatch %s, %s in %s at %s on %s, %d modules, at %s -- written to data/b874_dispatch_pre.json; commit it before the send' % (
+  @@ -573,1 +573,1 @@
+  -    """b873, [T](1)(vi): out/print_selftest.txt read: AS WANTED where its three names read TAKEN, AS WANTED, its five lines REFUSED, AS
+  +    """b874, [T](1)(vi): out/print_selftest.txt read: AS WANTED where its three names read TAKEN, AS WANTED, its five lines REFUSED, AS
+  @@ -617,1 +617,1 @@
+  -    # ### (R483)(2)(eh): b810's reader of a run from source carried (tools/b810_controls.py :600-:611): the stops, the restarts, the line
+  +    # ### (R484)(2)(eh): b810's reader of a run from source carried (tools/b810_controls.py :600-:611): the stops, the restarts, the line
+  @@ -633,1 +633,1 @@
+  -    # ### b873 component 1: the save input's line of the record, and the print step's self-test of [T](1)(vi)
+  +    # ### b874 component 1: the save input's line of the record, and the print step's self-test of [T](1)(vi)
+  @@ -717,1 +717,1 @@
+  -    early, late = '2027-01-01T17:00:00Z', '2027-01-01T20:37:00Z'   # ### before hour 4, and past it with the close not yet due (set at b873 step zero from the opening row 16:02:45Z; moved with SOURCE_BY by a wait set apart)
+  +    early, late = '2027-01-01T17:00:00Z', '2027-01-01T20:37:00Z'   # ### before hour 4, and past it with the close not yet due (set at b874 step zero from the opening row 16:02:45Z; moved with SOURCE_BY by a wait set apart)
+  @@ -749,1 +749,1 @@
+  -                    ('an item of b872 not ordered here', rep(a1='trial_source')),
+  +                    ('an item of b873 not ordered here', rep(a1='trial_source')),
+  @@ -846,1 +846,1 @@
+  -        'b873_targets_ef_ffffffff.json', 'b873_targets_ef_ffffffff_2.json', 'b873_targets_ef_ffffffff_3.json'], names)
+  +        'b874_targets_ef_ffffffff.json', 'b874_targets_ef_ffffffff_2.json', 'b874_targets_ef_ffffffff_3.json'], names)
+  @@ -852,1 +852,1 @@
+  -    L = ['## THE CONTROLS OF tools/b873_controls.py (%s)' % _now()]
+  +    L = ['## THE CONTROLS OF tools/b874_controls.py (%s)' % _now()]
+  @@ -859,1 +859,1 @@
+  -            'b873 -- THE CONTROLS OF tools/b873_controls.py, appended by its control --bank' + NL + NL)
+  +            'b874 -- THE CONTROLS OF tools/b874_controls.py, appended by its control --bank' + NL + NL)
+  @@ -863,1 +863,1 @@
+  -        print('appended to data/b873_controls_control.txt')
+  +        print('appended to data/b874_controls_control.txt')
+
+### ### **CARRIED tools/b874_controls.py ; LINES 893 ; CHANGED BY THE SUBSTITUTION 57 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

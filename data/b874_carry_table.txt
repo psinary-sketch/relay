@@ -1,0 +1,47 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_table.py -> tools/b874_table.py (2027-01-01T23:37:13Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 241 lines, 11 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_table.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_table.py
+  +++ tools/b874_table.py
+  @@ -2,1 +2,1 @@
+  -"""tools/b873_table.py -- b873, (R483)(17): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  +"""tools/b874_table.py -- b874, (R484)(17): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, MADE A TRACKED TOOL.
+  @@ -14,2 +14,2 @@
+  -beside a table named by --beside (default data/b872_deposited_beside_inside.txt, set at b873 by (R483)(17)), row by row, EQUAL or DIFFERS with each row that differs,
+  -its foot in the form tools/b873_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  +beside a table named by --beside (default data/b873_deposited_beside_inside.txt, set at b874 by (R484)(17)), row by row, EQUAL or DIFFERS with each row that differs,
+  +its foot in the form tools/b874_ledgerlines.py fixes (FOOT_TABLE). THE COMPARISON reads each row's block (its head, DEPOSITED, STANDS
+  @@ -19,2 +19,2 @@
+  -  python -X utf8 -u tools/b873_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  -  python -X utf8 -u tools/b873_table.py dry      the table printed, nothing written
+  +  python -X utf8 -u tools/b874_table.py run [--beside data/<act>_deposited_beside_inside.txt]
+  +  python -X utf8 -u tools/b874_table.py dry      the table printed, nothing written
+  @@ -42,1 +42,1 @@
+  -import b873_ledgerlines as LL   # noqa: E402
+  +import b874_ledgerlines as LL   # noqa: E402
+  @@ -82,1 +82,1 @@
+  -    P('%s -- (R483)(17): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b873_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  +    P('%s -- (R484)(17): THE TABLE OF WHAT IS DEPOSITED BESIDE WHAT STANDS SINCE, ONE ROW A RECORD OF data/b860_deposited.txt IN ITS ORDER (tools/b874_table.py, %s)' % (ACT, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+  @@ -148,1 +148,1 @@
+  -                    # ### b873 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
+  +                    # ### b874 mend after its dry of 19:58:58Z: an entry removes its predecessor from the tree, so the editions between are
+  @@ -202,1 +202,1 @@
+  -    beside = argv[argv.index('--beside') + 1] if '--beside' in argv else 'data/b872_deposited_beside_inside.txt'   # ### b873: (R483)(17), b872's table
+  +    beside = argv[argv.index('--beside') + 1] if '--beside' in argv else 'data/b873_deposited_beside_inside.txt'   # ### b874: (R484)(17), b873's table
+  @@ -210,1 +210,1 @@
+  -        # ### b873 mend (20:08Z): the run of 20:06:32Z wrote the table and stopped at the comparison (FOOT_TABLE absent from the ledger-lines
+  +        # ### b874 mend (20:08Z): the run of 20:06:32Z wrote the table and stopped at the comparison (FOOT_TABLE absent from the ledger-lines
+  @@ -225,1 +225,1 @@
+  -    L = ['%s -- (R483)(17): THE TABLE READER`S YIELD BESIDE %s (tools/b873_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+  +    L = ['%s -- (R484)(17): THE TABLE READER`S YIELD BESIDE %s (tools/b874_table.py run, %s)' % (ACT, beside, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
+
+### ### **CARRIED tools/b874_table.py ; LINES 241 ; CHANGED BY THE SUBSTITUTION 11 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

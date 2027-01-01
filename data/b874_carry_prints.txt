@@ -1,0 +1,117 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_prints.py -> tools/b874_prints.py (2027-01-01T23:32:04Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 332 lines, 36 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_prints.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_prints.py
+  +++ tools/b874_prints.py
+  @@ -2,1 +2,1 @@
+  -"""b873_prints.py -- SET AT b873 STEP ZERO ((R483)(2)(ix), (4)(e), (5)(b), (15), [T](5)(vii)), in b832's form: THE CONTROL THAT
+  +"""b874_prints.py -- SET AT b874 STEP ZERO ((R484)(2)(ix), (4)(e), (5)(b), (15), [T](5)(vii)), in b832's form: THE CONTROL THAT
+  @@ -5,2 +5,2 @@
+  -NEW_LEAN_FILES) added; the workflow file equal to main's (244b880b); its base v0.66 at 244b880b, b872's four files standing there and a
+  -difference of any caught ((R483)(2)(ja), set again before its first run; the earlier words below name v0.65 as b872 left them). (2)(ix): "The prints tool's planted
+  +NEW_LEAN_FILES) added; the workflow file equal to main's (244b880b); its base v0.66 at 244b880b, b873's four files standing there and a
+  +difference of any caught ((R484)(2)(ja), set again before its first run; the earlier words below name v0.65 as b873 left them). (2)(ix): "The prints tool's planted
+  @@ -9,2 +9,2 @@
+  -file the same at both, and its planted controls read a change at one line, a line added and the five lines b872 set each caught. `differ`
+  -at the commit to be tagged prints the list of (5)(b) before the run; a file beyond the allowance: no run and no tag. b872's allowance (the
+  +file the same at both, and its planted controls read a change at one line, a line added and the five lines b873 set each caught. `differ`
+  +at the commit to be tagged prints the list of (5)(b) before the run; a file beyond the allowance: no run and no tag. b873's allowance (the
+  @@ -13,1 +13,1 @@
+  -b873_prints.py -- (R483)(4)(i), (2)(eh), (14) (b832's head below kept as it carried it: (R442)(5), (2)(eb), (4), (14)): THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG, STANDING WHOLE, ITS
+  +b874_prints.py -- (R484)(4)(i), (2)(eh), (14) (b832's head below kept as it carried it: (R442)(5), (2)(eb), (4), (14)): THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG, STANDING WHOLE, ITS
+  @@ -20,1 +20,1 @@
+  -CARRIED AT b873 from tools/b832_prints.py as b832 left it ((R483)(2)(eh); scratch mk_pr832.py): the list of (R483)(4)(i) before the run
+  +CARRIED AT b874 from tools/b832_prints.py as b832 left it ((R484)(2)(eh); scratch mk_pr832.py): the list of (R484)(4)(i) before the run
+  @@ -22,1 +22,1 @@
+  -workflow file as main holds it; b832's six files of Psi/ (the worklist's NEW_LEAN_FILES, kept at b873) the named new files; nothing differing
+  +workflow file as main holds it; b832's six files of Psi/ (the worklist's NEW_LEAN_FILES, kept at b874) the named new files; nothing differing
+  @@ -39,2 +39,2 @@
+  -  python -X utf8 -u tools/b873_prints.py differ dry <tip>     prints (i) to (iii), writes nothing
+  -  python -X utf8 -u tools/b873_prints.py differ write <tip>   writes data/b873_files_differ.txt (whole, by a scratch name moved over it)
+  +  python -X utf8 -u tools/b874_prints.py differ dry <tip>     prints (i) to (iii), writes nothing
+  +  python -X utf8 -u tools/b874_prints.py differ write <tip>   writes data/b874_files_differ.txt (whole, by a scratch name moved over it)
+  @@ -52,1 +52,1 @@
+  -import b873_worklist as K   # noqa: E402
+  +import b874_worklist as K   # noqa: E402
+  @@ -54,1 +54,1 @@
+  -ACT = 'b873'
+  +ACT = 'b874'
+  @@ -56,1 +56,1 @@
+  -BASE, BASE_TAG = '244b880b', 'v0.66'   # ### (R483)(5)(b): the files differing between v0.66 and the commit to be tagged (set at b873 step zero before its first run)
+  +BASE, BASE_TAG = '244b880b', 'v0.66'   # ### (R484)(5)(b): the files differing between v0.66 and the commit to be tagged (set at b874 step zero before its first run)
+  @@ -58,1 +58,1 @@
+  -        'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean', 'SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean')   # ### (R483)(2)(ja): b872's four files stand at v0.66, a difference of any caught
+  +        'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean', 'SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean')   # ### (R484)(2)(ja): b873's four files stand at v0.66, a difference of any caught
+  @@ -60,1 +60,1 @@
+  -FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]   # ### b873: the new files of the list of (R483)(3)(g), the worklist's NEW_LEAN_FILES
+  +FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]   # ### b874: the new files of the list of (R484)(3)(g), the worklist's NEW_LEAN_FILES
+  @@ -62,2 +62,2 @@
+  -ALLOWED_MODIFIED = ('print_targets.txt', 'SIDEExplicitFormula.lean')   # ### SET AT b873 step zero ((R483)(2)(iu), (4)(f), (15)): the print list, the list of imports
+  -FAM = Z + 'Family.lean'   # ### (R483)(2)(ix): no longer admitted at any line; any difference from v0.65 caught, its 227 lines as the tag has them
+  +ALLOWED_MODIFIED = ('print_targets.txt', 'SIDEExplicitFormula.lean')   # ### SET AT b874 step zero ((R484)(2)(iu), (4)(f), (15)): the print list, the list of imports
+  +FAM = Z + 'Family.lean'   # ### (R484)(2)(ix): no longer admitted at any line; any difference from v0.65 caught, its 227 lines as the tag has them
+  @@ -75,3 +75,3 @@
+  -EDITABLE = ALLOWED_MODIFIED   # ### b873: the print list and the list of imports; the workflow file where its blob is main's; Family.lean at no line
+  -MAIN = '244b880b'   # ### the kernel's main at the act's start (b872's forward move to v0.66), whose workflow file the tip's must equal
+  -OUT_DIFF = os.path.join(D, 'b873_files_differ.txt')
+  +EDITABLE = ALLOWED_MODIFIED   # ### b874: the print list and the list of imports; the workflow file where its blob is main's; Family.lean at no line
+  +MAIN = '244b880b'   # ### the kernel's main at the act's start (b873's forward move to v0.66), whose workflow file the tip's must equal
+  +OUT_DIFF = os.path.join(D, 'b874_files_differ.txt')
+  @@ -89,1 +89,1 @@
+  -    """SET AT b873 ((R483)(4)(f), (15)): the print list and the list of imports."""
+  +    """SET AT b874 ((R484)(4)(f), (15)): the print list and the list of imports."""
+  @@ -94,1 +94,1 @@
+  -    """(R483)(4)(h): Family.lean differs from v0.64 at the five lines of [T](7) alone, each as [T](7) gives it, its indentation the base
+  +    """(R484)(4)(h): Family.lean differs from v0.64 at the five lines of [T](7) alone, each as [T](7) gives it, its indentation the base
+  @@ -117,1 +117,1 @@
+  -    """SET AT b873 in b832's form: st: [(status, path)]; returns (rows, refusals). Admitted: a new file of the list of (3)(g); the print
+  +    """SET AT b874 in b832's form: st: [(status, path)]; returns (rows, refusals). Admitted: a new file of the list of (3)(g); the print
+  @@ -120,1 +120,1 @@
+  -    ((R483)(5)(b))."""
+  +    ((R484)(5)(b))."""
+  @@ -205,1 +205,1 @@
+  -    b829_st = [x for x in st if x[1] not in (FAM,)]   # ### b873: the rows as read but Family.lean, each plant read beside them
+  +    b829_st = [x for x in st if x[1] not in (FAM,)]   # ### b874: the rows as read but Family.lean, each plant read beside them
+  @@ -207,1 +207,1 @@
+  -    # ### mended at b873 step zero, after its first dry at 48e0b264 read this plant NOT AS WANTED: v0.65 holds b872's five lines, so a copy
+  +    # ### mended at b874 step zero, after its first dry at 48e0b264 read this plant NOT AS WANTED: v0.65 holds b873's five lines, so a copy
+  @@ -209,1 +209,1 @@
+  -    # ### edit b872 made read in reverse, so that a difference at each of them is caught
+  +    # ### edit b873 made read in reverse, so that a difference at each of them is caught
+  @@ -221,2 +221,2 @@
+  -           ('each of b872`s four files edited caught', all(bool(differ_rows(b829_st + [('M', p)])[1]) for p in B872)),
+  -           ('each of b872`s four files standing at v0.66', all(git('ls-tree', '--name-only', base, p).strip() == p for p in B872)),
+  +           ('each of b873`s four files edited caught', all(bool(differ_rows(b829_st + [('M', p)])[1]) for p in B872)),
+  +           ('each of b873`s four files standing at v0.66', all(git('ls-tree', '--name-only', base, p).strip() == p for p in B872)),
+  @@ -226,1 +226,1 @@
+  -           ('Family.lean edited at b872`s five lines caught (the plant set back)', fb != f5 and bool(differ_rows([('M', FAM)], True, False)[1])),
+  +           ('Family.lean edited at b873`s five lines caught (the plant set back)', fb != f5 and bool(differ_rows([('M', FAM)], True, False)[1])),
+  @@ -275,1 +275,1 @@
+  -    ctl += [('a name of v0.66 planted absent caught', bool([n for n in list(d0) + ['planted_name_b873'] if n not in d1])),
+  +    ctl += [('a name of v0.66 planted absent caught', bool([n for n in list(d0) + ['planted_name_b874'] if n not in d1])),
+  @@ -282,1 +282,1 @@
+  -    L = ['b873 -- (R483)(5)(b), [T](6)(vii): THE FILES THAT DIFFER BETWEEN %s (%s) AND THE COMMIT TO BE TAGGED %s, WITH THE NAMES AND THE SIX STATEMENTS (tools/b873_prints.py)'
+  +    L = ['b874 -- (R484)(5)(b), [T](6)(vii): THE FILES THAT DIFFER BETWEEN %s (%s) AND THE COMMIT TO BE TAGGED %s, WITH THE NAMES AND THE SIX STATEMENTS (tools/b874_prints.py)'
+  @@ -286,1 +286,1 @@
+  -         '### Any other file differing, a name of %s absent, or one of the six statements not the same: NO RUN IS SENT AND NO TAG IS CUT ((R483)(5)(b)).' % BASE_TAG, '',
+  +         '### Any other file differing, a name of %s absent, or one of the six statements not the same: NO RUN IS SENT AND NO TAG IS CUT ((R484)(5)(b)).' % BASE_TAG, '',
+  @@ -295,1 +295,1 @@
+  -          '  Family.lean (R483)(2)(ix): %s ; its lines %d at %s, %d at %s ; the hunks %s' % ('THE SAME AS AT THE TAG' if fam_same else 'DIFFERS: CAUGHT', len(fb), BASE_TAG, len(ft), tip[:8], hk),
+  +          '  Family.lean (R484)(2)(ix): %s ; its lines %d at %s, %d at %s ; the hunks %s' % ('THE SAME AS AT THE TAG' if fam_same else 'DIFFERS: CAUGHT', len(fb), BASE_TAG, len(ft), tip[:8], hk),
+  @@ -310,1 +310,1 @@
+  -          '## THE VERDICT: %s' % ('NO FILE DIFFERS BEYOND THE ALLOWANCE: THE RUN OF (5)(c) MAY BE SENT AT %s ((R483)(5)(b))' % tip[:8] if ok else 'A FILE DIFFERS BEYOND THE ALLOWANCE, OR A NAME OR A STATEMENT, OR A CONTROL, OR THE MEND NOT MADE: NO RUN AND NO TAG ((R483)(5)(b))')]
+  +          '## THE VERDICT: %s' % ('NO FILE DIFFERS BEYOND THE ALLOWANCE: THE RUN OF (5)(c) MAY BE SENT AT %s ((R484)(5)(b))' % tip[:8] if ok else 'A FILE DIFFERS BEYOND THE ALLOWANCE, OR A NAME OR A STATEMENT, OR A CONTROL, OR THE MEND NOT MADE: NO RUN AND NO TAG ((R484)(5)(b))')]
+  @@ -320,1 +320,1 @@
+  -        print('WROTE data/b873_files_differ.txt', len(L), 'lines')
+  +        print('WROTE data/b874_files_differ.txt', len(L), 'lines')
+
+### ### **CARRIED tools/b874_prints.py ; LINES 332 ; CHANGED BY THE SUBSTITUTION 36 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**

@@ -1,0 +1,84 @@
+b874 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b873_saves.py -> tools/b874_saves.py (2027-01-01T23:19:00Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b873 -> b874, b872 -> b873, R483 -> R484, R482 -> R483); 138 lines, 27 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b873_tool_repairs.txt AND data/b873_repairdiff_saves.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b873; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 1 (OWN 0)
+  :10 MOVED b873 defects (b) (the source line cited b872 defects (b))
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b873_saves.py
+  +++ tools/b874_saves.py
+  @@ -2,1 +2,1 @@
+  -"""b873_saves.py -- (R483)(2)(ja), (3)(e), (6)(b): THE READ OF THE RUNNER'S SAVES OF SIDE-explicit-formula, carried from b872 by the fold.
+  +"""b874_saves.py -- (R484)(2)(ja), (3)(e), (6)(b): THE READ OF THE RUNNER'S SAVES OF SIDE-explicit-formula, carried from b873 by the fold.
+  @@ -6,7 +6,7 @@
+  -data/b873_saves.txt: each entry with the ref it stands under, its key, its size, the time it was made and the time it was last read; the
+  -count of entries and the sum of their sizes; and beside the list the two questions (R483)(3)(e) asks -- whether a save stands under main
+  -whose key ends in the whole hash of the commit of v0.65, 48e0b264 in its opening letters, which b872's opening run made, FOUND or NOT THERE
+  -(this one decides the opening), and whether one stands under main at main's head, 244b880b, FOUND or NOT THERE (set at b873 step zero: the
+  -key's last part is the built commit's whole hash, as b872's mend of the predicate read it, b872 defects (b)). Beside them, read and governing
+  -nothing, the save b872's opening run 53059089822 made (data/b872_dispatch_rows.json), its key as that row banks it, 244,759,200 bytes
+  -(data/b872_closing.txt), STANDING or GONE. THE READ IS A READ: no call but GET is made, nothing is deleted and no setting is
+  +data/b874_saves.txt: each entry with the ref it stands under, its key, its size, the time it was made and the time it was last read; the
+  +count of entries and the sum of their sizes; and beside the list the two questions (R484)(3)(e) asks -- whether a save stands under main
+  +whose key ends in the whole hash of the commit of v0.65, 48e0b264 in its opening letters, which b873's opening run made, FOUND or NOT THERE
+  +(this one decides the opening), and whether one stands under main at main's head, 244b880b, FOUND or NOT THERE (set at b874 step zero: the
+  +key's last part is the built commit's whole hash, as b873's mend of the predicate read it, b873 defects (b)). Beside them, read and governing
+  +nothing, the save b873's opening run 53059089822 made (data/b873_dispatch_rows.json), its key as that row banks it, 244,759,200 bytes
+  +(data/b873_closing.txt), STANDING or GONE. THE READ IS A READ: no call but GET is made, nothing is deleted and no setting is
+  @@ -16,4 +16,4 @@
+  -  python -X utf8 -u tools/b873_saves.py read dry       prints the reading, writes nothing
+  -  python -X utf8 -u tools/b873_saves.py read first     writes data/b873_saves.txt (new)
+  -  python -X utf8 -u tools/b873_saves.py read mended    appends the step-zero reading after the mend of its predicate (defects (b))
+  -  python -X utf8 -u tools/b873_saves.py read again     appends the reading of (6) after the bank's last line
+  +  python -X utf8 -u tools/b874_saves.py read dry       prints the reading, writes nothing
+  +  python -X utf8 -u tools/b874_saves.py read first     writes data/b874_saves.txt (new)
+  +  python -X utf8 -u tools/b874_saves.py read mended    appends the step-zero reading after the mend of its predicate (defects (b))
+  +  python -X utf8 -u tools/b874_saves.py read again     appends the reading of (6) after the bank's last line
+  @@ -32,1 +32,1 @@
+  -BANK = os.path.join(D, 'b873_saves.txt')
+  +BANK = os.path.join(D, 'b874_saves.txt')
+  @@ -34,4 +34,4 @@
+  -EXPECT = (('the save b872`s opening run made under main', 'data/b872_dispatch_rows.json', '53059089822'),)   # ### beside, governing nothing: the save the record names
+  -EXPECT_REF, EXPECT_TAIL, EXPECT_SIZE = 'refs/heads/main', '48e0b264', 244759200   # ### that save, as data/b872_closing.txt's one line for the act after reads it
+  -MAIN_REF, MAIN_HEAD = 'refs/heads/main', '48e0b2649045e1d60d96b4820ea9a8d731a038ae'   # ### (R483)(3)(e): the commit of v0.65, whose save under main decides the opening, read at b873 step zero
+  -HEAD_NOW = '244b880bca4c0b0111c63b4d91dfca9a84d6dae3'   # ### (R483)(3)(e): main's head at b873 step zero, the commit of v0.66; its save under main asked beside the one that decides
+  +EXPECT = (('the save b873`s opening run made under main', 'data/b873_dispatch_rows.json', '53059089822'),)   # ### beside, governing nothing: the save the record names
+  +EXPECT_REF, EXPECT_TAIL, EXPECT_SIZE = 'refs/heads/main', '48e0b264', 244759200   # ### that save, as data/b873_closing.txt's one line for the act after reads it
+  +MAIN_REF, MAIN_HEAD = 'refs/heads/main', '48e0b2649045e1d60d96b4820ea9a8d731a038ae'   # ### (R484)(3)(e): the commit of v0.65, whose save under main decides the opening, read at b874 step zero
+  +HEAD_NOW = '244b880bca4c0b0111c63b4d91dfca9a84d6dae3'   # ### (R484)(3)(e): main's head at b874 step zero, the commit of v0.66; its save under main asked beside the one that decides
+  @@ -84,1 +84,1 @@
+  -    L = ['## THE READING OF %s (%s), by tools/b873_saves.py read %s' % (now, {'again': '(R483)(6), after (5)', 'mended': '(R483)(3)(e), at step zero, read again after the mend of the predicate (defects (b)); this reading governs the opening'}.get(mode, '(R483)(3)(e), at step zero'), mode)]
+  +    L = ['## THE READING OF %s (%s), by tools/b874_saves.py read %s' % (now, {'again': '(R484)(6), after (5)', 'mended': '(R484)(3)(e), at step zero, read again after the mend of the predicate (defects (b)); this reading governs the opening'}.get(mode, '(R484)(3)(e), at step zero'), mode)]
+  @@ -99,2 +99,2 @@
+  -        # ### mended at b873 step zero (defects (a)): the label named 48e0b264 main's head; main's head is 244b880b, and 48e0b264 is v0.65's commit
+  -        L.append('  THE QUESTION OF (R483)(3)(e), WHICH DECIDES THE OPENING: A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF v0.65`S COMMIT %s: %s' % (
+  +        # ### mended at b874 step zero (defects (a)): the label named 48e0b264 main's head; main's head is 244b880b, and 48e0b264 is v0.65's commit
+  +        L.append('  THE QUESTION OF (R484)(3)(e), WHICH DECIDES THE OPENING: A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF v0.65`S COMMIT %s: %s' % (
+  @@ -103,1 +103,1 @@
+  -        L.append('  AND BESIDE IT ((R483)(3)(e)): A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF MAIN`S HEAD %s: %s' % (
+  +        L.append('  AND BESIDE IT ((R484)(3)(e)): A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF MAIN`S HEAD %s: %s' % (
+  @@ -105,1 +105,1 @@
+  -        L.append('  BESIDE THEM, GOVERNING NOTHING: the save b872`s opening run made, under %s, the key ending in %s`s whole hash, %d bytes:' % (EXPECT_REF, EXPECT_TAIL, EXPECT_SIZE))
+  +        L.append('  BESIDE THEM, GOVERNING NOTHING: the save b873`s opening run made, under %s, the key ending in %s`s whole hash, %d bytes:' % (EXPECT_REF, EXPECT_TAIL, EXPECT_SIZE))
+  @@ -108,2 +108,2 @@
+  -            # ### mended at b873 step zero (defects (b)): the key ends in the commit's whole hash, which the tail opens; and one key may
+  -            # ### stand under two refs (b872's branch and main), so the entry is the one under the ref named
+  +            # ### mended at b874 step zero (defects (b)): the key ends in the commit's whole hash, which the tail opens; and one key may
+  +            # ### stand under two refs (b873's branch and main), so the entry is the one under the ref named
+  @@ -124,1 +124,1 @@
+  -        head = ('b873 -- THE RUNNER`S SAVES OF SIDE-explicit-formula, (R483)(3)(e) and (6), by tools/b873_saves.py (GET alone, by the sign-in the sends use; '
+  +        head = ('b874 -- THE RUNNER`S SAVES OF SIDE-explicit-formula, (R484)(3)(e) and (6), by tools/b874_saves.py (GET alone, by the sign-in the sends use; '
+  @@ -128,1 +128,1 @@
+  -        print('WRITTEN data/b873_saves.txt')
+  +        print('WRITTEN data/b874_saves.txt')
+  @@ -133,1 +133,1 @@
+  -        print('APPENDED to data/b873_saves.txt')
+  +        print('APPENDED to data/b874_saves.txt')
+
+### ### **CARRIED tools/b874_saves.py ; LINES 138 ; CHANGED BY THE SUBSTITUTION 27 ; REPAIR SPANS AT b873 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
