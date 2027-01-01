@@ -72,8 +72,8 @@ WORKFLOW = 'build-module.yml'
 WF = '.github/workflows/build-module.yml'
 RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formula's workflow alone
 OPENING = '2026-12-31T22:54:28Z'       # ### the opening row, relay 8f7805f9 (step 1), set at b872 step zero ((R482)(2)(ix))
-SOURCE_BY = '2027-01-01T02:54:28Z'     # ### (R482)(3)(c): the run from source of (5)(c) begun by hour 4 (or the price table's hour where sooner)
-CLOSE_BY = '2027-01-01T07:54:28Z'      # ### (R482)(3)(a), (c): the ceiling's hour, set to the hour the close must begin from the price table at step zero
+SOURCE_BY = '2027-01-01T04:21:43Z'     # ### (R482)(3)(c): the run from source of (5)(c) begun by hour 4 (or the price table's hour where sooner); moved from 02:54:28Z by the wait set apart of (3)(a), 00:45:20Z to the opening run's read 02:12:35Z, 1 h 27 min 15 s (events (11), (18))
+CLOSE_BY = '2027-01-01T09:21:43Z'      # ### (R482)(3)(a), (c): the ceiling's hour, set at step zero at 07:54:28Z; moved by the same wait set apart, and by no other figure
 BR = 'push-b872-line'                  # ### (R482)(4): the act's branch, cut from main's head 48e0b264, in the form of the branches before it
 LAST_BEGUN = {'group_a': CLOSE_BY, 'group_b': CLOSE_BY,   # ### (3)(c): the target goes on to the hour the close must begin
               'group_c': SOURCE_BY, 'group_d': SOURCE_BY,   # ### the two that ride, while the hour has not come
@@ -714,7 +714,7 @@ def controls():
         out.append((name, bool(ok), det))
 
     rd, dk = (4000, '2027-01-01T00:00:00Z'), {'C:/': 16000, 'D:/': 600000}
-    early, late = '2027-01-01T00:00:00Z', '2027-01-01T03:10:00Z'   # ### before hour 4, and past it with the close not yet due (set at b872 step zero)
+    early, late = '2027-01-01T00:00:00Z', '2027-01-01T04:37:00Z'   # ### before hour 4, and past it with the close not yet due (set at b872 step zero; moved with SOURCE_BY by the wait set apart)
     WB, sa, sb, tg0 = BR, 'a' * 40, 'b' * 40, 'SIDEExplicitFormula.Schema.ZQ.FamPair'
     d1 = dict(kind='dispatch', kernel=KEYS['EF'], item='group_a', n=1, run=101, sha=sa, target=tg0)
     r1 = dict(kind='read', kernel=KEYS['EF'], n=1, run=101)
@@ -770,7 +770,7 @@ def controls():
                     ('past the cap', rep(a2=K.MAX_DISPATCHES + 1)),
                     ('a number rowed already', ('EF', 'group_b', 1, [d1, r1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
                     ('the kernel`s last run unread', ('EF', 'group_b', 2, [d1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
-                    ('group (a) first sent past the close`s hour', rep(a6='2027-01-01T07:59:30Z'))):
+                    ('group (a) first sent past the close`s hour', rep(a6='2027-01-01T09:26:45Z'))):
         w = dispatch_refusal(*a[:6], now=a[6], restore=a[7], save=a[8], branch=a[9], sha=a[10], target=a[11])
         put('refused: ' + name, w is not None, w)
     sts = selftest_read('\n'.join(['to be taken A: TAKEN, AS WANTED'] * 3 + ['to be refused %d: REFUSED, AS WANTED' % i for i in range(5)]
