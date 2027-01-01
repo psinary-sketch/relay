@@ -239,7 +239,7 @@ def main(a):
     L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', nm, str(det)[:200]) for nm, ok, det in ctl]
     L += ['', '### ### **THE TWO PRINTS: names %d (b871`s run) and %d (this run), in both %d, differing %d ; (5)(e) %s ; CONTROLS %d OF %d AS WANTED.**' % (
         len(c['a']), len(c['b']), len(both), len(c['only_a']) + len(c['only_b']) + len(c['differ']),
-        ('AS WANTED: 2,867 THE SAME AND THE %d NEW' % len(three)) if all(ok for _w, ok, _v in W) else 'NOT AS WANTED', good, len(ctl))]
+        ('AS WANTED: 2,925 THE SAME AND THE %d NEW' % len(three)) if all(ok for _w, ok, _v in W) else 'NOT AS WANTED', good, len(ctl))]
     t = NL.join(L) + NL
     print(t)
     if a[2] == 'write':
