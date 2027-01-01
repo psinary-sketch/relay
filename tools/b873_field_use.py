@@ -87,13 +87,22 @@ def mask(p, line):
 
 def reads(field, lines):
     """[(line_no, how)] of the field read in the comment-stripped lines: a projection, or a part of an anonymous constructor."""
-    proj = re.compile(r'([\w\u0370-\u03ff\u2080-\u209c\'.]*[\w\u0370-\u03ff\u2080-\u209c\')\]])\.%s(?![\w\'])' % re.escape(field))
+    # ### mended at b873 after its first dry run ran past 600 s: the pattern that took the name before the dot by an open run of name
+    # ### characters backtracked at every position of every line; the dot and the field are found first and the name read backward from it
+    proj = re.compile(r'\.%s(?![\w\'])' % re.escape(field))
     word = re.compile(r'(?<![\w.\'])%s(?![\w\'])' % re.escape(field))
     out = []
     for i, l in enumerate(lines, 1):
         # ### a projection: the part before the dot a term (one letter, a name opening in lower case, a bracket) or a structure of the
         # ### schema (a name holding Config); a library namespace (Finset.count, List.count) is no read of the field
-        segs = [m.group(1).split('.')[-1] for m in proj.finditer(l)]
+        segs = []
+        for m in proj.finditer(l) if ('.' + field) in l else ():
+            j = m.start()
+            while j > 0 and (l[j - 1].isalnum() or l[j - 1] in "_'" or '\u0370' <= l[j - 1] <= '\u03ff' or '\u2080' <= l[j - 1] <= '\u209c'):
+                j -= 1
+            s = l[j:m.start()]
+            if s or (m.start() > 0 and l[m.start() - 1] in ')]'):
+                segs.append(s or ')')
         if any(s in ('', ')', ']') or s.endswith((')', ']')) or len(s) == 1 or not s[0].isupper() or 'Config' in s for s in segs):
             out.append((i, 'PROJECTION'))
             continue
