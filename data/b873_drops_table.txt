@@ -1,0 +1,41 @@
+b873 -- (R483)(6)(d): EACH HYPOTHESIS OF THE CRITERION OVER CONFIGURATIONS DROPPED IN TURN; THE TABLE DRAWN AGAIN, ONE ROW EACH, AT e3c0ed39 (tools/b873_drops_table.py)
+
+### SIDE-explicit-formula at e3c0ed39 on push-b873-line. The criterion: h2_sign_cfg_iff_online (Schema/Converse.lean :260). b785`s table,
+### data/b785_drops_table.txt, is not rewritten: its five compiled rows are carried with their lines at v0.66, each read at v0.66 and
+### at the commit; its step for each row not decided is replaced by the line of data/b873_field_use.txt ((6)(c)). A row this act decides
+### is COMPILED by its declaration standing once at the commit and by the act`s dispatch read. No numeral of the toy point is written.
+### The field-use bank`s foot: ### ### **THE FIELD-USE READ AT e3c0ed39: READS (BY THE CONVERSE, BY THE FORWARD HALF) strip 28 (4, 1 ; strict 3, 1) ; reflect_mem 23 (4, 1 ; strict 2, 1) ; mult_reflect 17 (2, 1 ; strict 1, 1) ; count 12 (2, 0 ; strict 1, 0) ; one_le_mult 22 (2, 1 ; strict 2, 1) ; finite_window 54 (5, 1 ; strict 3, 1) ; CONTROLS 10 OF 10 AS WANTED.**
+
+## THE CONTROLS, BEFORE THE ROWS
+  twelve rows in b785`s order: AS WANTED
+  the new row found once and printed COMPILED with the standard axioms passes (one_le_mult): AS WANTED
+  a new row printing sorryAx refused ((K1)): AS WANTED
+  a carried row not at its v0.66 line refused (ef, no v0.66 source): AS WANTED
+  a field row with its line in the field-use bank passes (strip), one without refused (reflect_mem): AS WANTED
+  the words counted over the twelve: AS WANTED
+  the field-use bank`s foot read once: AS WANTED
+  no numeral of the toy point in the rows` words (no digit beside an i): AS WANTED
+
+## THE ROWS
+  one_le_mult    WITNESS COMPILED: drop_one_le_mult_witness -- SIDEExplicitFormula/Schema/Drops/CfgCount.lean :144 ; the act`s dispatch read: COMPILED [propext, Classical.choice, Quot.sound]
+                 Over WeilConfigNoOneLe (the schema`s configuration less one_le_mult, the count as cfgCount over the carrier and the multiplicity, equivalent to B321.HCount by hcount_iff_cfgCount): two real points of the strip, each the other`s reflection, with multiplicity 0 and the arithmetic side 0 at every test; every other field holds; positivity on classK holds and the strip form fails. The direction that fails: positivity ⟹ strip form. The bound 1 ≤ mult is sharp.
+  strip          NOT DECIDED. Step: where the converse uses the field, data/b873_field_use.txt: strip -- reads 28 in 28 declarations ; read in a declaration h2_sign_cfg_imp_online calls 4 (strict 3), online_imp_h2_sign_cfg calls 1 (strict 1)
+  reflect_mem    NOT DECIDED. Step: where the converse uses the field, data/b873_field_use.txt: reflect_mem -- reads 23 in 20 declarations ; read in a declaration h2_sign_cfg_imp_online calls 4 (strict 2), online_imp_h2_sign_cfg calls 1 (strict 1)
+  mult_reflect   NOT DECIDED. Step: where the converse uses the field, data/b873_field_use.txt: mult_reflect -- reads 17 in 17 declarations ; read in a declaration h2_sign_cfg_imp_online calls 2 (strict 1), online_imp_h2_sign_cfg calls 1 (strict 1)
+  finite_window  NOT DECIDED. Step: where the converse uses the field, data/b873_field_use.txt: finite_window (A CONTROL ON THE READ) -- reads 54 in 48 declarations ; read in a declaration h2_sign_cfg_imp_online calls 5 (strict 3), online_imp_h2_sign_cfg calls 1 (strict 1)
+                 Group (4)(d) NOT BEGUN at this act ((3)(c), no miss): the witness of [T](4), the whole strip as the carrier, is not built.
+  ef             WITNESS COMPILED: drop_ef_witness -- SIDEExplicitFormula/Schema/DetectorDrops.lean :68 (at v0.66 :68)
+                 b785`s row, carried: the toy configuration`s zero configuration, count and target with the arithmetic side −1 (WeilConfigNoEF); the strip form holds and positivity on classK fails at the test 0 (classK_zero). The direction that fails: strip form ⟹ positivity.
+  count          NOT DECIDED. Step: where the converse uses the field, data/b873_field_use.txt: count -- reads 12 in 12 declarations ; read in a declaration h2_sign_cfg_imp_online calls 2 (strict 1), online_imp_h2_sign_cfg calls 0 (strict 0)
+  target_iff     HOLDS WITHOUT IT, COMPILED: drop_target_iff_holds -- SIDEExplicitFormula/Schema/DetectorDrops.lean :106 (at v0.66 :106)
+                 b785`s row, carried: the equivalence over WeilConfigNoTarget, by h2_sign_cfg_iff_online at its completion.
+  (K1) evenness  HOLDS WITHOUT IT, COMPILED: drop_K1_holds_allTests -- SIDEExplicitFormula/Schema/Drops/EvenTests.lean :66 ; the act`s dispatch read: COMPILED [propext, Classical.choice, Quot.sound]
+                 Over WeilConfigAllTests (the explicit formula at every C², compactly supported test): positivity over classK_noK1, the class with evenness removed, is the strip form; from left to right by h2_sign_cfg_imp_online called by name, from right to left by the forward half`s argument with the formula taken at the test without evenness. The witness where the formula binds even tests ([T](3), group (4)(c)) is NOT BEGUN at this act ((3)(c), no miss), so the row reads one way alone, over that structure.
+  (K2) C²        HOLDS WITHOUT IT, COMPILED: drop_K2_holds -- SIDEExplicitFormula/Schema/DetectorDrops.lean :139 (at v0.66 :139)
+                 b785`s row, carried: (K4) gives (K2), the class unchanged.
+  (K3) support   HOLDS WITHOUT IT, COMPILED: drop_K3_holds -- SIDEExplicitFormula/Schema/DetectorDrops.lean :148 (at v0.66 :148)
+                 b785`s row, carried: (K4) gives (K3), the class unchanged.
+  (K4) weilTest  WITNESS COMPILED: drop_K4_witness -- SIDEExplicitFormula/Schema/DetectorDrops.lean :173 (at v0.66 :173)
+                 b785`s row, carried: at the toy configuration (its one point named by its name, toyCfg of SaltCheckSimplicity.lean), the negative of the detector`s base test is even, C² and compactly supported (classK_noK4) and not of the form weilTest h h, and its arithmetic side is negative by base_nonzero_at_width. The direction that fails: strip form ⟹ positivity.
+
+### ### **THE TABLE AT e3c0ed39: ROWS 12 ; WITNESS COMPILED 3 ; HOLDS WITHOUT IT, COMPILED 4 ; NOT DECIDED 5 ; ROWS NOT AS WANTED 0 ; CONTROLS 8 OF 8 AS WANTED.**

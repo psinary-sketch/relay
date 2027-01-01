@@ -1,0 +1,541 @@
+b873 -- (R483)(6)(c): WHERE THE CONVERSE USES EACH FIELD THAT STAYS NOT DECIDED, READ IN SIDE-explicit-formula AT e3c0ed39 (tools/b873_field_use.py)
+
+### Every Lean file of the tree at the commit but Schema/Instances.lean, comments stripped; a read is a projection `X.field` or a part of an
+### anonymous constructor that names the field. The calls are read by name, a name`s last part taken as a call of each declaration of that
+### name (AMBIGUOUS n where n share it): YES carries its chain; NO means no chain by name. A link reached only by a library namespace
+### (Finset.sum calling a kernel `sum`) is marked [BY A LIBRARY NAME], and THE STRICT READING, beside it, is the same read with those links
+### left out. The bank says of no row that it holds or fails.
+### A line of a file under Schema/ZQ/ or of SaltCheckSimplicity.lean is printed with each numeral masked; lines are printed for strip alone.
+
+## THE CONTROLS, BEFORE THE ROWS
+  a projection through a chain of two calls read YES (reflect_mem in step_two): AS WANTED
+  a read in a declaration no root calls read NO, a comment`s mention not read (mult_reflect): AS WANTED
+  a part of an anonymous constructor read as PATTERN, a structure`s own field line not read (strip): AS WANTED
+  a read by the forward half alone read YES for it and NO for the converse, a library namespace`s count not read, the schema`s by name read (count): AS WANTED
+  a kernel `sum` reached only by Finset.sum read YES by name with its link marked, NO in the strict reading: AS WANTED
+  ContDiff.sum read as a library name (the forward half YES by name, NO strict), W.sum of a kernel structure strict (the converse YES strict): AS WANTED
+  a line of a file under Schema/ZQ/ printed with its numeral masked: AS WANTED
+  strip_comments keeps the count of lines and strips a nested block: AS WANTED
+  one_le_mult found at Schema/Converse.lean :170 with YES for h2_sign_cfg_imp_online: AS WANTED
+  finite_window found at PowerWindow.lean :336 with YES for h2_sign_cfg_imp_online: AS WANTED
+
+## THE TWO ROOTS
+  h2_sign_cfg_imp_online -- SIDEExplicitFormula/Schema/Converse.lean :237
+  online_imp_h2_sign_cfg -- SIDEExplicitFormula/Schema/Config.lean :52
+
+## strip -- reads 28 in 28 declarations ; read in a declaration h2_sign_cfg_imp_online calls 4 (strict 3), online_imp_h2_sign_cfg calls 1 (strict 1)
+  SIDEExplicitFormula/LiWeil.lean :205 -- PROJECTION -- in pair_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := zetaZeroConfig.strip _ hρmem
+  SIDEExplicitFormula/LiWeilSym.lean :1172 -- PROJECTION -- in exchange_of_bound
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := zetaZeroConfig.strip _ hρmem
+  SIDEExplicitFormula/PowerLimit.lean :813 -- PROJECTION -- in zero_weight
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> zeroSide_eventually_neg_cfg -> dominant_summable_cfg -> zero_weight
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip ρ hρ
+  SIDEExplicitFormula/PowerWindow.lean :339 -- PROJECTION -- in off_finite_above
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> plateau_dominant -> dominant_exists -> off_finite_above
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip ρ hρc
+  SIDEExplicitFormula/RestBound.lean :311 -- PROJECTION -- in rest_bound_closed
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: (fun ρ hρ => abs_le.mpr ⟨by linarith [(Z.strip ρ hρ).1], by linarith [(Z.strip ρ hρ).2]⟩) hcount)
+  SIDEExplicitFormula/Schema/Barrier.lean :89 -- PROJECTION -- in zetaWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hs := Zeta23.zetaZeroConfig.strip ρ h
+  SIDEExplicitFormula/Schema/Config.lean :31 -- PATTERN -- in WeilConfig
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> WeilConfig
+      online_imp_h2_sign_cfg: YES: online_imp_h2_sign_cfg -> WeilConfig
+      THE LINE: count : ∃ A₀ : ℝ, B321.HCount ⟨carrier, mult, one_le_mult, strip, reflect_mem, mult_reflect, finite_window⟩ A₀
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :54 -- PATTERN -- in WeilConfigNoEF
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: count : ∃ A₀ : ℝ, B321.HCount ⟨carrier, mult, one_le_mult, strip, reflect_mem, mult_reflect, finite_window⟩ A₀
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :93 -- PATTERN -- in WeilConfigNoTarget
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: count : ∃ A₀ : ℝ, B321.HCount ⟨carrier, mult, one_le_mult, strip, reflect_mem, mult_reflect, finite_window⟩ A₀
+  SIDEExplicitFormula/Schema/Drops/CfgCount.lean :61 -- PROJECTION -- in toNoOneLe
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: strip := C.strip
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :49 -- PATTERN -- in WeilConfigAllTests
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: count : ∃ A₀ : ℝ, B321.HCount ⟨carrier, mult, one_le_mult, strip, reflect_mem, mult_reflect, finite_window⟩ A₀
+  SIDEExplicitFormula/Schema/LiCfg.lean :53 -- PROJECTION -- in liCoeffCfg_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip _ hρmem
+  SIDEExplicitFormula/Schema/LiConverseCfg.lean :89 -- PROJECTION -- in dominant_finite
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hst := Z.strip ρ hρ
+  SIDEExplicitFormula/Schema/LiRemainder.lean :147 -- PROJECTION -- in rest_term_le
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstc := Z.strip _ hmem
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :54 -- PROJECTION -- in liCoeff_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hst := Z.strip _ hρmem
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :126 -- PROJECTION -- in dominant_finite
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hst := Z.strip ρ hρ
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :90 -- PROJECTION -- in halfConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have h := Z.strip s hs
+  SIDEExplicitFormula/Schema/Wide/Remainder.lean :71 -- PROJECTION -- in rest_term_le
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hst := Z.strip ρ hmem
+  SIDEExplicitFormula/Schema/Wide/StripFree.lean :36 -- PROJECTION -- in rest_term_le_ne_zero
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hst := Z.strip ρ hmem
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :134 -- PROJECTION -- in scConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: exact scMap_strip hN hE (Z.strip s hs)
+  SIDEExplicitFormula/Schema/ZQ/EF/Contour.lean :97 -- PROJECTION -- in zq_rectangle_identity
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip : ∀ ρ ∈ zqZeroConfig.carrier, -# / # < ρ.re ∧ ρ.re < # / # := zqZeroConfig.strip
+  SIDEExplicitFormula/Schema/ZQ/EF/FamContour.lean :113 -- PROJECTION -- in famZq_rectangle_identity
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: exact (famZeroConfig Q hShape hE).strip ρ h
+  SIDEExplicitFormula/Schema/ZQ/EF/FamZeroSum.lean :129 -- PROJECTION -- in famZero_sum_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Y.strip _ hρmem
+  SIDEExplicitFormula/Schema/ZQ/EF/ZeroSum.lean :59 -- PROJECTION -- in wide_zero_sum_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip _ hρmem
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :51 -- PROJECTION -- in ofWeil
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: strip := fun ρ h => ⟨by have := (C.strip ρ h).#; linarith, by have := (C.strip ρ h).#; linarith⟩
+  SIDEExplicitFormula/Schema/ZQ/Family.lean :98 -- PROJECTION -- in ofWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: strip := fun ρ h => ⟨by have := (Z.strip ρ h).#; linarith, (Z.strip ρ h).#⟩
+  Zeta23/Tail.lean :214 -- PROJECTION -- in norm_uvec_le
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip ρ hρ
+  Zeta23/WeilEF/ZeroSummability.lean :214 -- PROJECTION -- in EF_zero_sum_summable_gen
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sum_ef -> zeroSide_summable -> EF_zero_sum_summable_gen
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+      THE LINE: have hstrip := Z.strip _ hρmem
+
+## reflect_mem -- reads 23 in 20 declarations ; read in a declaration h2_sign_cfg_imp_online calls 4 (strict 2), online_imp_h2_sign_cfg calls 1 (strict 1)
+  SIDEExplicitFormula/PowerLimit.lean :234 -- PROJECTION -- in tie_reflect
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> zeroSide_eventually_neg_cfg -> coeffs_exist -> VF_conj -> tie_reflect
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Product.lean :39 -- PROJECTION -- in reflect_mem_iff
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sumZ -> onMult_reflect -> reflect_mem_iff
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Product.lean :41 -- PROJECTION -- in reflect_mem_iff
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sumZ -> onMult_reflect -> reflect_mem_iff
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Barrier.lean :91 -- PROJECTION -- in zetaWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Config.lean :31 -- PATTERN -- in WeilConfig
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> WeilConfig
+      online_imp_h2_sign_cfg: YES: online_imp_h2_sign_cfg -> WeilConfig
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :54 -- PATTERN -- in WeilConfigNoEF
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :93 -- PATTERN -- in WeilConfigNoTarget
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/CfgCount.lean :62 -- PROJECTION -- in toNoOneLe
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :49 -- PATTERN -- in WeilConfigAllTests
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/LiConverseCfg.lean :62 -- PROJECTION -- in exists_dominant_point
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :99 -- PROJECTION -- in exists_dominant_point
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :95 -- PROJECTION -- in halfConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/StripFree.lean :105 -- PROJECTION -- in exists_dominant_point_ne_zero
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Count.lean :66 -- PROJECTION -- in wide_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :137 -- PROJECTION -- in scConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamCount.lean :77 -- PROJECTION -- in fam_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :52 -- PROJECTION -- in ofWeil
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :89 -- PROJECTION -- in famReflect_mem_iff
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :91 -- PROJECTION -- in famReflect_mem_iff
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Family.lean :99 -- PROJECTION -- in ofWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/RvM/Halving.lean :56 -- PROJECTION -- in reflect_mem_window
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :532 -- PROJECTION -- in TailHyp.Ez_isHermitian
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :538 -- PROJECTION -- in TailHyp.Ez_isHermitian
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+
+## mult_reflect -- reads 17 in 17 declarations ; read in a declaration h2_sign_cfg_imp_online calls 2 (strict 1), online_imp_h2_sign_cfg calls 1 (strict 1)
+  SIDEExplicitFormula/Product.lean :49 -- PROJECTION -- in onMult_reflect
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sumZ -> onMult_reflect
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Barrier.lean :92 -- PROJECTION -- in zetaWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Config.lean :31 -- PATTERN -- in WeilConfig
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> WeilConfig
+      online_imp_h2_sign_cfg: YES: online_imp_h2_sign_cfg -> WeilConfig
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :54 -- PATTERN -- in WeilConfigNoEF
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :93 -- PATTERN -- in WeilConfigNoTarget
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/CfgCount.lean :63 -- PROJECTION -- in toNoOneLe
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :49 -- PATTERN -- in WeilConfigAllTests
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :100 -- PROJECTION -- in halfConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Count.lean :71 -- PROJECTION -- in wide_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :142 -- PROJECTION -- in scConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamCount.lean :82 -- PROJECTION -- in fam_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :53 -- PROJECTION -- in ofWeil
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :101 -- PROJECTION -- in famOn_reflect
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Family.lean :100 -- PROJECTION -- in ofWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/RvM/Halving.lean :90 -- PROJECTION -- in N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Statement.lean :110 -- PROJECTION -- in zetaZeros
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :551 -- PROJECTION -- in TailHyp.Ez_isHermitian
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+
+## count -- reads 12 in 12 declarations ; read in a declaration h2_sign_cfg_imp_online calls 2 (strict 1), online_imp_h2_sign_cfg calls 0 (strict 0)
+  SIDEExplicitFormula/Product.lean :106 -- PROJECTION -- in zeroSide_summable
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sum_ef -> zeroSide_summable
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Converse.lean :31 -- PROJECTION -- in dominant_summable_cfg
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> zeroSide_eventually_neg_cfg -> dominant_summable_cfg
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :62 -- PROJECTION -- in efFails
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :100 -- PROJECTION -- in WeilConfigNoTarget.toWeilConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/CfgCount.lean :67 -- PROJECTION -- in toNoOneLe
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :58 -- PROJECTION -- in WeilConfigAllTests.toWeilConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Epstein.lean :51 -- PROJECTION -- in epsteinConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/EpsteinQ0.lean :155 -- PROJECTION -- in q0_hA
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/EpsteinZQ.lean :154 -- PROJECTION -- in zq_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/EpsteinZQ.lean :166 -- PROJECTION -- in zq_li_nonneg_imp_online
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/SupportDetection.lean :30 -- PROJECTION -- in countConst
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :74 -- PROJECTION -- in ofWeil_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+
+## one_le_mult (A CONTROL ON THE READ) -- reads 22 in 22 declarations ; read in a declaration h2_sign_cfg_imp_online calls 2 (strict 2), online_imp_h2_sign_cfg calls 1 (strict 1)
+  SIDEExplicitFormula/Chi/CriterionConverse.lean :173 -- PROJECTION -- in zeroSide_eventually_neg_chi
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Chi/GoodHeights.lean :90 -- PROJECTION -- in card_le_sum_mult_chi
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/PowerLimit.lean :1091 -- PROJECTION -- in zeroSide_eventually_neg
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Barrier.lean :87 -- PROJECTION -- in zetaWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Config.lean :31 -- PATTERN -- in WeilConfig
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> WeilConfig
+      online_imp_h2_sign_cfg: YES: online_imp_h2_sign_cfg -> WeilConfig
+  SIDEExplicitFormula/Schema/Converse.lean :170 -- PROJECTION -- in zeroSide_eventually_neg_cfg
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> zeroSide_eventually_neg_cfg
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :54 -- PATTERN -- in WeilConfigNoEF
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :93 -- PATTERN -- in WeilConfigNoTarget
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :49 -- PATTERN -- in WeilConfigAllTests
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Field23/ThreeChars.lean :77 -- PROJECTION -- in threeConfig_mult_two
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/LiConverseCfg.lean :240 -- PROJECTION -- in li_nonneg_cfg_imp_online
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :279 -- PROJECTION -- in li_nonneg_cfg_imp_online
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :87 -- PROJECTION -- in halfConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/StripFree.lean :220 -- PROJECTION -- in li_nonneg_cfg_imp_online_ne_zero
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :131 -- PROJECTION -- in scConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamHeights.lean :104 -- PROJECTION -- in famCard_le_sum_mult
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/Heights.lean :97 -- PROJECTION -- in card_le_sum_mult_zq
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :50 -- PROJECTION -- in ofWeil
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Family.lean :97 -- PROJECTION -- in ofWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Defs/Counting.lean :48 -- PROJECTION -- in ncard_le_finsum_mult
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Statement.lean :107 -- PROJECTION -- in zetaZeros
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/WeilEF/GoodHeights.lean :167 -- PROJECTION -- in card_le_sum_mult
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+
+## finite_window (A CONTROL ON THE READ) -- reads 54 in 48 declarations ; read in a declaration h2_sign_cfg_imp_online calls 5 (strict 3), online_imp_h2_sign_cfg calls 1 (strict 1)
+  SIDEExplicitFormula/Chi/GoodHeights.lean :119 -- PROJECTION -- in good_heights_at_chi
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Chi/GoodHeights.lean :121 -- PROJECTION -- in good_heights_at_chi
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/LiWeil.lean :194 -- PROJECTION -- in pair_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/LiWeilSym.lean :1136 -- PROJECTION -- in exchange_of_bound
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/PowerWindow.lean :336 -- PROJECTION -- in off_finite_above
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> plateau_dominant -> dominant_exists -> off_finite_above
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/RestBound.lean :194 -- PROJECTION -- in fiber_count
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> zeroSide_eventually_neg_cfg -> dominant_summable_cfg -> weighted_summable -> weighted_finite_bound -> fiber_count
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Barrier.lean :93 -- PROJECTION -- in zetaWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Config.lean :31 -- PATTERN -- in WeilConfig
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> WeilConfig
+      online_imp_h2_sign_cfg: YES: online_imp_h2_sign_cfg -> WeilConfig
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :54 -- PATTERN -- in WeilConfigNoEF
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/DetectorDrops.lean :93 -- PATTERN -- in WeilConfigNoTarget
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/CfgCount.lean :64 -- PROJECTION -- in toNoOneLe
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Drops/EvenTests.lean :49 -- PATTERN -- in WeilConfigAllTests
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Field23/Psi/Count.lean :264 -- PROJECTION -- in psiHalf_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Field23/Psi/Heights.lean :81 -- PROJECTION -- in psi_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Field23/Psi/Heights.lean :83 -- PROJECTION -- in psi_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/LiCfg.lean :42 -- PROJECTION -- in liCoeffCfg_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/LiConverseCfg.lean :77 -- PROJECTION -- in dominant_finite
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/SaltCheckEpstein.lean :114 -- PROJECTION -- in empty_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/Config.lean :71 -- PROJECTION -- in localCount_ofWindowCount
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :43 -- PROJECTION -- in liCoeff_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/Converse.lean :114 -- PROJECTION -- in dominant_finite
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :103 -- PROJECTION -- in halfConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/Wide/HalfScale.lean :155 -- PROJECTION -- in wide_N_two
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Count.lean :32 -- PROJECTION -- in wide_finsum_mult_mono
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Count.lean :42 -- PROJECTION -- in wide_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Count.lean :256 -- PROJECTION -- in halfQ_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :145 -- PROJECTION -- in scConfig
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Criterion/Scale.lean :193 -- PROJECTION -- in famN_split
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/Contour.lean :91 -- PROJECTION -- in zq_rectangle_identity
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamContour.lean :105 -- PROJECTION -- in famZq_rectangle_identity
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamHeights.lean :40 -- PROJECTION -- in famLocalCount
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamHeights.lean :185 -- PROJECTION -- in famZq_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamHeights.lean :187 -- PROJECTION -- in famZq_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/FamZeroSum.lean :115 -- PROJECTION -- in famZero_sum_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/Heights.lean :126 -- PROJECTION -- in zq_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/Heights.lean :128 -- PROJECTION -- in zq_good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/EF/ZeroSum.lean :45 -- PROJECTION -- in wide_zero_sum_summable
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamCount.lean :43 -- PROJECTION -- in fam_finsum_mult_mono
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamCount.lean :53 -- PROJECTION -- in fam_N_le_two_mul_half
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamCount.lean :293 -- PROJECTION -- in famHalf_count
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/FamPair.lean :54 -- PROJECTION -- in ofWeil
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  SIDEExplicitFormula/Schema/ZQ/Family.lean :101 -- PROJECTION -- in ofWide
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Defs/Counting.lean :36 -- PROJECTION -- in window_finite
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/RvM/CountByIntegral.lean :138 -- PROJECTION -- in rectangleIntegral'_logDeriv_completedZeta_eq_Ncount
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Statement.lean :111 -- PROJECTION -- in zetaZeros
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :142 -- PROJECTION -- in LocalCount.ofWindowCount
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sum_ef -> zeroSide_summable -> EF_zero_sum_summable_gen -> zero_sum_inv_sq_gen -> LocalCount.ofWindowCount
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :303 -- PROJECTION -- in finite_notTail
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :400 -- PROJECTION -- in Az_eq_sum
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :615 -- PROJECTION -- in NII_le
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/Tail.lean :616 -- PROJECTION -- in NII_le
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/WeilEF/Contour.lean :72 -- PROJECTION -- in rectangle_identity
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/WeilEF/GoodHeights.lean :196 -- PROJECTION -- in good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/WeilEF/GoodHeights.lean :198 -- PROJECTION -- in good_heights_at
+      h2_sign_cfg_imp_online: NO
+      online_imp_h2_sign_cfg: NO
+  Zeta23/WeilEF/ZeroSummability.lean :200 -- PROJECTION -- in EF_zero_sum_summable_gen
+      h2_sign_cfg_imp_online: YES: h2_sign_cfg_imp_online -> kWindow_classK -> pwWindow_contDiff -> polyOpFull_contDiff -> sum [BY A LIBRARY NAME] -> sum_ef -> zeroSide_summable -> EF_zero_sum_summable_gen
+        THE STRICT READING: NO
+      online_imp_h2_sign_cfg: NO
+
+### ### **THE FIELD-USE READ AT e3c0ed39: READS (BY THE CONVERSE, BY THE FORWARD HALF) strip 28 (4, 1 ; strict 3, 1) ; reflect_mem 23 (4, 1 ; strict 2, 1) ; mult_reflect 17 (2, 1 ; strict 1, 1) ; count 12 (2, 0 ; strict 1, 0) ; one_le_mult 22 (2, 1 ; strict 2, 1) ; finite_window 54 (5, 1 ; strict 3, 1) ; CONTROLS 10 OF 10 AS WANTED.**

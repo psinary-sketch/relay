@@ -1,0 +1,138 @@
+b873 -- (R483)(6)(a): THE BANK OF THE BUILD`S STATEMENTS, READ FROM THE NEW FILES OF (3)(g) AT e3c0ed39 (tools/b873_statements.py) ; listed 4, standing at the commit 2
+
+### THE COMMIT TO BE TAGGED: e3c0ed392506b5e1ae1212a1f6770fcfefc7e51e, the head of the branch of the build push-b873-line; NO TAG AT THE WRITING (the head names it where it is cut).
+### Read only, by git show at the commit, in the order the build wrote the files: 2 files, 22 declarations. Each statement is cut at its first `:=`.
+### The bank says of no statement what its grade is: the grade is the navigator`s read, written in the papers act`s keys. No figure of a zero is printed.
+
+## (ii), (iii) THE STATEMENTS A PAPER MAY CITE, EACH WHOLE WITH ITS DOCSTRING, ITS HYPOTHESES AND THE ROUTE CHECKS
+
+### THE COUNT OVER CARRIER AND MULTIPLICITY WITH ITS EQUIVALENCE TO THE SCHEMA`S
+  def cfgCount -- SIDEExplicitFormula/Schema/Drops/CfgCount.lean :32-:32
+    | /-- The local count written over a carrier and a multiplicity alone. -/
+    def cfgCount (carrier : Set ℂ) (mult : ℂ → ℕ) (A₀ : ℝ) : Prop
+    THE HYPOTHESES AS THE FILE BINDS THEM: (carrier : Set ℂ) ; (mult : ℂ → ℕ) ; (A₀ : ℝ)
+  theorem hcount_iff_cfgCount -- SIDEExplicitFormula/Schema/Drops/CfgCount.lean :36-:36
+    | /-- **IT IS THE COUNT.** The local count of a zero configuration is `cfgCount` of its carrier and its multiplicity. -/
+    theorem hcount_iff_cfgCount (Z : Zeta23.ZeroConfig) (A₀ : ℝ) : B321.HCount Z A₀ ↔ cfgCount Z.carrier Z.mult A₀
+    THE HYPOTHESES AS THE FILE BINDS THEM: (Z : Zeta23.ZeroConfig) ; (A₀ : ℝ)
+
+### THE WITNESS OF ONE_LE_MULT
+  theorem drop_one_le_mult_witness -- SIDEExplicitFormula/Schema/Drops/CfgCount.lean :144-:146
+    | /-- **THE ROW one_le_mult, WITNESS COMPILED.** A structure with every field of the schema's configuration but one_le_mult, at
+    | which positivity on classK holds, the strip form fails and one_le_mult fails: the equivalence fails in the direction positivity ⟹
+    | strip form. -/
+    theorem drop_one_le_mult_witness :
+        ∃ C : WeilConfigNoOneLe, (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ∧ (¬ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2) ∧
+          ¬ ∀ ρ ∈ C.carrier, 1 ≤ C.mult ρ
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+
+### THE STATEMENT OF (K1) OVER THE FORMULA AT EVERY TEST
+  theorem drop_K1_holds_allTests -- SIDEExplicitFormula/Schema/Drops/EvenTests.lean :66-:67
+    | /-- **THE ROW (K1), HOLDS WITHOUT IT OVER `WeilConfigAllTests`, COMPILED.** Positivity over the class with evenness removed is the
+    | strip form. -/
+    theorem drop_K1_holds_allTests (C : WeilConfigAllTests) :
+        (∀ k : ℝ → ℂ, classK_noK1 k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2
+    THE HYPOTHESES AS THE FILE BINDS THEM: (C : WeilConfigAllTests)
+
+### THE WITNESS OF (K1), WHERE BUILT
+  NOT BUILT: SIDEExplicitFormula/Schema/Drops/EvenWitness.lean does not stand at the commit (no miss)
+
+### THE WITNESS OF FINITE_WINDOW, WHERE BUILT, WITH THE LINES OF ITS DOCSTRING THAT SAY WHAT IT IS
+  NOT BUILT: SIDEExplicitFormula/Schema/Drops/NoWindow.lean does not stand at the commit (no miss)
+
+### THE READING OF THE ROUTE CHECK, BY ITS BANK AND LINE (the same for each statement above)
+  b873: relay data/b873_route_check.txt :42 -- ### ### **THE ROUTE CHECK: theorems 14 in 2 files (2 not at this commit) ; (R1) NO ; (R2) YES ; (R3) YES ; (R4) YES ; (R5) NO ; AS THE EXPECTATIONS NAME (N6): YES.**
+
+## (iv) THE NAMES THE STATEMENT OF (K1)`S PROOF BODY CALLS (drop_K1_holds_allTests, read from the file, comments stripped), of the build and of the kernel
+  theorem h2_sign_cfg_imp_online -- SIDEExplicitFormula/Schema/Converse.lean :237 (the kernel)
+  theorem classK_sub_noK1 -- SIDEExplicitFormula/Schema/Drops/EvenTests.lean :37 (the build)
+  def gammaOf -- Zeta23/Defs.lean :121 (the kernel)
+  def weilTest -- Zeta23/ExplicitFormula.lean :68 (the kernel)
+  theorem paperFT_weilTest -- Zeta23/ExplicitFormula.lean :205 (the kernel)
+  names 5
+
+## (i) EVERY DECLARATION, EACH TO ITS `:=`, IN THE ORDER OF THE FILES AS THE BUILD WROTE THEM
+
+### SIDEExplicitFormula/Schema/Drops/CfgCount.lean -- 155 lines, 16 declarations
+  [1] def cfgCount -- :32-:32
+    def cfgCount (carrier : Set ℂ) (mult : ℂ → ℕ) (A₀ : ℝ) : Prop
+  [2] theorem hcount_iff_cfgCount -- :36-:36
+    theorem hcount_iff_cfgCount (Z : Zeta23.ZeroConfig) (A₀ : ℝ) : B321.HCount Z A₀ ↔ cfgCount Z.carrier Z.mult A₀
+  [3] structure WeilConfigNoOneLe -- :42-:59
+    structure WeilConfigNoOneLe where
+      carrier : Set ℂ
+      mult : ℂ → ℕ
+      strip : ∀ ρ ∈ carrier, 0 ≤ ρ.re ∧ ρ.re ≤ 1
+      reflect_mem : ∀ ρ ∈ carrier, Zeta23.reflect ρ ∈ carrier
+      mult_reflect : ∀ ρ ∈ carrier, mult (Zeta23.reflect ρ) = mult ρ
+      finite_window : ∀ T₁ T₂ : ℝ, (carrier ∩ {ρ | T₁ < ρ.im ∧ ρ.im ≤ T₂}).Finite
+      rhs : (ℝ → ℂ) → ℂ
+      ef : ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k → (∀ x : ℝ, k (-x) = k x) →
+        (∑' ρ : carrier, (mult ρ : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf ρ)) = rhs k
+      count : ∃ A₀ : ℝ, cfgCount carrier mult A₀
+      target : Prop
+      target_iff : target ↔ ∀ ρ ∈ carrier, ρ.re = 1 / 2
+    
+    /-- **CONTROL: EVERY CONFIGURATION OF THE SCHEMA GIVES ONE**, keeping its carrier, multiplicity, arithmetic side and target,
+    its count by `hcount_iff_cfgCount`. -/
+    def toNoOneLe (C : WeilConfig) : WeilConfigNoOneLe where
+      carrier
+  [4] def toNoOneLe -- :58-:59
+    def toNoOneLe (C : WeilConfig) : WeilConfigNoOneLe where
+      carrier
+  [5] theorem toNoOneLe_carrier -- :72-:72
+    theorem toNoOneLe_carrier (C : WeilConfig) : (toNoOneLe C).carrier = C.carrier
+  [6] theorem toNoOneLe_mult -- :75-:75
+    theorem toNoOneLe_mult (C : WeilConfig) : (toNoOneLe C).mult = C.mult
+  [7] theorem toNoOneLe_rhs -- :78-:78
+    theorem toNoOneLe_rhs (C : WeilConfig) : (toNoOneLe C).rhs = C.rhs
+  [8] theorem reflect_real -- :83-:83
+    theorem reflect_real (a : ℝ) : Zeta23.reflect (a : ℂ) = ((1 - a : ℝ) : ℂ)
+  [9] theorem cfgCount_zero -- :90-:90
+    theorem cfgCount_zero (S : Set ℂ) : cfgCount S (fun _ => 0) 1
+  [10] def pairCarrier -- :97-:97
+    def pairCarrier : Set ℂ
+  [11] theorem mem_pairCarrier -- :99-:99
+    theorem mem_pairCarrier (ρ : ℂ) : ρ ∈ pairCarrier ↔ ρ = ((1 / 4 : ℝ) : ℂ) ∨ ρ = ((3 / 4 : ℝ) : ℂ)
+  [12] theorem pairCarrier_finite -- :102-:102
+    theorem pairCarrier_finite : pairCarrier.Finite
+  [13] theorem quarter_mem -- :106-:106
+    theorem quarter_mem : ((1 / 4 : ℝ) : ℂ) ∈ pairCarrier
+  [14] def noOneLeWitness -- :109-:110
+    def noOneLeWitness : WeilConfigNoOneLe where
+      carrier
+  [15] theorem noOneLeWitness_not_one_le_mult -- :135-:135
+    theorem noOneLeWitness_not_one_le_mult : ¬ ∀ ρ ∈ noOneLeWitness.carrier, 1 ≤ noOneLeWitness.mult ρ
+  [16] theorem drop_one_le_mult_witness -- :144-:146
+    theorem drop_one_le_mult_witness :
+        ∃ C : WeilConfigNoOneLe, (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ∧ (¬ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2) ∧
+          ¬ ∀ ρ ∈ C.carrier, 1 ≤ C.mult ρ
+
+### SIDEExplicitFormula/Schema/Drops/EvenTests.lean -- 101 lines, 6 declarations
+  [17] def classK_noK1 -- :33-:33
+    def classK_noK1 (k : ℝ → ℂ) : Prop
+  [18] theorem classK_sub_noK1 -- :37-:37
+    theorem classK_sub_noK1 {k : ℝ → ℂ} (hk : B321.classK k) : classK_noK1 k
+  [19] structure WeilConfigAllTests -- :45-:55
+    structure WeilConfigAllTests extends Zeta23.ZeroConfig where
+      rhs : (ℝ → ℂ) → ℂ
+      efAll : ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k →
+        (∑' ρ : carrier, (mult ρ : ℂ) * Zeta23.paperFT k (Zeta23.gammaOf ρ)) = rhs k
+      count : ∃ A₀ : ℝ, B321.HCount ⟨carrier, mult, one_le_mult, strip, reflect_mem, mult_reflect, finite_window⟩ A₀
+      target : Prop
+      target_iff : target ↔ ∀ ρ ∈ carrier, ρ.re = 1 / 2
+    
+    /-- It gives a `WeilConfig`, keeping each field, the formula at the even tests. -/
+    def WeilConfigAllTests.toWeilConfig (C : WeilConfigAllTests) : WeilConfig where
+      toZeroConfig
+  [20] def WeilConfigAllTests.toWeilConfig -- :54-:55
+    def WeilConfigAllTests.toWeilConfig (C : WeilConfigAllTests) : WeilConfig where
+      toZeroConfig
+  [21] theorem drop_K1_holds_allTests -- :66-:67
+    theorem drop_K1_holds_allTests (C : WeilConfigAllTests) :
+        (∀ k : ℝ → ℂ, classK_noK1 k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2
+  [22] theorem allTests_classK_iff_online -- :95-:96
+    theorem allTests_classK_iff_online (C : WeilConfigAllTests) :
+        (∀ k : ℝ → ℂ, B321.classK k → 0 ≤ C.rhs k) ↔ ∀ ρ ∈ C.carrier, ρ.re = 1 / 2
+
+### ### **THE STATEMENTS BANK: FILES 2 ; DECLARATIONS 22 ; CITABLE ITEMS 5, NAMES 6, NOT FOUND 0 ; ROUTE READINGS 1 OF 1 ; THE JOINING STATEMENT`S CALLS 5 ; AT e3c0ed39 ; NO TAG.**
