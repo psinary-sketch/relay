@@ -201,9 +201,13 @@ def cmd_differ(mode, tip):
     rows, ref = differ_rows(st, wf_same, fam_ok)
     b829_st = [x for x in st if x[1] not in (FAM,)]   # ### b872: the rows as read but Family.lean, each plant read beside them
     import copy as _cp
+    # ### mended at b872 step zero, after its first dry at 48e0b264 read this plant NOT AS WANTED: v0.65 holds b871's five lines, so a copy
+    # ### set to them equalled the base and planted nothing; the plant now sets the five lines back to their text at v0.64 (80f6d356), the
+    # ### edit b871 made read in reverse, so that a difference at each of them is caught
+    f64 = git('show', '80f6d356:%s' % FAM).split(NL)
     f5 = _cp.copy(fb)
-    for n, w in FAM_FIVE.items():
-        f5[n - 1] = fb[n - 1][:len(fb[n - 1]) - len(fb[n - 1].lstrip())] + w
+    for n in FAM_FIVE:
+        f5[n - 1] = f64[n - 1]
     h5 = [(17, 1, 17, 1), (19, 2, 19, 2), (150, 2, 150, 2)]
     f6 = list(f5)
     f6[17] = f6[17] + ' planted'
