@@ -1,0 +1,89 @@
+b872 -- THE ROUTE CHECK, (R482)(5)(a), by tools/b872_route_check.py at SIDE-explicit-formula 244b880b (the branch push-b872-line)
+
+### read only, by git show at the commit; comments blanked before the code is read; no numeral of Schema/ZQ/OffZero/ printed ((15)).
+
+## THE CONTROLS
+  (R1) a hypothesis on riemannZeta read ABOUT A FUNCTION, variables and classK alone read no hypothesis: AS WANTED
+  (R2) a plane statement with a second binder read YES, one with (α : ℝ) alone NO: AS WANTED
+  (R3) the three called by name read YES, a name in a comment alone NO, a statement of rQ_six_ne proved again caught: AS WANTED
+  (R4) a point of a carrier read YES, set aside where its proof calls zq_offline_zero_located, one with no ∃ NO: AS WANTED
+  (R4) mend: a statement reaching zq_offline_zero_located through a new theorem set aside, one through a name not of the files read YES: AS WANTED
+  (R5) a planted box`s numerals found in a planted file, a file with none clean (the numerals not printed): AS WANTED
+
+## SIDEExplicitFormula/Schema/Field23/Plane.lean -- 202 lines, 23 theorems
+  fieldA_one  :46  binders (none)
+  fieldA_two  :51  binders (none)
+  fieldA_three  :56  binders (none)
+  fieldA_six  :61  binders (none)
+  fieldA_values  :67  binders (none)
+  planeA_one  :75  binders (α : ℝ)[VAR]
+  planeA_zero_end  :80  binders (n : ℕ)[VAR]
+  planeA_one_end  :84  binders (n : ℕ)[VAR]
+  planeA_two  :88  binders (α : ℝ)[VAR]
+  planeA_three  :93  binders (α : ℝ)[VAR]
+  planeA_six  :98  binders (α : ℝ)[VAR]
+  planeA_values  :104  binders (α : ℝ)[VAR]
+  control_on_plane  :111  binders (n : ℕ)[VAR]
+  plane_statement  :119  binders (α : ℝ)[VAR]
+  plane_with_control  :131  binders (none)
+  plane_span  :141  binders (a b : ℝ)[VAR]
+  plane_control_third  :162  binders (none)
+  plane_control_zero  :167  binders (none)
+  lc_fieldA_one  :170  binders (none)
+  lc_fieldA_two  :172  binders (none)
+  lc_fieldA_three  :178  binders (none)
+  lc_fieldA_six  :184  binders (none)
+  plane_control_weights  :193  binders (none)
+
+## SIDEExplicitFormula/Schema/Field23/PrimeTermAlone.lean -- 79 lines, 4 theorems
+  c23_off_primePow  :38  binders (none)
+  control_weight_iff_mul  :49  binders (none)
+  control_weight_six  :60  binders (none)
+  prime_term_alone  :68  binders {k : ℝ → ℂ}[VAR] (hk : classK k)[TESTCLASS]
+
+## SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean -- 43 lines, 3 theorems
+  half_lt_x0  :25  binders (none)
+  zq_zero_right_of_line_located  :30  binders (none)
+  zq_zero_right_of_line  :36  binders (none)
+
+## SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean -- 225 lines, 28 theorems
+  bound213_high  :41  binders {x y n : ℤ}[VAR] (h : 2 * x ^ 2 + x * y + 3 * y ^ 2 = n)[HYP] (hn : n ≤ 48)[HYP]
+  famR213_twelve  :50  binders (none)
+  famR213_sixteen  :61  binders (none)
+  famR213_twenty_four  :72  binders (none)
+  famR213_forty_eight  :83  binders (none)
+  psiA_twelve  :96  binders (none)
+  psiA_sixteen  :101  binders (none)
+  psiA_twenty_four  :106  binders (none)
+  psiA_forty_eight  :111  binders (none)
+  lc_psiA_twelve  :118  binders (none)
+  lc_psiA_sixteen  :125  binders (none)
+  lc_psiA_twenty_four  :132  binders (none)
+  lc_psiA_forty_eight  :140  binders (none)
+  not_isPrimePow_twelve  :151  binders (none)
+  not_isPrimePow_twenty_four  :155  binders (none)
+  not_isPrimePow_forty_eight  :159  binders (none)
+  quad23_sixteen  :163  binders (none)
+  vonMangoldt_sixteen  :167  binders (none)
+  c23_twelve  :172  binders (none)
+  c23_sixteen  :174  binders (none)
+  c23_twenty_four  :180  binders (none)
+  c23_forty_eight  :182  binders (none)
+  threeWeight_twelve  :186  binders (none)
+  threeWeight_sixteen  :191  binders (none)
+  threeWeight_twenty_four  :196  binders (none)
+  threeWeight_forty_eight  :201  binders (none)
+  threeWeight_high_values  :207  binders (none)
+  threeWeight_high_beside_control  :216  binders (none)
+
+## THE HYPOTHESES BOUND BY THE NEW THEOREMS, beyond their variables and the test class: 2
+  bound213_high :41 (h : 2 * x ^ 2 + x * y + 3 * y ^ 2 = n) -- not about a function
+  bound213_high :41 (hn : n ≤ 48) -- not about a function
+
+## (R1) A NEW THEOREM BINDS A HYPOTHESIS THAT IS A STATEMENT ABOUT A FUNCTION, THE TEST CLASS ASIDE: NO
+## (R2) THE PLANE STATEMENT BINDS ANYTHING BUT ITS REAL NUMBER: NO
+## (R3) field23_minus_control, lc_eq_zero_iff_mul AND rQ_six_ne CALLED BY NAME, NONE PROVED A SECOND TIME: YES Plane.lean :135 rQ_six_ne, PrimeTermAlone.lean :56 lc_eq_zero_iff_mul, PrimeTermAlone.lean :75 field23_minus_control
+## (R4) A NEW STATEMENT ASSERTS THAT A ZERO EXISTS, [T](3)(ii) ASIDE: NO ; set aside (their proofs reach zq_offline_zero_located, by name or through a new theorem that does): zq_zero_right_of_line_located :30, zq_zero_right_of_line :36 (through zq_zero_right_of_line_located)
+## (R5) THE FILE OF (4)(c) HOLDS A NUMERAL OF THE BOX: NO
+
+### ### **THE ROUTE CHECK: theorems 58 in 4 files (0 not at this commit) ; (R1) NO ; (R2) NO ; (R3) YES ; (R4) NO ; (R5) NO ; AS THE EXPECTATIONS NAME (N6): YES.**
