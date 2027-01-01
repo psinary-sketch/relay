@@ -148,9 +148,26 @@ LIB = ('Finset', 'Finsupp', 'Set', 'List', 'Multiset', 'Nat', 'Int', 'Real', 'Co
        'intervalIntegral', 'Topology', 'ContinuousLinearMap', 'Module', 'Basis', 'Order', 'Iff', 'Eq', 'Or', 'And', 'Exists', 'Classical')
 
 
+def kernel_spaces(C, D):
+    """every namespace the kernel's files open and every part of a name they declare: a segment of these is the kernel's own."""
+    out = set()
+    for p, (_raw, src) in C.items():
+        for l in src:
+            m = re.match(r'^\s*namespace\s+(\S+)', l)
+            if m:
+                out.update(m.group(1).split('.'))
+    for ds in D.values():
+        for (_i, _k, nm) in ds:
+            out.update(nm.split('.'))
+    return out
+
+
 def calls_of(C, D, by):
-    """({(file, line): set of (file, line)} by name, the same with the edges a library namespace alone gives left out), from each
-    declaration's body."""
+    """({(file, line): set of (file, line)} by name, the same with the edges a library name alone gives left out), from each
+    declaration's body. ### mended at b873 again, after the second write read ContDiff.sum as a call of the kernel's `sum`: a part is
+    reached by a library name where the segment before it opens with a capital, is longer than one letter and is no namespace and no part
+    of a name of the kernel's own (LIB above is kept as the names the first mend listed; the rule reads them all)."""
+    KS = kernel_spaces(C, D)
     G, S = {}, {}
     for p, ds in D.items():
         src = C[p][1]
@@ -162,7 +179,8 @@ def calls_of(C, D, by):
             for w in IDENT.findall(body):
                 segs = w.split('.')
                 for k, part in enumerate(segs):
-                    lib = k > 0 and segs[k - 1] in LIB
+                    prev = segs[k - 1] if k > 0 else ''
+                    lib = k > 0 and (prev in LIB or (len(prev) > 1 and prev[0].isupper() and prev not in KS))
                     for (q, qi, qn) in by.get(part, ()):
                         if (q, qi) != (p, i):
                             tgt.add((q, qi))
@@ -303,6 +321,17 @@ def controls(rows_real=None):
     _f2, _r2, rows2 = build('planted1', C2)
     fw = [(p.rsplit('/', 1)[-1], d, calls[0][1][:3], calls[0][2][:3], '[BY A LIBRARY NAME]' in calls[0][1]) for p, _i, _h, d, calls, _l in rows2['finite_window']]
     out.append(('a kernel `sum` reached only by Finset.sum read YES by name with its link marked, NO in the strict reading', fw == [('Config.lean', 'sum', 'YES', 'NO', True)]))
+    # ### the second mend's plant: ContDiff, a library namespace no list named, and W.sum, a kernel structure's own (W declared in the plant)
+    C3 = planted()
+    c3 = ['theorem online_imp_h2_sign_cfg (C : W) : Q := by', '  exact ContDiff.sum C', 'theorem sum (Z : Z0) : P := Z.finite_window',
+          'structure W where', '  x : Prop', 'theorem byW (C : W) : R := W.sum C']
+    C3['SIDEExplicitFormula/Schema/Config.lean'] = (c3, c3)
+    a3 = ['theorem h2_sign_cfg_imp_online (C : W) : P := by', '  exact byW C']
+    C3['SIDEExplicitFormula/Schema/Converse.lean'] = (a3, a3)
+    _f3, _r3, rows3 = build('planted2', C3)
+    fw3 = [(d, calls[0][2][:3], calls[1][1][:3], calls[1][2][:3]) for _p, _i, _h, d, calls, _l in rows3['finite_window']]
+    out.append(('ContDiff.sum read as a library name (the forward half YES by name, NO strict), W.sum of a kernel structure strict (the converse YES strict)',
+                fw3 == [('sum', 'YES', 'YES', 'NO')]))
     out.append(('a line of a file under Schema/ZQ/ printed with its numeral masked', [l for p, _i, _h, _d, _c, l in rows['strip'] if 'ZQ' in p] == ['theorem inbox (Z : Z#) : R := Z.strip #']))   # ### mended at its first control run: every numeral of the line masked, the planted type's among them
     out.append(('strip_comments keeps the count of lines and strips a nested block', strip_comments('a /- b /- c -/ d -/ e\nf -- g\nh').split(NL) == ['a' + ' ' * 19 + 'e', 'f     ', 'h']))
     if rows_real is not None:
