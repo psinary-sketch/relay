@@ -1,0 +1,88 @@
+b873 -- THE COMPARISON OF THE TWO PRINTS, (R483)(5)(e): THE AXIOMS FILE OF RUN 53186145517 (FROM SOURCE AT THE COMMIT TO BE TAGGED) BESIDE THAT OF RUN 53085742108 (b872`S RUN FROM SOURCE AT 244b880b), NAME BY NAME (2027-01-01T21:13:03Z)
+
+### by tools/b873_print_comparison.py, sha256 734608179388a24d, committed at relay 910baa2a before its run; both artifacts read as text from the data volume`s
+### run folders of b872 and b873, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1)); "restored run" below names
+### b872`s run, the reference (the carried label)
+
+## THE TWO FILES
+  restored run 53085742108: built 244b880b at leanprover/lean4:v4.34.0-rc1 ; lines 3269 ; sha256 f1c4dbacad86d104 ; entries 2983, of them wrapped 143, with no axiom 94 ; error lines 0 ; names printed twice 0
+  run from source 53186145517: built e3c0ed39 at leanprover/lean4:v4.34.0-rc1 ; lines 3295 ; sha256 61f3b6b2aeee8483 ; entries 3005, of them wrapped 145, with no axiom 94 ; error lines 0 ; names printed twice 0
+  the run from source`s memory log: COMPLETED UNDER THE HOLD 2027-01-01T21:10:02Z restarts 0 of cap 6 | LOW 4049
+  the files EQUAL BYTE FOR BYTE (carriage returns aside): False
+  (N3)`s figure: 2983 names ; the restored file`s entries read: 2983 ; the two EQUAL
+
+## THE COUNT
+  names in both 2983 ; only in the restored run 0 ; only in the run from source 22 ; in both with a different list 0 ; error lines 0 and 0
+
+## EACH NAME THAT DIFFERS (22)
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.cfgCount
+    from source: 'SIDEExplicitFormula.Schema.Drops.cfgCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.hcount_iff_cfgCount
+    from source: 'SIDEExplicitFormula.Schema.Drops.hcount_iff_cfgCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.WeilConfigNoOneLe
+    from source: 'SIDEExplicitFormula.Schema.Drops.WeilConfigNoOneLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.toNoOneLe
+    from source: 'SIDEExplicitFormula.Schema.Drops.toNoOneLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.toNoOneLe_carrier
+    from source: 'SIDEExplicitFormula.Schema.Drops.toNoOneLe_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.toNoOneLe_mult
+    from source: 'SIDEExplicitFormula.Schema.Drops.toNoOneLe_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.toNoOneLe_rhs
+    from source: 'SIDEExplicitFormula.Schema.Drops.toNoOneLe_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.reflect_real
+    from source: 'SIDEExplicitFormula.Schema.Drops.reflect_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.cfgCount_zero
+    from source: 'SIDEExplicitFormula.Schema.Drops.cfgCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.pairCarrier
+    from source: 'SIDEExplicitFormula.Schema.Drops.pairCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.mem_pairCarrier
+    from source: 'SIDEExplicitFormula.Schema.Drops.mem_pairCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.pairCarrier_finite
+    from source: 'SIDEExplicitFormula.Schema.Drops.pairCarrier_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.quarter_mem
+    from source: 'SIDEExplicitFormula.Schema.Drops.quarter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.noOneLeWitness
+    from source: 'SIDEExplicitFormula.Schema.Drops.noOneLeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.noOneLeWitness_not_one_le_mult
+    from source: 'SIDEExplicitFormula.Schema.Drops.noOneLeWitness_not_one_le_mult' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.drop_one_le_mult_witness
+    from source: 'SIDEExplicitFormula.Schema.Drops.drop_one_le_mult_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.classK_noK1
+    from source: 'SIDEExplicitFormula.Schema.Drops.classK_noK1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.classK_sub_noK1
+    from source: 'SIDEExplicitFormula.Schema.Drops.classK_sub_noK1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests
+    from source: 'SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests.toWeilConfig
+    from source: 'SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests.toWeilConfig' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.drop_K1_holds_allTests
+    from source: 'SIDEExplicitFormula.Schema.Drops.drop_K1_holds_allTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.Drops.allTests_classK_iff_online
+    from source: 'SIDEExplicitFormula.Schema.Drops.allTests_classK_iff_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## THE ERROR LINES
+  none in either file
+
+## AGAINST (R483)(5)(e) (the act`s new names read from the print list: 22)
+  AS WANTED the names in both the 2,983 of b872`s run, each with the same list -- in both 2983, differing lists 0
+  AS WANTED the names in this run alone the act`s new names (22, the print list at the branch and not at main) -- 22: SIDEExplicitFormula.Schema.Drops.cfgCount, SIDEExplicitFormula.Schema.Drops.hcount_iff_cfgCount, SIDEExplicitFormula.Schema.Drops.WeilConfigNoOneLe, SIDEExplicitFormula.Schema.Drops.toNoOneLe, SIDEExplicitFormula.Schema.Drops.toNoOneLe_carrier, SIDEExplicitFormula.Schema.Drops.toNoOneLe_mult, SIDEExplicitFormula.Schema.Drops.toNoOneLe_rhs, SIDEExplicitFormula.Schema.Drops.reflect_real, SIDEExplicitFormula.Schema.Drops.cfgCount_zero, SIDEExplicitFormula.Schema.Drops.pairCarrier, SIDEExplicitFormula.Schema.Drops.mem_pairCarrier, SIDEExplicitFormula.Schema.Drops.pairCarrier_finite, SIDEExplicitFormula.Schema.Drops.quarter_mem, SIDEExplicitFormula.Schema.Drops.noOneLeWitness, SIDEExplicitFormula.Schema.Drops.noOneLeWitness_not_one_le_mult, SIDEExplicitFormula.Schema.Drops.drop_one_le_mult_witness, SIDEExplicitFormula.Schema.Drops.classK_noK1, SIDEExplicitFormula.Schema.Drops.classK_sub_noK1, SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests, SIDEExplicitFormula.Schema.Drops.WeilConfigAllTests.toWeilConfig, SIDEExplicitFormula.Schema.Drops.drop_K1_holds_allTests, SIDEExplicitFormula.Schema.Drops.allTests_classK_iff_online
+  AS WANTED each new name printed with the three standard axioms or fewer -- cfgCount [propext, Classical.choice, Quot.sound] ; hcount_iff_cfgCount [propext, Classical.choice, Quot.sound] ; WeilConfigNoOneLe [propext, Classical.choice, Quot.sound] ; toNoOneLe [propext, Classical.choice, Quot.sound] ; toNoOneLe_carrier [propext, Classical.choice, Quot.sound] ; toNoOneLe_mult [propext, Classical.choice, Quot.sound] ; toNoOneLe_rhs [propext, Classical.choice, Quot.sound] ; reflect_real [propext, Classical.choice, Quot.sound] ; cfgCount_zero [propext, Classical.choice, Quot.sound] ; pairCarrier [propext, Classical.choice, Quot.sound] ; mem_pairCarrier [propext, Classical.choice, Quot.sound] ; pairCarrier_finite [propext, Classical.choice, Quot.sound] ; quarter_mem [propext, Classical.choice, Quot.sound] ; noOneLeWitness [propext, Classical.choice, Quot.sound] ; noOneLeWitness_not_one_le_mult [propext, Classical.choice, Quot.sound] ; drop_one_le_mult_witness [propext, Classical.choice, Quot.sound] ; classK_noK1 [propext, Classical.choice, Quot.sound] ; classK_sub_noK1 [propext, Classical.choice, Quot.sound] ; WeilConfigAllTests [propext, Classical.choice, Quot.sound] ; toWeilConfig [propext, Classical.choice, Quot.sound] ; drop_K1_holds_allTests [propext, Classical.choice, Quot.sound] ; allTests_classK_iff_online [propext, Classical.choice, Quot.sound]
+  AS WANTED no name in b872`s run alone -- 0
+  AS WANTED no error line in this run`s file -- 0
+
+## THE CONTROLS
+  AS WANTED two equal files read AGREE -- (2, True)
+  AS WANTED a name absent from one file caught -- ['A.y']
+  AS WANTED a name whose list differs caught -- ['A.x']
+  AS WANTED a wrapped entry read whole, equal to its one-line form -- (1, ('propext', 'Classical.choice', 'Quot.sound'))
+  AS WANTED a wrapped entry differing only in a continuation line caught (a head-line reader reads both as [propext,) -- ['A.x']
+  AS WANTED an error line counted, the files not read AGREE -- ["error: unknown constant 'A.z'"]
+  AS WANTED a name printed twice caught -- ['A.x']
+  AS WANTED PLANTED: the restored file beside itself AGREE, every entry read -- (2983, 143)
+  AS WANTED PLANTED: the restored file with one name removed and one wrapped entry`s last axiom removed: both caught, nothing else -- (['SIDEExplicitFormula.Schema.liCoeffCfg'], ['SIDEExplicitFormula.Schema.norm_lt_norm_sub_one_of_re_lt_half'], [])
+
+### ### **THE TWO PRINTS: names 2983 (b872`s run) and 3005 (this run), in both 2983, differing 22 ; (5)(e) AS WANTED: 2,983 THE SAME AND THE 22 NEW ; CONTROLS 9 OF 9 AS WANTED.**
