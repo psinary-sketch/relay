@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 """tools/b873_route_read.py -- (R483)(3)(h): THE ROUTE READ OF b873, EACH OBJECT OF [T](0) CHECKED AT ITS FILE AND LINE.
 
-Carried from tools/b872_route_read.py (data/b873_carry_route_read.txt) and set at b873 step zero: its commit v0.65's 48e0b264 and its list of
-objects [T](0) of (R483) as the ferry gives it (data/b873_ferry.txt :61), no object of b872's left. For each object it reads the file at that
+Carried from tools/b872_route_read.py (data/b873_carry_route_read.txt) and set at b873 step zero: its commit v0.66's 244b880b and its list of
+objects [T](0) of (R483) as the texts give it (data/b873_texts.txt :2, the ferry's :61), no object of b872's left. For each object it reads the file at that
 commit in SIDE-explicit-formula (git show, read only) and finds each line at which the name is declared (def, theorem, lemma, structure,
 abbrev, class, instance, inductive or a field `name :` of a structure, the namespace's prefix dropped). It prints AT where a declaration
 stands at the line cited, AT ANOTHER LINE with both numbers where it stands elsewhere, and NOT FOUND where none stands; (3)(h) "where an
 object stands at another line or reads otherwise, the seat prints both and goes by the file". NO LINE'S TEXT IS PRINTED, so that no numeral
 of Schema/ZQ/OffZero/Box.lean or of any file of that folder is printed ((R483)(15)). Its planted controls: a name planted at a line not its
-own read AT ANOTHER LINE, a name absent read NOT FOUND, and a known declaration read AT. Beside the objects, the search of (3)(h): the names
-of the new declarations of the four groups read absent at that commit by git grep -w, their count printed.
+own read AT ANOTHER LINE, a name absent read NOT FOUND, and a known declaration read AT. A line [T](0) cites for a READ of a field (its name
+written "~name") is read for the name as a word on that line alone: READ AT THE LINE, or NOT READ THERE with the lines of the file where it is.
+Beside the objects, the search of (3)(h): the names of the new declarations of the groups read absent at that commit by git grep -w, their
+count printed, the folder Schema/Drops read absent, and the files of the tree that hold a finite sum over a set (the form of the count).
 
   python -X utf8 -u tools/b873_route_read.py dry      prints the reading, writes nothing
   python -X utf8 -u tools/b873_route_read.py write    writes data/b873_route_read.txt (new)
@@ -23,56 +25,39 @@ T = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(T)
 BANK = os.path.join(ROOT, 'data', 'b873_route_read.txt')
 EF = 'D:/SIDE-explicit-formula'
-AT = '48e0b264'
+AT = '244b880b'
 S = 'SIDEExplicitFormula/'
 NL = '\n'
-# ### [T](0) of (R483) as the ferry gives it (data/b873_ferry.txt :61), file by file; the second form's counts at ClassChar :71 to :115 and the
-# ### control's counts at CoeffSign :178 to :190 named by the seat from the file (the ferry names them by their values)
+# ### [T](0) of (R483) as the texts give it (data/b873_texts.txt :2), file by file; a path opening "=" is the repository's own (Zeta23's);
+# ### a name opening "~" is a field READ at the line cited, not declared there; a name None is a line cited with no name (the end of a proof)
 OBJECTS = (
-    ('Schema/ZQ/Family.lean', (('control', 55), ('famR', 58), ('famR_control', 170), ('famR_control_fun', 176), ('famArch', 131),
-                               ('famArch_control', 192))),
-    ('Schema/EpsteinZQ.lean', (('rQ', 59), ('primeTermQ', 112))),
-    ('Schema/ZQ/EF/FamStatement.lean', (('formTwoOneThree', 47), ('famR_formTwoOneThree_one', 65))),
-    ('Schema/ZQ/LogDeriv.lean', (('rQ_one', 56), ('cQ', 63))),
-    ('Schema/ZQ/Mechanism/NoEuler.lean', (('rQ_two', 81), ('rQ_three', 85), ('rQ_six', 89), ('rQ_six_ne', 94), ('zq_coeff_not_multiplicative', 99),
-                                          ('rQ_half_one', 107))),
-    ('Schema/ZQ/MultLogDeriv.lean', (('lc', 36), ('lc_eq_zero_of_not_isPrimePow', 174), ('cQ_eq_lc', 195), ('mul_of_lc_eq_zero', 345),
-                                     ('lc_eq_zero_iff_mul', 350))),
-    ('Schema/ZQ/EF/FamCoeffControl.lean', (('famC_control', 21), ('famC_control_fun', 38))),
-    ('Schema/Field23.lean', (('field23Config', 67), ('field23_beside_control', 111))),
-    ('Schema/Field23/FamSide.lean', (('c23', 183), ('c23_nonneg', 193), ('field23_rhs_fam', 233), ('field23_minus_control', 242),
-                                     ('field23_one_sign_fam', 249))),
+    ('=Zeta23/Defs.lean', (('paperFT', 60), ('gammaOf', 121), ('reflect', 124), ('ZeroConfig', 136), ('one_le_mult', 141), ('strip', 142),
+                           ('reflect_mem', 143), ('mult_reflect', 144), ('finite_window', 146), ('window', 153), ('N', 162))),
+    ('RestBound.lean', (('HCount', 44), ('~finite_window', 194), ('~strip', 311))),
+    ('Schema/Config.lean', (('WeilConfig', 24), ('ef', 28), ('count', 31), ('target_iff', 34), ('h2_sign_cfg', 41), ('online', 44),
+                            ('zeroSide_cfg_eq', 47), ('online_imp_h2_sign_cfg', 52), (None, 74))),
+    ('Schema/Converse.lean', (('dominant_summable_cfg', 28), ('~one_le_mult', 170), ('h2_sign_cfg_imp_online', 237), ('h2_sign_cfg_iff_online', 260))),
+    ('Schema/Detector.lean', (('detectorBase', 40), ('base_nonzero_at_width', 44), ('not_h2_sign_cfg_of_offline', 120))),
     ('H2Sign.lean', (('classK', 24),)),
-    ('B321Identity.lean', (('poleTerm', 29),)),
-    ('Schema/Field23/ClassChar.lean', (('psiA', 40), ('bound213', 49), ('famR213_of', 59), ('famR213_two', 71), ('famR213_three', 82),
-                                       ('famR213_four', 93), ('famR213_six', 104), ('famR213_eight', 115), ('psiA_one', 128), ('psiA_two', 133),
-                                       ('psiA_three', 138), ('psiA_six', 148), ('lc_psiA_two', 167), ('lc_psiA_three', 173), ('lc_psiA_four', 179),
-                                       ('lc_psiA_six', 185), ('lc_psiA_eight', 191), ('psiA_six_mul', 210), ('cQ_six_ne_zero', 214),
-                                       ('psiA_mul_where_control_not', 221))),
-    ('Schema/Field23/ThreeChars.lean', (('three_criterion', 113), ('three_beside_control', 137))),
-    ('Schema/Field23/ThreeWeights.lean', (('threeWeight', 44), ('threeWeight_primeTerm', 52), ('three_side_joined', 63), ('quad23_four', 79),
-                                          ('vonMangoldt_four', 87), ('not_isPrimePow_six', 97), ('vonMangoldt_six', 101), ('c23_two', 107),
-                                          ('c23_three', 114), ('c23_four', 121), ('c23_six', 128), ('c23_eight', 133), ('threeWeight_values', 167),
-                                          ('threeWeight_beside_control', 175))),
-    ('Schema/ZQ/Mechanism/CoeffSign.lean', (('rQ_twelve', 178), ('rQ_sixteen', 182), ('rQ_twenty_four', 186), ('rQ_forty_eight', 190),
-                                            ('cQ_twelve', 259), ('cQ_sixteen', 266), ('cQ_twenty_four', 272), ('cQ_forty_eight', 281))),
-    ('Window/CQLeast.lean', (('cQ_least_negative', 30),)),
-    ('Schema/ZQ/Zeros.lean', (('zqZeroConfig', 319),)),
-    ('Schema/ZQ/OffZero/SP4.lean', (('zq_offline_zero', 32),)),
-    ('Schema/ZQ/OffZero/Carrier.lean', (('carrier_of_box', 21),)),
-    ('Schema/ZQ/OffZero/Located.lean', (('zq_offline_zero_located', 25),)),
-    ('Schema/ZQ/OffZero/Box.lean', (('x0', 21), ('x1', 22), ('y0', 23), ('y1', 24))))
-# ### (3)(h) "THE SEAT SEARCHES THE TREE BEFORE IT WRITES A DEFINITION": the new names of the four groups, each to read absent at AT
-NEW_NAMES = ('fieldA', 'planeA', 'fieldA_one', 'fieldA_two', 'fieldA_three', 'fieldA_six', 'fieldA_values', 'planeA_one', 'planeA_zero_end',
-             'planeA_one_end', 'planeA_two', 'planeA_three', 'planeA_six', 'planeA_values', 'control_on_plane', 'plane_statement',
-             'plane_with_control', 'plane_span', 'plane_control_third', 'plane_control_zero', 'lc_fieldA_one', 'lc_fieldA_two',
-             'lc_fieldA_three', 'lc_fieldA_six', 'plane_control_weights', 'c23_off_primePow', 'control_weight_iff_mul', 'control_weight_six',
-             'prime_term_alone', 'half_lt_x0', 'zq_zero_right_of_line_located', 'zq_zero_right_of_line', 'bound213_high', 'famR213_twelve',
-             'famR213_sixteen', 'famR213_twenty_four', 'famR213_forty_eight', 'psiA_twelve', 'psiA_sixteen', 'psiA_twenty_four',
-             'psiA_forty_eight', 'lc_psiA_twelve', 'lc_psiA_sixteen', 'lc_psiA_twenty_four', 'lc_psiA_forty_eight', 'not_isPrimePow_twelve',
-             'not_isPrimePow_twenty_four', 'not_isPrimePow_forty_eight', 'quad23_sixteen', 'vonMangoldt_sixteen', 'c23_twelve', 'c23_sixteen',
-             'c23_twenty_four', 'c23_forty_eight', 'threeWeight_twelve', 'threeWeight_sixteen', 'threeWeight_twenty_four',
-             'threeWeight_forty_eight', 'threeWeight_high_values', 'threeWeight_high_beside_control')
+    ('=Zeta23/ExplicitFormula.lean', (('weilTest', 68), ('paperFT_weilTest', 205), ('weilTest_contDiff', 254), ('weilTest_hasCompactSupport', 261))),
+    ('PowerWindow.lean', (('classK_of_real_even', 52), ('off_finite_above', 331), ('~finite_window', 336), ('~strip', 339), ('plateau_dominant', 385))),
+    ('PowerLimit.lean', (('~reflect_mem', 234), ('~strip', 813), ('weighted_summable', 934))),
+    ('Product.lean', (('~reflect_mem', 39), ('~mult_reflect', 49))),
+    ('=Zeta23/WeilEF/VerticalLine.lean', (('differentiable_paperFT', 513),)),
+    ('DecayBound.lean', (('paperFT_decay', 63),)),
+    ('SaltCheckSimplicity.lean', (('toyCfg', 84), ('toy_online', 92))),
+    ('Schema/DetectorDrops.lean', (('classK_zero', 44), ('WeilConfigNoEF', 52), ('drop_ef_witness', 68), ('WeilConfigNoTarget', 89),
+                                   ('toWeilConfig', 96), ('drop_target_iff_holds', 106), ('classK_noK2', 113), ('classK_noK3', 118),
+                                   ('drop_K2_holds', 139), ('drop_K3_holds', 148), ('classK_noK4', 159), ('drop_K4_witness', 173))),
+    ('Schema/Instances.lean', (('zetaWeilConfig', 25),)),
+    ('Schema/ZQ/Zeros.lean', (('zqZeroConfig', 319),)))
+# ### (3)(h) "THE SEAT SEARCHES THE TREE BEFORE IT WRITES A DEFINITION": the new names of the groups as drafted (groups (a) and (b)) and the
+# ### names the ruling proposes for (c) and (d), each to read absent at AT
+NEW_NAMES = ('cfgCount', 'hcount_iff_cfgCount', 'WeilConfigNoOneLe', 'toNoOneLe', 'toNoOneLe_carrier', 'toNoOneLe_mult', 'toNoOneLe_rhs',
+             'reflect_real', 'cfgCount_zero', 'pairCarrier', 'mem_pairCarrier', 'pairCarrier_finite', 'quarter_mem', 'noOneLeWitness',
+             'noOneLeWitness_not_one_le_mult', 'drop_one_le_mult_witness', 'classK_noK1', 'classK_sub_noK1', 'WeilConfigAllTests', 'efAll',
+             'drop_K1_holds_allTests', 'allTests_classK_iff_online', 'WeilConfigNoWindow')
+DROPS = 'SIDEExplicitFormula/Schema/Drops'
 KW = r'(?:def|theorem|lemma|structure|abbrev|class|instance|inductive|axiom|opaque)'
 
 
@@ -103,6 +88,12 @@ def word(src, name, line):
         return 'FILE NOT FOUND'
     if name is None:
         return 'A LINE CITED WITH NO NAME: the file holds %d lines, the line %s' % (len(src), 'STANDS' if line <= len(src) else 'PAST THE END')
+    if name.startswith('~'):
+        wd = re.compile(r'(?<![\w.])(?:[\w]+\.)*' + re.escape(name[1:]) + r'(?![\w\'])')
+        hit = [i for i, l in enumerate(src, 1) if wd.search(l)]
+        if line in hit:
+            return 'READ AT THE LINE'
+        return 'NOT READ THERE: the name stands as a word at %s' % (', '.join(':%d' % x for x in hit[:12]) or 'no line')
     at = decl_lines(src, name)
     if line in at:
         return 'AT'
@@ -118,6 +109,8 @@ def controls():
             ('a name absent read NOT FOUND', word(src, 'qux', 2) == 'NOT FOUND'),
             ('a prefix of a name not read as the name', word(src, 'foo', 2) == 'NOT FOUND'),
             ('a field of a structure read AT', word(src, 'carrier', 6) == 'AT'),
+            ('a field read at its line read READ AT THE LINE', word(src + ['  exact Z.carrier x'], '~carrier', 7) == 'READ AT THE LINE'),
+            ('a field planted at a line that does not read it read NOT READ THERE', word(src, '~carrier', 2).startswith('NOT READ THERE')),
             ('the tree search finds a name that stands (psiA, a positive control)', grep_count('psiA') > 0)]
 
 
@@ -125,33 +118,44 @@ def main(argv):
     if argv not in (['dry'], ['write']):
         sys.exit(__doc__)
     ctl = controls()
-    L = ['b873 -- THE ROUTE READ OF (R483)(3)(h): EACH OBJECT OF [T](0) AT ITS FILE AND LINE IN SIDE-explicit-formula AT %s (v0.65, main`s head), by tools/b873_route_read.py' % AT, '',
-         '### git show, read only; no line`s text printed (no numeral of Schema/ZQ/OffZero/ printed, (R483)(15)); the file governs where the line differs.',
-         '### The seat`s reads before it writes, made in the session before this bank by the Read tool and git grep at the kernel`s clone: ClassChar.lean',
-         '### whole; FamSide.lean at :1 to :40 and :176 to :255; MultLogDeriv.lean at :34 to :47, :170 to :197 and :340 to :354; NoEuler.lean at :76 to',
-         '### :115; FamCoeffControl.lean whole; FamStatement.lean at :47 and :65 by git grep; ThreeWeights.lean whole; CoeffSign.lean at the values of',
-         '### [T](4) by git grep; Window/CQLeast.lean at :14 to :47 by git grep; Located.lean, Carrier.lean and Box.lean with every numeral masked.',
-         '### THE SEARCH OF THE TREE (3)(h) for the sequence (r0 + 2 r1)/2 and for a combination of two sequences by a real parameter: no definition',
-         '### named fieldA or planeA and none matching plane, combo, lerp or segment; the new names of the four groups below, each read by git grep -w.', '',
+    L = ['b873 -- THE ROUTE READ OF (R483)(3)(h): EACH OBJECT OF [T](0) AT ITS FILE AND LINE IN SIDE-explicit-formula AT %s (v0.66, main`s head), by tools/b873_route_read.py' % AT, '',
+         '### git show, read only; no line`s text printed (no numeral of Schema/ZQ/OffZero/ and none of the toy point printed, (R483)(15)); the file governs where the line differs.',
+         '### The seat`s reads before it writes ((3)(h)), made in the session before this bank by the Read tool and the search tool at the kernel`s clone, at',
+         '### main`s head: Schema/DetectorDrops.lean whole; Schema/Config.lean whole; Zeta23/Defs.lean at :118 to :177; RestBound.lean at :44, and the fields',
+         '### of the zero configuration across the tree, by the search tool; Schema/Converse.lean whole; SaltCheckSimplicity.lean at :82 to :93, no numeral',
+         '### of its point printed; Zeta23/ExplicitFormula.lean at :64 to :73 and :200 to :265; H2Sign.lean at :24, by the search tool.',
+         '### THE SEARCH OF THE TREE (3)(h) for a count over a carrier and a multiplicity, a structure that lacks a field of the zero configuration and a',
+         '### test class with evenness removed: the new names below, each read by git grep -w; the folder Schema/Drops; and the files that hold a finite',
+         '### sum over a set, the form of the count.', '',
          '## THE CONTROLS']
     L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
     L += ['', '## THE OBJECTS: name | file | cited line | reading']
-    n = {'AT': 0, 'OTHER': 0, 'NOT': 0, 'LINE': 0}
+    n = {'AT': 0, 'OTHER': 0, 'NOT': 0, 'LINE': 0, 'READ': 0, 'NOTREAD': 0}
     for f, objs in OBJECTS:
         src = show(f)
         for name, line in objs:
             w = word(src, name, line)
-            k = 'AT' if w == 'AT' else 'OTHER' if w.startswith('AT ANOTHER') else 'LINE' if w.startswith('A LINE') else 'NOT'
+            k = ('AT' if w == 'AT' else 'OTHER' if w.startswith('AT ANOTHER') else 'LINE' if w.startswith('A LINE') else
+                 'READ' if w == 'READ AT THE LINE' else 'NOTREAD' if w.startswith('NOT READ THERE') else 'NOT')
             n[k] += 1
             L.append('  %s | %s | :%d | %s' % (name or '(a line)', path(f), line, w))
     tot = sum(n.values())
     hits = [(nm, grep_count(nm)) for nm in NEW_NAMES]
     stand = [(nm, c) for nm, c in hits if c]
-    L += ['', '## THE SEARCH OF THE TREE AT %s FOR THE NEW NAMES OF THE FOUR GROUPS (git grep -w over SIDEExplicitFormula/)' % AT,
-          '  names searched %d ; names standing %d%s' % (len(hits), len(stand), (': ' + ', '.join('%s (%d)' % x for x in stand)) if stand else '')]
+    tr = subprocess.run(['git', '-C', EF, 'ls-tree', '-d', '--name-only', AT, DROPS], capture_output=True, text=True, encoding='utf-8')
+    drops = 'STANDS' if tr.stdout.strip() else 'ABSENT'
+    fs = subprocess.run(['git', '-C', EF, 'grep', '-l', '∑ᶠ', AT, '--', 'SIDEExplicitFormula', 'Zeta23'], capture_output=True, text=True,
+                        encoding='utf-8', errors='replace')
+    fsum = sorted(l.split(':', 1)[1] for l in fs.stdout.split(NL) if l.strip())
+    L += ['', '## THE SEARCH OF THE TREE AT %s FOR THE NEW NAMES OF THE GROUPS (git grep -w over SIDEExplicitFormula/)' % AT,
+          '  names searched %d ; names standing %d%s' % (len(hits), len(stand), (': ' + ', '.join('%s (%d)' % x for x in stand)) if stand else ''),
+          '  the folder %s at %s: %s' % (DROPS, AT, drops),
+          '  the files that hold a finite sum over a set (git grep -l of the finite sum`s sign over SIDEExplicitFormula/ and Zeta23/): %d: %s' % (
+              len(fsum), ', '.join(fsum) or 'none')]
     cok = sum(1 for _w, o in ctl if o)
-    L += ['', '### ### **THE ROUTE READ: OBJECTS %d ; AT %d ; AT ANOTHER LINE %d ; NOT FOUND %d ; LINES CITED WITH NO NAME %d ; NEW NAMES %d, STANDING %d ; CONTROLS %d OF %d AS WANTED.**'
-          % (tot, n['AT'], n['OTHER'], n['NOT'], n['LINE'], len(hits), len(stand), cok, len(ctl))]
+    L += ['', '### ### **THE ROUTE READ: OBJECTS %d ; AT %d ; AT ANOTHER LINE %d ; NOT FOUND %d ; FIELDS READ AT THE LINE %d ; NOT READ THERE %d ; LINES CITED WITH NO NAME %d ; '
+          'NEW NAMES %d, STANDING %d ; Schema/Drops %s ; CONTROLS %d OF %d AS WANTED.**'
+          % (tot, n['AT'], n['OTHER'], n['NOT'], n['READ'], n['NOTREAD'], n['LINE'], len(hits), len(stand), drops, cok, len(ctl))]
     t = NL.join(L) + NL
     print(t)
     if cok != len(ctl):
