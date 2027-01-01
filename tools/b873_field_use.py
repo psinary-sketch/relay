@@ -263,7 +263,7 @@ def controls(rows_real=None):
                 [x[:4] for x in g('strip')] == [('Planted.lean', 1, 'PROJECTION', 'inbox'), ('X.lean', 3, 'PATTERN', 'step_two')]))
     out.append(('a read by the forward half alone read YES for it and NO for the converse, a library namespace`s count not read, the schema`s by name read (count)',
                 g('count') == [('Config.lean', 2, 'PROJECTION', 'online_imp_h2_sign_cfg', ['NO', 'YES']), ('Config.lean', 4, 'PROJECTION', 'byname', ['NO', 'NO'])]))
-    out.append(('a line of a file under Schema/ZQ/ printed with its numeral masked', [l for p, _i, _h, _d, _c, l in rows['strip'] if 'ZQ' in p] == ['theorem inbox (Z : Z0) : R := Z.strip #']))
+    out.append(('a line of a file under Schema/ZQ/ printed with its numeral masked', [l for p, _i, _h, _d, _c, l in rows['strip'] if 'ZQ' in p] == ['theorem inbox (Z : Z#) : R := Z.strip #']))   # ### mended at its first control run: every numeral of the line masked, the planted type's among them
     out.append(('strip_comments keeps the count of lines and strips a nested block', strip_comments('a /- b /- c -/ d -/ e\nf -- g\nh').split(NL) == ['a' + ' ' * 19 + 'e', 'f     ', 'h']))
     if rows_real is not None:
         for f, p, i in CONTROLS:

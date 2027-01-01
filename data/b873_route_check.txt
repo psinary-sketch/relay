@@ -1,0 +1,42 @@
+b873 -- THE ROUTE CHECK, (R483)(5)(a), by tools/b873_route_check.py at SIDE-explicit-formula e3c0ed39 (the branch push-b873-line)
+
+### read only, by git show at the commit; comments blanked before the code is read; no numeral of the toy point or of the box printed ((15)).
+
+## THE CONTROLS
+  (R1) a hypothesis on riemannZeta read ABOUT A FUNCTION, a configuration, variables and classK alone read no hypothesis: AS WANTED
+  (R2) a witness with no binder opening with ∃ read YES, one with a binder and one opening with ∀ read NO: AS WANTED
+  (R3) the two called by name read YES, a name in a comment alone NO, a statement of h2_sign_cfg_iff_online proved again caught: AS WANTED
+  (R4) a proof Iff.rfl and one by unfold and rfl read YES, one by simp NO: AS WANTED
+  (R5) a statement naming zetaWeilConfig and one naming riemannZeta read YES, one naming neither NO: AS WANTED
+
+## SIDEExplicitFormula/Schema/Drops/CfgCount.lean -- 155 lines, 11 theorems
+  hcount_iff_cfgCount  :36  binders (Z : Zeta23.ZeroConfig)[CONFIG] (A₀ : ℝ)[VAR]
+  toNoOneLe_carrier  :72  binders (C : WeilConfig)[CONFIG]
+  toNoOneLe_mult  :75  binders (C : WeilConfig)[CONFIG]
+  toNoOneLe_rhs  :78  binders (C : WeilConfig)[CONFIG]
+  reflect_real  :83  binders (a : ℝ)[VAR]
+  cfgCount_zero  :90  binders (S : Set ℂ)[VAR]
+  mem_pairCarrier  :99  binders (ρ : ℂ)[VAR]
+  pairCarrier_finite  :102  binders (none)
+  quarter_mem  :106  binders (none)
+  noOneLeWitness_not_one_le_mult  :135  binders (none)
+  drop_one_le_mult_witness  :144  binders (none)
+
+## SIDEExplicitFormula/Schema/Drops/EvenTests.lean -- 101 lines, 3 theorems
+  classK_sub_noK1  :37  binders {k : ℝ → ℂ}[VAR] (hk : B321.classK k)[TESTCLASS]
+  drop_K1_holds_allTests  :66  binders (C : WeilConfigAllTests)[CONFIG]
+  allTests_classK_iff_online  :95  binders (C : WeilConfigAllTests)[CONFIG]
+
+## SIDEExplicitFormula/Schema/Drops/EvenWitness.lean -- NOT AT THIS COMMIT
+
+## SIDEExplicitFormula/Schema/Drops/NoWindow.lean -- NOT AT THIS COMMIT
+
+## THE HYPOTHESES BOUND BY THE NEW THEOREMS, beyond their variables, their configurations and the test class: 0
+
+## (R1) A NEW THEOREM BINDS A HYPOTHESIS THAT IS A STATEMENT ABOUT A FUNCTION, THE TEST CLASS ASIDE: NO
+## (R2) EACH WITNESS BINDS NOTHING, ITS STATEMENT OPENING WITH ITS QUANTIFIER: YES ; drop_one_le_mult_witness at CfgCount.lean :144 binds nothing, opens with its quantifier ; drop_K1_witness NOT BUILT ; drop_finite_window_witness NOT BUILT
+## (R3) h2_sign_cfg_imp_online AND h2_sign_cfg_iff_online CALLED BY NAME, NEITHER PROVED A SECOND TIME: YES EvenTests.lean :70 h2_sign_cfg_imp_online, EvenTests.lean :97 h2_sign_cfg_iff_online
+## (R4) THE COUNT`S EQUIVALENCE PROVED BY THE DEFINITIONS ALONE: YES, hcount_iff_cfgCount at CfgCount.lean :36, its proof whole: := Iff.rfl
+## (R5) A NEW STATEMENT NAMES zetaWeilConfig, THE CONTROL`S CONFIGURATION OR THE ZEROS OF A FUNCTION: NO
+
+### ### **THE ROUTE CHECK: theorems 14 in 2 files (2 not at this commit) ; (R1) NO ; (R2) YES ; (R3) YES ; (R4) YES ; (R5) NO ; AS THE EXPECTATIONS NAME (N6): YES.**
