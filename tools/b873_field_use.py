@@ -140,23 +140,37 @@ def holder(ds, line):
     return k[-1] if k else None
 
 
+# ### mended at b873 after the first dry run that finished: a kernel declaration whose name is a library name's last part (a `sum` of
+# ### configurations, reached by `Finset.sum`) was read as called; a part that stands straight after one of these namespaces in its
+# ### identifier is a call of the library's name and gives an edge of the by-name reading alone, not of the strict one
+LIB = ('Finset', 'Finsupp', 'Set', 'List', 'Multiset', 'Nat', 'Int', 'Real', 'Complex', 'Function', 'Filter', 'MeasureTheory', 'Summable',
+       'HasSum', 'Polynomial', 'Matrix', 'Fin', 'Option', 'Prod', 'Equiv', 'Submodule', 'Finite', 'Fintype', 'Metric', 'Asymptotics',
+       'intervalIntegral', 'Topology', 'ContinuousLinearMap', 'Module', 'Basis', 'Order', 'Iff', 'Eq', 'Or', 'And', 'Exists', 'Classical')
+
+
 def calls_of(C, D, by):
-    """{(file, line): set of (file, line)} by name, from each declaration's body."""
-    G = {}
+    """({(file, line): set of (file, line)} by name, the same with the edges a library namespace alone gives left out), from each
+    declaration's body."""
+    G, S = {}, {}
     for p, ds in D.items():
         src = C[p][1]
         for j, (i, _k, nm) in enumerate(ds):
             end = ds[j + 1][0] - 1 if j + 1 < len(ds) else len(src)
             body = NL.join(src[i - 1:end])
             body = body.split(nm, 1)[1] if nm in body else body
-            tgt = set()
+            tgt, strict = set(), set()
             for w in IDENT.findall(body):
-                for part in set(w.split('.')):
+                segs = w.split('.')
+                for k, part in enumerate(segs):
+                    lib = k > 0 and segs[k - 1] in LIB
                     for (q, qi, qn) in by.get(part, ()):
                         if (q, qi) != (p, i):
                             tgt.add((q, qi))
+                            if not lib:
+                                strict.add((q, qi))
             G[(p, i)] = tgt
-    return G
+            S[(p, i)] = strict
+    return G, S
 
 
 def chains(G, root):
@@ -171,16 +185,18 @@ def chains(G, root):
     return par
 
 
-def chain_text(par, node, names, by):
+def chain_text(par, node, names, by, S=None):
     path = []
     while node is not None:
         path.append(node)
         node = par[node]
+    path.reverse()
     out = []
-    for n in reversed(path):
+    for k_, n in enumerate(path):
         nm = names[n]
         k = len(by.get(nm.split('.')[-1], ()))
-        out.append(nm + (' (AMBIGUOUS %d)' % k if k > 1 else ''))
+        lib = S is not None and k_ > 0 and n not in S.get(path[k_ - 1], ())
+        out.append(nm + (' (AMBIGUOUS %d)' % k if k > 1 else '') + (' [BY A LIBRARY NAME]' if lib else ''))
     return ' -> '.join(out)
 
 
@@ -189,12 +205,12 @@ def build(rev, C=None):
     C = corpus(full) if C is None else C
     D, by = declarations(C)
     names = {(p, i): nm for p, ds in D.items() for (i, _k, nm) in ds}
-    G = calls_of(C, D, by)
+    G, S = calls_of(C, D, by)
     roots = []
     for nm, p in ROOTS:
         k = [(p, i) for (i, _k, n) in D.get(p, []) if n == nm]
         roots.append((nm, p, k[0] if len(k) == 1 else None))
-    pars = [(nm, chains(G, r) if r else None) for nm, _p, r in roots]
+    pars = [(nm, chains(G, r) if r else None, chains(S, r) if r else None) for nm, _p, r in roots]
     rows = {}
     for f in FIELDS + tuple(c[0] for c in CONTROLS):
         rs = []
@@ -203,13 +219,13 @@ def build(rev, C=None):
                 h = holder(D[p], i)
                 node = (p, h[0]) if h else None
                 calls = []
-                for nm, par in pars:
+                for nm, par, spar in pars:
                     if par is None:
-                        calls.append((nm, 'NOT TRACED (the root not found once)'))
-                    elif node in par:
-                        calls.append((nm, 'YES: ' + chain_text(par, node, names, by)))
+                        calls.append((nm, 'NOT TRACED (the root not found once)', 'NOT TRACED'))
                     else:
-                        calls.append((nm, 'NO'))
+                        by_name = ('YES: ' + chain_text(par, node, names, by, S)) if node in par else 'NO'
+                        strict = ('YES: ' + chain_text(spar, node, names, by)) if node in spar else 'NO'
+                        calls.append((nm, by_name, strict))
                 rs.append((p, i, how, h[2] if h else '(no declaration above)', calls, mask(p, C[p][0][i - 1].strip())))
         rows[f] = rs
     return full, roots, rows
@@ -219,7 +235,9 @@ def render(full, roots, rows, ctl):
     L = ['b873 -- (R483)(6)(c): WHERE THE CONVERSE USES EACH FIELD THAT STAYS NOT DECIDED, READ IN SIDE-explicit-formula AT %s (tools/b873_field_use.py)' % full[:8], '',
          '### Every Lean file of the tree at the commit but Schema/Instances.lean, comments stripped; a read is a projection `X.field` or a part of an',
          '### anonymous constructor that names the field. The calls are read by name, a name`s last part taken as a call of each declaration of that',
-         '### name (AMBIGUOUS n where n share it): YES carries its chain; NO means no chain by name. The bank says of no row that it holds or fails.',
+         '### name (AMBIGUOUS n where n share it): YES carries its chain; NO means no chain by name. A link reached only by a library namespace',
+         '### (Finset.sum calling a kernel `sum`) is marked [BY A LIBRARY NAME], and THE STRICT READING, beside it, is the same read with those links',
+         '### left out. The bank says of no row that it holds or fails.',
          '### A line of a file under Schema/ZQ/ or of SaltCheckSimplicity.lean is printed with each numeral masked; lines are printed for strip alone.', '',
          '## THE CONTROLS, BEFORE THE ROWS']
     L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
@@ -231,15 +249,19 @@ def render(full, roots, rows, ctl):
         rs = rows[f]
         decls = sorted(set((p, d) for p, _i, _h, d, _c, _l in rs))
         ycount = [sum(1 for r in rs if r[4][k][1].startswith('YES')) for k in range(len(ROOTS))]
-        L += ['', '## %s%s -- reads %d in %d declarations ; read in a declaration %s calls %d, %s calls %d' % (
-            f, ' (A CONTROL ON THE READ)' if f in [c[0] for c in CONTROLS] else '', len(rs), len(decls), ROOTS[0][0], ycount[0], ROOTS[1][0], ycount[1])]
+        scount = [sum(1 for r in rs if r[4][k][2].startswith('YES')) for k in range(len(ROOTS))]
+        L += ['', '## %s%s -- reads %d in %d declarations ; read in a declaration %s calls %d (strict %d), %s calls %d (strict %d)' % (
+            f, ' (A CONTROL ON THE READ)' if f in [c[0] for c in CONTROLS] else '', len(rs), len(decls), ROOTS[0][0], ycount[0], scount[0],
+            ROOTS[1][0], ycount[1], scount[1])]
         for p, i, how, d, calls, line in rs:
             L.append('  %s :%d -- %s -- in %s' % (p, i, how, d))
-            for nm, c in calls:
+            for nm, c, s in calls:
                 L.append('      %s: %s' % (nm, c))
+                if s != c:
+                    L.append('        THE STRICT READING: %s' % s)
             if f == 'strip':
                 L.append('      THE LINE: %s' % line)
-        foot.append('%s %d (%d, %d)' % (f, len(rs), ycount[0], ycount[1]))
+        foot.append('%s %d (%d, %d ; strict %d, %d)' % (f, len(rs), ycount[0], ycount[1], scount[0], scount[1]))
     L += ['', '### ### **THE FIELD-USE READ AT %s: READS (BY THE CONVERSE, BY THE FORWARD HALF) %s ; CONTROLS %d OF %d AS WANTED.**' % (
         full[:8], ' ; '.join(foot), sum(1 for _w, o in ctl if o), len(ctl))]
     return NL.join(L) + NL
@@ -253,7 +275,8 @@ def planted():
     b = ['theorem step_two (Z : Z0) : P := by', '  have := Z.reflect_mem', '  obtain ⟨c, m, o, strip, r⟩ := Z', '  exact foo',
          'structure Z0 where', '  strip : Prop']
     c = ['theorem online_imp_h2_sign_cfg (C : W) : Q := by', '  exact C.count', 'theorem libc (s : Finset N) : R := Finset.count s',
-         'theorem byname (C : W) : R := WeilConfig.count C']
+         'theorem byname (C : W) : R := WeilConfig.count C',
+         'theorem withlib (C : W) : R := by', '  exact Finset.sum C step_one', 'theorem sum (Z : Z0) : P := Z.finite_window']   # ### the plant of the library-name mend
     C = {}
     for p, s in (('SIDEExplicitFormula/Schema/Converse.lean', a), ('SIDEExplicitFormula/X.lean', b), ('SIDEExplicitFormula/Schema/Config.lean', c),
                  ('SIDEExplicitFormula/Schema/ZQ/Planted.lean', ['theorem inbox (Z : Z0) : R := Z.strip 7'])):
@@ -272,6 +295,14 @@ def controls(rows_real=None):
                 [x[:4] for x in g('strip')] == [('Planted.lean', 1, 'PROJECTION', 'inbox'), ('X.lean', 3, 'PATTERN', 'step_two')]))
     out.append(('a read by the forward half alone read YES for it and NO for the converse, a library namespace`s count not read, the schema`s by name read (count)',
                 g('count') == [('Config.lean', 2, 'PROJECTION', 'online_imp_h2_sign_cfg', ['NO', 'YES']), ('Config.lean', 4, 'PROJECTION', 'byname', ['NO', 'NO'])]))
+    # ### withlib is reached by no root, so it cannot test a chain; the root of the forward half calls nothing, so the plant stands on
+    # ### step_one: make a second corpus where the root calls withlib, whose Finset.sum reaches the kernel's `sum`
+    C2 = planted()
+    a2 = ['theorem h2_sign_cfg_imp_online (C : W) : P := by', '  exact withlib C']
+    C2['SIDEExplicitFormula/Schema/Converse.lean'] = (a2, a2)
+    _f2, _r2, rows2 = build('planted1', C2)
+    fw = [(p.rsplit('/', 1)[-1], d, calls[0][1][:3], calls[0][2][:3], '[BY A LIBRARY NAME]' in calls[0][1]) for p, _i, _h, d, calls, _l in rows2['finite_window']]
+    out.append(('a kernel `sum` reached only by Finset.sum read YES by name with its link marked, NO in the strict reading', fw == [('Config.lean', 'sum', 'YES', 'NO', True)]))
     out.append(('a line of a file under Schema/ZQ/ printed with its numeral masked', [l for p, _i, _h, _d, _c, l in rows['strip'] if 'ZQ' in p] == ['theorem inbox (Z : Z#) : R := Z.strip #']))   # ### mended at its first control run: every numeral of the line masked, the planted type's among them
     out.append(('strip_comments keeps the count of lines and strips a nested block', strip_comments('a /- b /- c -/ d -/ e\nf -- g\nh').split(NL) == ['a' + ' ' * 19 + 'e', 'f     ', 'h']))
     if rows_real is not None:
