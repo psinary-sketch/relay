@@ -2,7 +2,8 @@
 """b873_prints.py -- SET AT b873 STEP ZERO ((R483)(2)(ix), (4)(e), (5)(b), (15), [T](5)(vii)), in b832's form: THE CONTROL THAT
 REFUSES AN EDIT OF A FILE STANDING AT A TAG, ITS ALLOWANCE FOR THIS ACT the print list (print_targets.txt) and the list of imports
 (SIDEExplicitFormula.lean) where a line of it is needed, and no other file; the new Lean files of the list of (3)(g) (the worklist's
-NEW_LEAN_FILES) added; the workflow file equal to main's (48e0b264); its base v0.65 at 48e0b264. (2)(ix): "The prints tool's planted
+NEW_LEAN_FILES) added; the workflow file equal to main's (244b880b); its base v0.66 at 244b880b, b872's four files standing there and a
+difference of any caught ((R483)(2)(ja), set again before its first run; the earlier words below name v0.65 as b872 left them). (2)(ix): "The prints tool's planted
 control and its count line on Schema/ZQ/Family.lean are set back so that any difference of that file from v0.65 is caught, its 227 lines
 standing as the tag has them": Family.lean is no longer admitted at any line, its count line reads 227 at the base and at the tip and the
 file the same at both, and its planted controls read a change at one line, a line added and the five lines b872 set each caught. `differ`
@@ -52,7 +53,9 @@ import b873_worklist as K   # noqa: E402
 
 ACT = 'b873'
 EF = 'D:/SIDE-explicit-formula'
-BASE, BASE_TAG = '48e0b264', 'v0.65'   # ### (R483)(5)(b): the files differing between v0.65 and the commit to be tagged
+BASE, BASE_TAG = '244b880b', 'v0.66'   # ### (R483)(5)(b): the files differing between v0.66 and the commit to be tagged (set at b873 step zero before its first run)
+B872 = ('SIDEExplicitFormula/Schema/Field23/Plane.lean', 'SIDEExplicitFormula/Schema/Field23/PrimeTermAlone.lean',
+        'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean', 'SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean')   # ### (R483)(2)(ja): b872's four files stand at v0.66, a difference of any caught
 Z = 'SIDEExplicitFormula/Schema/ZQ/'
 FILES = [p for k, p, _part, _beside in K.NEW_LEAN_FILES if k == EF]   # ### b873: the new files of the list of (R483)(3)(g), the worklist's NEW_LEAN_FILES
 C = 'SIDEExplicitFormula/Schema/Field23/Psi/'
@@ -70,7 +73,7 @@ SIX = (('familyBody_of_a_one_b_one', 'EF/FamMain.lean'), ('familyBody_of_a_one_b
        ('familyBody_control_two_one_one', 'EF/FamMainAll.lean'), ('famC_control', 'EF/FamCoeffControl.lean'))   # ### b808's six ((R418)(4)(e), [T](5)), read word for word at v0.62 and at the head ((R440)(14))
 WF = '.github/workflows/build-module.yml'
 EDITABLE = ALLOWED_MODIFIED   # ### b873: the print list and the list of imports; the workflow file where its blob is main's; Family.lean at no line
-MAIN = '48e0b264'   # ### the kernel's main at the act's start (b872's forward move to v0.65), whose workflow file the tip's must equal
+MAIN = '244b880b'   # ### the kernel's main at the act's start (b872's forward move to v0.66), whose workflow file the tip's must equal
 OUT_DIFF = os.path.join(D, 'b873_files_differ.txt')
 NL = '\n'
 
@@ -214,7 +217,12 @@ def cmd_differ(mode, tip):
     f7 = list(f5)
     f7[18] = f7[18].replace('SINCE THE TAG', 'BEFORE THE TAG')
     f8 = list(f5) + ['planted']
-    ctl = [('Family.lean at v0.65 of 227 lines (the count line)', len(fb) == FAM_LINES),
+    ctl = [('Family.lean at v0.66 of 227 lines (the count line)', len(fb) == FAM_LINES),
+           ('each of b872`s four files edited caught', all(bool(differ_rows(b829_st + [('M', p)])[1]) for p in B872)),
+           ('each of b872`s four files standing at v0.66', all(git('ls-tree', '--name-only', base, p).strip() == p for p in B872)),
+           ('Schema/DetectorDrops.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/DetectorDrops.lean')])[1])),
+           ('Schema/Converse.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Converse.lean')])[1])),
+           ('a new file in Schema/Drops outside the list caught', bool(differ_rows(b829_st + [('A', 'SIDEExplicitFormula/Schema/Drops/Planted.lean')])[1])),
            ('Family.lean edited at b872`s five lines caught (the plant set back)', fb != f5 and bool(differ_rows([('M', FAM)], True, False)[1])),
            ('Family.lean edited at one line (:18) caught', fb != f6 and bool(differ_rows([('M', FAM)], True, False)[1])),
            ('Family.lean with a line added caught (the count 227)', len(f8) != FAM_LINES and bool(differ_rows([('M', FAM)], True, False)[1])),
@@ -246,7 +254,7 @@ def cmd_differ(mode, tip):
            ('lakefile.toml edited caught', bool(differ_rows([('M', 'lakefile.toml')])[1])),
            ('lake-manifest.json edited caught', bool(differ_rows([('M', 'lake-manifest.json')])[1])),
            ('lean-toolchain edited caught', bool(differ_rows([('M', 'lean-toolchain')])[1])),
-           ('the workflow at v0.65 read the same as main`s (main at v0.65`s commit)', wf_base == wf_main_blob),
+           ('the workflow at v0.66 read the same as main`s (main at v0.66`s commit)', wf_base == wf_main_blob),
            ('ClassChar.lean edited caught ((3)(e): b825`s files not edited)', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/ClassChar.lean')])[1])),
            ('Duplication.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/Duplication.lean')])[1])),
            ('FamSide.lean edited caught', bool(differ_rows(b829_st + [('M', 'SIDEExplicitFormula/Schema/Field23/FamSide.lean')])[1])),
@@ -264,8 +272,8 @@ def cmd_differ(mode, tip):
     new = sorted(n for n in d1 if n not in d0)
     s0, s1 = statements(base), statements(tip)
     same = [a is not None and a == b for a, b in zip(s0, s1)]
-    ctl += [('a name of v0.65 planted absent caught', bool([n for n in list(d0) + ['planted_name_b873'] if n not in d1])),
-            ('each of the six found at v0.65', all(a is not None for a in s0)),
+    ctl += [('a name of v0.66 planted absent caught', bool([n for n in list(d0) + ['planted_name_b873'] if n not in d1])),
+            ('each of the six found at v0.66', all(a is not None for a in s0)),
             ('a statement planted altered caught', s0[0] is not None and (s0[0] + ' ') != s1[0])]
     cok = sum(1 for _w, o in ctl if o)
     num = git('diff', '--numstat', '--no-renames', base, tip)

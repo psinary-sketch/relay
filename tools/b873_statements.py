@@ -6,10 +6,10 @@ written). SET AT b873 STEP ZERO from b872's tool as the fold carried it (data/b8
 (i) EVERY DECLARATION of those files, each to its `:=`, with its name, its kind, its file and its line, in the order of the files as the
 build wrote them.
 (ii) THE STATEMENTS A PAPER MAY CITE, set apart at the head, each whole with the lines of its docstring: CITE below, the clause's list in its
-order (the plane statement; the control in the plane; the two with the control's failure of the rule in one statement; the statement over
-the whole span; the field's weight off the prime powers; the control's weight and the product rule; the joining statement; and, where
-built, the box's two statements and the values at 12, 16, 24 and 48 beside the control's). An item "where built" whose file does not stand
-at the commit is printed NOT BUILT and is no miss.
+order (the count over carrier and multiplicity with its equivalence to the schema's; the witness of one_le_mult; the statement of (K1)
+over the formula at every test; and, where built, the witness of (K1) and the witness of finite_window, the last with the lines of its
+docstring that say what it is; set again at b873 step zero before the first run). An item "where built" whose file does not stand at the
+commit is printed NOT BUILT and is no miss.
 (iii) FOR EACH OF THOSE, ITS HYPOTHESES as the file binds them (the binder groups before the statement's colon), printed, and the readings
 of the route check of (5)(a) by its bank and line (ROUTE below, read from its bank at the run).
 (iv) FOR THE JOINING STATEMENT (CRITERION below, the carried name kept), the names its proof body calls, read from the file, each with its
@@ -41,16 +41,16 @@ FILES = list(LISTED)
 OUT = os.path.join(D, 'b873_statements.txt')
 NL = '\n'
 # ### (5)(ii): the clause's items, each with the names the seat reads as answering it (the order the clause gives)
-CITE = (('the plane statement', ('plane_statement',), None),   # ### SET AT b873 step zero, (R483)(6)(a), in the clause's order; the third field: the file of an item "where built"
-        ('the control in the plane', ('control_on_plane',), None),
-        ('the two with the control`s failure of the rule in one statement', ('plane_with_control',), None),
-        ('the statement over the whole span', ('plane_span',), None),
-        ('the field`s weight off the prime powers', ('c23_off_primePow',), None),
-        ('the control`s weight and the product rule', ('control_weight_iff_mul', 'control_weight_six'), None),
-        ('the joining statement', ('prime_term_alone',), None),
-        ('the box`s two statements, where built', ('half_lt_x0', 'zq_zero_right_of_line', 'zq_zero_right_of_line_located'), 'SIDEExplicitFormula/Schema/ZQ/OffZero/RightOfLine.lean'),
-        ('the values at 12, 16, 24 and 48 beside the control`s, where built', ('threeWeight_high_values', 'threeWeight_high_beside_control'), 'SIDEExplicitFormula/Schema/Field23/ThreeWeightsHigh.lean'))
-CRITERION = 'prime_term_alone'   # ### (R483)(6)(a): the joining statement, whose proof body's calls the bank lists
+CITE = (('the count over carrier and multiplicity with its equivalence to the schema`s', ('cfgCount', 'hcount_iff_cfgCount'), None),   # ### SET AT b873 step zero before its first run, (R483)(6)(a), in the clause's order; the third field: the file of an item "where built"
+        ('the witness of one_le_mult', ('drop_one_le_mult_witness',), None),
+        ('the statement of (K1) over the formula at every test', ('drop_K1_holds_allTests',), None),
+        ('the witness of (K1), where built', ('drop_K1_witness',), 'SIDEExplicitFormula/Schema/Drops/EvenWitness.lean'),
+        ('the witness of finite_window, where built, with the lines of its docstring that say what it is', ('drop_finite_window_witness',), 'SIDEExplicitFormula/Schema/Drops/NoWindow.lean'))
+CRITERION = 'drop_K1_holds_allTests'   # ### (R483)(6)(a): "FOR THE STATEMENT OF (K1), the names its proof body calls, read from the file, each with its file and line"
+# ### b873: the kernel's names the statement of (K1) may call, each read at its file at the commit (the build's own names are read from the new files)
+EXTERNAL = {'h2_sign_cfg_imp_online': 'SIDEExplicitFormula/Schema/Converse.lean', 'h2_sign_cfg_iff_online': 'SIDEExplicitFormula/Schema/Converse.lean',
+            'online_imp_h2_sign_cfg': 'SIDEExplicitFormula/Schema/Config.lean', 'zeroSide_cfg_eq': 'SIDEExplicitFormula/Schema/Config.lean',
+            'paperFT_weilTest': 'Zeta23/ExplicitFormula.lean', 'gammaOf': 'Zeta23/Defs.lean', 'weilTest': 'Zeta23/ExplicitFormula.lean'}
 # ### (5)(iii): the three readings of the route checks, each by its bank and the opening of its line (read from the bank at the run)
 ROUTE = (('b873', 'data/b873_route_check.txt', '### ### **THE ROUTE CHECK:'),)   # ### SET AT b873: the one route check of (5)(a), by its foot line
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?((?:noncomputable\s+|private\s+|protected\s+)*)(def|theorem|lemma|structure|abbrev|instance|class|inductive)\s+([^\s:({\[]+)')
@@ -208,14 +208,19 @@ def build(rev, tag=None):
     if len(cr) == 1:
         p, i, _k, src = cr[0]
         ds = [d for (pp, s_, ds_) in R if pp == p for d in ds_]
-        calls = body_calls(src, ds, CRITERION, known)
-    L += ['', '## (iv) THE NAMES OF THE BUILD THE JOINING STATEMENT`S PROOF BODY CALLS (%s, read from the file, comments stripped)' % CRITERION]
+        calls = body_calls(src, ds, CRITERION, known | set(EXTERNAL))
+    L += ['', '## (iv) THE NAMES THE STATEMENT OF (K1)`S PROOF BODY CALLS (%s, read from the file, comments stripped), of the build and of the kernel' % CRITERION]
     if calls is None:
-        L.append('  THE JOINING STATEMENT NOT FOUND ONCE')
+        L.append('  THE STATEMENT OF (K1) NOT FOUND ONCE')
     else:
         for nm in calls:
-            for (p, i, kind, _s) in where[nm]:
-                L.append('  %s %s -- %s :%d' % (kind, nm, p, i))
+            if nm in where:
+                for (p, i, kind, _s) in where[nm]:
+                    L.append('  %s %s -- %s :%d (the build)' % (kind, nm, p, i))
+            else:
+                es = git('show', '%s:%s' % (full, EXTERNAL[nm])).split(NL)
+                at = [(i, m.group(2)) for i, l in enumerate(es, 1) for m in [DECL.match(l)] if m and m.group(3) == nm]
+                L.append('  %s %s -- %s :%s (the kernel)' % (at[0][1] if len(at) == 1 else '?', nm, EXTERNAL[nm], at[0][0] if len(at) == 1 else 'NOT FOUND ONCE'))
         L.append('  names %d' % len(calls))
     L += ['', '## (i) EVERY DECLARATION, EACH TO ITS `:=`, IN THE ORDER OF THE FILES AS THE BUILD WROTE THEM']
     n = 0
@@ -248,7 +253,9 @@ def controls():
     c = body_calls(src2, [(1, '', 'theorem', 'crit'), (4, '', 'def', 'bar_x')], 'crit', {'crit', 'foo', 'bar', 'bar_x'})
     out.append(('the criterion`s calls read from its body, a name in a comment not read', c == ['foo', 'bar_x']))
     out.append(('the files listed four, the new files of (3)(g)', len(LISTED) == 4))
-    out.append(('the citable list nine items, two of them where built', len(CITE) == 9 and sum(1 for c in CITE if c[2]) == 2 and all(c[2] in LISTED for c in CITE if c[2])))
+    out.append(('the citable list five items, two of them where built', len(CITE) == 5 and sum(1 for c in CITE if c[2]) == 2 and all(c[2] in LISTED for c in CITE if c[2])))
+    c2 = body_calls(['theorem crit : P := by', '  exact h2_sign_cfg_imp_online C.toWeilConfig h'], [(1, '', 'theorem', 'crit')], 'crit', {'crit'} | set(EXTERNAL))
+    out.append(('a call of the kernel`s h2_sign_cfg_imp_online read from the body', c2 == ['h2_sign_cfg_imp_online']))
     return out
 
 
