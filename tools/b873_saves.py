@@ -96,7 +96,8 @@ def main(argv):
         tot = sum(e['size'] for e in ents)
         L.append('  THE COUNT %d ; THE SUM %d bytes (%.1f MB)' % (len(ents), tot, tot / 1048576.0))
         hm = [e for e in ents if e['ref'] == MAIN_REF and (e['key'] or '').endswith('-' + MAIN_HEAD)]
-        L.append('  THE QUESTION OF (R483)(3)(e): A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF MAIN`S HEAD %s: %s' % (
+        # ### mended at b873 step zero (defects (a)): the label named 48e0b264 main's head; main's head is 244b880b, and 48e0b264 is v0.65's commit
+        L.append('  THE QUESTION OF (R483)(3)(e), WHICH DECIDES THE OPENING: A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF v0.65`S COMMIT %s: %s' % (
             MAIN_REF, MAIN_HEAD[:8], ('FOUND: ' + ' ; '.join('%s, %d bytes, made %s, last read %s' % (e['key'], e['size'], e['created'], e['last']) for e in hm)) if hm else 'NOT THERE'))
         hn = [e for e in ents if e['ref'] == MAIN_REF and (e['key'] or '').endswith('-' + HEAD_NOW)]
         L.append('  AND BESIDE IT ((R483)(3)(e)): A SAVE UNDER %s WHOSE KEY ENDS IN THE WHOLE HASH OF MAIN`S HEAD %s: %s' % (
