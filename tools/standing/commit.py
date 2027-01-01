@@ -433,6 +433,19 @@ v1.40.33, (R482)(2)(ix), (4), (5)(f), (15): THE KERNEL ROUTE FOR b872, NEW LEAN 
   for this act in this commit to the print list and the list of imports where a line of it is needed, with the new files of (3)(g) added,
   Schema/ZQ/Family.lean standing as v0.65 has it and the workflow file equal to main's, its base v0.65 at 48e0b264 (tools/b872_prints.py,
   (2)(ix)), read before the run of (5)(c); it stands whole again at the act's close.
+v1.40.34, (R483)(2)(ja), (4), (5)(f), (15): THE KERNEL ROUTE FOR b873, NEW LEAN FILES ON THE ACT'S BRANCH, THE TAG v0.67 AND MAIN BROUGHT
+  FORWARD. KERNEL_ACTS and FF_ACTS named no b873, so the act's branch push-b873-line, its commits of (4) and the forward move of main by
+  (5)(f) were refused before anything was read. (15): "THE HOLD THAT NO KERNEL IS WRITTEN TO, for the commits of (4) on the act's branch of
+  SIDE-explicit-formula and for the forward move of its main by (5)(f), and for nothing else in that kernel or in any other". b873 opens
+  SIDE-explicit-formula alone in KERNEL_ACTS and in FF_ACTS (main brought forward by tools/push_gated.sh from the act's branch with the tag
+  v0.67, as b872 cut v0.66, the clone's own main following the remote's after the push); the other kernels stay closed for b873, and
+  NOCOMMIT_ACTS, PUSHTO_ACTS, TAG_ACTS, RDELETE_ACTS, FORCED_DELETES and CONTINUED_BRANCHES name nothing for it ((15) "NO TAG IS MOVED OR
+  DELETED; no branch is removed, no push is forced and no pushed commit is rewritten"). No refusal's code is changed. Its control
+  (tools/b873_repair_controls.py ROUTE) reads b873 open for SIDE-explicit-formula alone, the other kernels refused for it, the `tag` write
+  refused for it, and the earlier openings, b872's among them, unmoved. THE CONTROL THAT REFUSES AN EDIT OF A FILE STANDING AT A TAG is set
+  for this act to the print list and the list of imports where a line of it is needed, with the new files of (3)(g) added and the workflow
+  file equal to main's, its base v0.66 at 244b880b (tools/b873_prints.py, (2)(ja)), read before the run of (5)(c); it stands whole again
+  at the act's close.
 
   python -X utf8 -u tools/standing/commit.py <relay|pp> <gate|lock|seal>
   python -X utf8 -u tools/standing/commit.py <relay|pp> branch push-<act>-<preroot|record|closing>
@@ -509,6 +522,7 @@ KERNEL_ACTS = {'b757': ('SIDE-explicit-formula', 'SIDE-dirichlet-mod-24'),   # #
                'b870': ('SIDE-explicit-formula',),   # ### v1.40.31, (R480)(15): "for the commits of (4)(c) on the act's branch of SIDE-explicit-formula and for the forward move of its main by (4)(g), and for nothing else in that kernel or in any other": the one workflow file on push-b870-*; no tag
                'b871': ('SIDE-explicit-formula',),   # ### v1.40.32, (R481)(15): "for the commits of (4) on the act's branch of SIDE-explicit-formula and for the forward move of its main by (5)(f), and for nothing else in that kernel or in any other": the new files of (3)(g), the print list and Family.lean's five comment lines on push-b871-three; the tag v0.65 by tools/push_gated.sh
                'b872': ('SIDE-explicit-formula',),   # ### v1.40.33, (R482)(15): "for the commits of (4) on the act's branch of SIDE-explicit-formula and for the forward move of its main by (5)(f), and for nothing else in that kernel or in any other": the new files of (3)(g) and the print list on push-b872-line; the tag v0.66 by tools/push_gated.sh
+               'b873': ('SIDE-explicit-formula',),   # ### v1.40.34, (R483)(15): "for the commits of (4) on the act's branch of SIDE-explicit-formula and for the forward move of its main by (5)(f), and for nothing else in that kernel or in any other": the new files of (3)(g), the print list and the list of imports where needed on push-b873-line; the tag v0.67 by tools/push_gated.sh
                'b841': ('SIDE-lv-conservation',)}   # ### v1.40.29, (R451)(15) "The one kernel this act writes is SIDE-lv-conservation, on the branch of (2)(fi)": the new file of (3)(e) on push-b841-determination cut from v0.18.0, the print list and, where one is needed, the list of imports ((4)(d)), the tag v0.19.0 of (6)
 # ### v1.40.25, (R440)(2): the branch of an earlier act an act's ruling continues, admitted as HEAD for a commit or a merge and for the
 # ### switch for that act alone; never cut again and never deleted (kernel_branch_refusal and kernel_delete_args read the push-<act>-* form alone)
@@ -549,7 +563,8 @@ FF_ACTS = {'b758': ('SIDE-dirichlet-mod-24', 'SIDE-explicit-formula'),
            'b855': ('SIDE-kernel', 'SIDE-grh-transfer'),   # ### v1.40.30, (R465)(17)(a): the two whose main equals the cited tag, main moved by the gated push with the new tag, the clone's own main following the remote's after it
            'b870': ('SIDE-explicit-formula',),   # ### v1.40.31, (R480)(4)(g): "After the push the remote's main is read back and the clone's own main stands at it" -- no tag
            'b871': ('SIDE-explicit-formula',),   # ### v1.40.32, (R481)(5)(f): "AFTER THE TAG'S PUSH the remote's tag and its main are read back, and the clone's own main is brought forward by the standing route before the root route is read"
-           'b872': ('SIDE-explicit-formula',)}   # ### v1.40.33, (R482)(5)(f): "AFTER THE TAG'S PUSH the remote's tag and its main are read back, and the clone's own main is brought forward by the standing route before the root route is read"
+           'b872': ('SIDE-explicit-formula',),   # ### v1.40.33, (R482)(5)(f): "AFTER THE TAG'S PUSH the remote's tag and its main are read back, and the clone's own main is brought forward by the standing route before the root route is read"
+           'b873': ('SIDE-explicit-formula',)}   # ### v1.40.34, (R483)(5)(f): "AFTER THE TAG'S PUSH the remote's tag and its main are read back, and the clone's own main is brought forward by the standing route before the root route is read"
 # ### v1.36.1, (R368)(6)(ii): `pushto <commit> <branch>`, a named commit pushed to a named non-main branch of a kernel, not forced, opened act by
 # ### act by its own table -- "It has no use in this act once (5) lands, zq-b730 staying at 1e658870; it is built for the acts after": none opened
 # ### v1.40.1, (R384)(4)(e): "the branch phase-1.5 takes one README line saying what it holds" -- SIDE-kernel alone, the line's commit made on
