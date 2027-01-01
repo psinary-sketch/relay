@@ -70,7 +70,8 @@ RX_DROPS = (r'(?m)^### ### \*\*THE TABLE AT ([0-9a-f]{8}): ROWS (\d+) ; WITNESS 
             r'ROWS NOT AS WANTED (\d+) ; CONTROLS (\d+) OF (\d+) AS WANTED\.\*\*$')
 RX_FIELD = (r'(?m)^### ### \*\*THE FIELD-USE READ AT ([0-9a-f]{8}): READS \(BY THE CONVERSE, BY THE FORWARD HALF\) strip (\d+) \((\d+), (\d+) ; strict (\d+), (\d+)\) ; '
             r'reflect_mem (\d+) \((\d+), (\d+) ; strict (\d+), (\d+)\) ; mult_reflect (\d+) \((\d+), (\d+) ; strict (\d+), (\d+)\) ; '
-            r'count (\d+) \((\d+), (\d+) ; strict (\d+), (\d+)\) ; one_le_mult [^;]+; finite_window [^;]+; CONTROLS (\d+) OF (\d+) AS WANTED\.\*\*$')
+            r'count (\d+) \((\d+), (\d+) ; strict (\d+), (\d+)\) ; one_le_mult \d+ \(\d+, \d+ ; strict \d+, \d+\) ; '
+            r'finite_window \d+ \(\d+, \d+ ; strict \d+, \d+\) ; CONTROLS (\d+) OF (\d+) AS WANTED\.\*\*$')   # ### mended at its first dry: each count holds a ` ; ` of its own
 RX_SOURCE = (r'(?m)^### ### \*\*RUN (\d+): (\S+) ; (AS \(5\)\(d\) WANTS: KERNEL, EXIT 0, COMPLETED UNDER THE HOLD, NOTHING RESTORED AND NO SAVE MADE'
              r'|NOT AS \(5\)\(d\) WANTS, \(5\)\(g\))\.\*\*$')
 RX_BUILD = r'(?m)^## THE VERDICT (\S+) ; the build`s exit .* ; the run (\S+) min, the build (\S+) min ; the workflow at (\S+)$'
@@ -241,7 +242,7 @@ def run_own(how):
     OL = ot.decode('utf-8').split(NL)
     BL = bib.decode('utf-8').split(NL)
     case(ot.count(b'\n') == OT_END and OL[OT_END - 1].startswith(OT_LAST), 'OPEN_TRAILS.md ends at :%d with b872`s [L1] (%d line ends)' % (OT_END, ot.count(b'\n')))
-    case(bib.count(b'\n') == BIB_END and BL[BIB_END - 1].startswith(BIB_LAST) and BL[BIB_END - 3].startswith('|:--|'),
+    case(bib.count(b'\n') == BIB_END and BL[BIB_END - 1].startswith(BIB_LAST) and BL[BIB_END - 2].startswith('|:--|'),   # ### mended at its first dry: the separator at :542
          'BIBLIOGRAPHY.md ends at :%d with the last row of its last table (%d line ends)' % (BIB_END, bib.count(b'\n')))
     case('Entered under `(R483)`(9)' not in ot.decode('utf-8'), 'OPEN_TRAILS.md holds no line of (R483)(9)')
     case(L2_KEY not in bib.decode('utf-8'), 'BIBLIOGRAPHY.md holds no row of the key %s' % L2_KEY)
