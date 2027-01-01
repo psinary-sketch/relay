@@ -1,0 +1,110 @@
+b873 -- THE CARRY BY DIFF (data/b709_rules.txt row (1)): tools/b872_price.py -> tools/b873_price.py (2027-01-01T16:30:52Z)
+
+### the previous act`s tool carried by the act names` substitution alone (b872 -> b873, b871 -> b872, R482 -> R483, R481 -> R482); 179 lines, 38 lines changed by the substitution; the seat reads
+### the carried tool through the spans the previous act`s banks name for it (below) and this diff, by offset and limit, not whole.
+### THE SPANS data/b872_tool_repairs.txt AND data/b872_repairdiff_price.txt NAME FOR THIS TOOL (the bank`s line ; the row or hunk header):
+  NONE: no repair of this tool at b872; the seat reads this diff`s hunks alone
+
+### CITES SHIFTED TO A BANK ABSENT FROM THE TREE (v1.35.1, b755 (n)), each read against the act before any write: 0
+
+### CITES THE SHIFT MOVED BY A LINE OR A LETTER (v1.38.11, (R374)(5) [K2]), OWN where onto this act`s own ferry or rows, each read against this act`s ruling before any run: 0 (OWN 0)
+
+### THE DIFF OF THE SUBSTITUTION, FROM autojunk=False OPCODES:
+  --- tools/b872_price.py
+  +++ tools/b873_price.py
+  @@ -2,1 +2,1 @@
+  -"""b872 step zero, (R482)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  +"""b873 step zero, (R483)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN.
+  @@ -4,3 +4,3 @@
+  -Carried from tools/b871_price.py (data/b872_carry_price.txt) and WRITTEN AGAIN WHOLE for this act by (R482)(2)(ix) ("the price tool is
+  -priced from the step rows of b871 and, for the run from source, of b870 and b871"): no span of b831's or b832's stands in it. Each part is
+  -priced from a span of b871's step rows (a build in groups, each its kernel commit, its row, its restored dispatch and its read; the route
+  +Carried from tools/b872_price.py (data/b873_carry_price.txt) and WRITTEN AGAIN WHOLE for this act by (R483)(2)(ix) ("the price tool is
+  +priced from the step rows of b872 and, for the run from source, of b870 and b872"): no span of b831's or b832's stands in it. Each part is
+  +priced from a span of b872's step rows (a build in groups, each its kernel commit, its row, its restored dispatch and its read; the route
+  @@ -8,2 +8,2 @@
+  -the run of (5)(c) from b871's and b870's runs from source, the larger governing, each span's commits printed, or by the seat's estimate
+  -where b871 had no such part, each estimate named. THE CLOSE IS PRICED FIRST ((3)(b)). THE WAIT ON THE OPENING RUN FROM SOURCE is SET APART
+  +the run of (5)(c) from b872's and b870's runs from source, the larger governing, each span's commits printed, or by the seat's estimate
+  +where b872 had no such part, each estimate named. THE CLOSE IS PRICED FIRST ((3)(b)). THE WAIT ON THE OPENING RUN FROM SOURCE is SET APART
+  @@ -15,2 +15,2 @@
+  -that is sooner ((3)(c)). The root's wait is set apart. No module is built and no dispatch is sent by this tool. Writes data/b872_price.txt
+  -and data/b872_price.json, each new.
+  +that is sooner ((3)(c)). The root's wait is set apart. No module is built and no dispatch is sent by this tool. Writes data/b873_price.txt
+  +and data/b873_price.json, each new.
+  @@ -18,1 +18,1 @@
+  -  python -X utf8 -u tools/b872_price.py dry|write
+  +  python -X utf8 -u tools/b873_price.py dry|write
+  @@ -33,1 +33,1 @@
+  -OPEN_RUN_SENT = '2027-01-01T00:01:03'   # ### run 53059089822, the opening run from source at main (data/b872_dispatch_rows.json), created at the platform
+  +OPEN_RUN_SENT = '2027-01-01T00:01:03'   # ### run 53059089822, the opening run from source at main (data/b873_dispatch_rows.json), created at the platform
+  @@ -63,1 +63,1 @@
+  -OPEN = rows('b872')[0]
+  +OPEN = rows('b873')[0]
+  @@ -70,5 +70,5 @@
+  -    grp_a=span('b871', 11, 13),       # b871's group (a): its kernel commit to its dispatch read green, no mend
+  -    grp_b=span('b871', 14, 17),       # b871's group (b): its kernel commit to its dispatch read green, the route check written beside it
+  -    grp_c=span('b871', 18, 23),       # b871's group (c): its kernel commit, a dispatch that broke, the mend and the dispatch read green
+  -    route=span('b871', 23, 25),       # b871's files differing (with its comment mend) to the list banked before the run
+  -    src871=span('b871', 25, 35),      # b871's run from source: the list before its send to its read
+  +    grp_a=span('b872', 11, 13),       # b872's group (a): its kernel commit to its dispatch read green, no mend
+  +    grp_b=span('b872', 14, 17),       # b872's group (b): its kernel commit to its dispatch read green, the route check written beside it
+  +    grp_c=span('b872', 18, 23),       # b872's group (c): its kernel commit, a dispatch that broke, the mend and the dispatch read green
+  +    route=span('b872', 23, 25),       # b872's files differing (with its comment mend) to the list banked before the run
+  +    src871=span('b872', 25, 35),      # b872's run from source: the list before its send to its read
+  @@ -76,5 +76,5 @@
+  -    tag=span('b871', 35, 37),         # b871's run read, the prints compared, the tag cut with main forward
+  -    again=span('b871', 37, 38),       # b871's list of saves read again and the table drawn
+  -    ledger=span('b871', 38, 40),      # b871's ledger line and its bank
+  -    close_a=span('b871', 40, 41),     # b871's close scans, before its root
+  -    close_b=span('b871', 42, 44),     # b871's root row (its wait apart) to the closing page
+  +    tag=span('b872', 35, 37),         # b872's run read, the prints compared, the tag cut with main forward
+  +    again=span('b872', 37, 38),       # b872's list of saves read again and the table drawn
+  +    ledger=span('b872', 38, 40),      # b872's ledger line and its bank
+  +    close_a=span('b872', 40, 41),     # b872's close scans, before its root
+  +    close_b=span('b872', 42, 44),     # b872's root row (its wait apart) to the closing page
+  @@ -116,1 +116,1 @@
+  -L.append('b872 -- STEP ZERO, (R482)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  +L.append('b873 -- STEP ZERO, (R483)(3)(a), (b), (c): THE PRICE TABLE, FROM BANKED TIMINGS AND THE SEAT`S ESTIMATES, THE CLOSE PRICED BEFORE THE CEILING IS TAKEN (%sZ)' % NOW.isoformat())
+  @@ -118,2 +118,2 @@
+  -L.append('### written by tools/b872_price.py, committed before its run, from the step rows of b871 and, for the run from source, of b870 and b871 ((2)(ix), (3)(a),')
+  -L.append('### (b)); the parts b871 had not by the seat`s estimates, each named; its json data/b872_price.json written by the same run. No dispatch is sent and no module built.')
+  +L.append('### written by tools/b873_price.py, committed before its run, from the step rows of b872 and, for the run from source, of b870 and b872 ((2)(ix), (3)(a),')
+  +L.append('### (b)); the parts b872 had not by the seat`s estimates, each named; its json data/b873_price.json written by the same run. No dispatch is sent and no module built.')
+  @@ -128,2 +128,2 @@
+  -L.append('## THE CLOSE, PRICED FIRST ((3)(b)): b871`s close scans and its root row to its page, the root`s wait apart; the root`s question before the closing page ((14))')
+  -L.append('  b871: %.2f h + %.2f h ; THE PRICE %.2f h' % (LIKE['close_a']['h'], LIKE['close_b']['h'], CLOSE))
+  +L.append('## THE CLOSE, PRICED FIRST ((3)(b)): b872`s close scans and its root row to its page, the root`s wait apart; the root`s question before the closing page ((14))')
+  +L.append('  b872: %.2f h + %.2f h ; THE PRICE %.2f h' % (LIKE['close_a']['h'], LIKE['close_b']['h'], CLOSE))
+  @@ -137,7 +137,7 @@
+  -L.append('  (4)(a)     GROUP (a): ITS COMMIT, ROW, RESTORED DISPATCH AND READ | %.2f h (b871`s group (a))' % GRP_A)
+  -L.append('  (4)(b)     GROUP (b): THE SAME | %.2f h (b871`s group (b))' % GRP_B)
+  -L.append('  (5)(a)(b)  THE ROUTE CHECK AND THE FILES DIFFERING | %.2f h (b871`s)' % ROUTE)
+  -L.append('  (5)(c)(d)  THE RUN FROM SOURCE, ITS ROW, SEND, WAIT AND READ | %.2f h (b871 %.2f ; b870 %.2f ; the larger)' % (RUN, LIKE['src871']['h'], LIKE['src870']['h']))
+  -L.append('  (5)(e)(f)  THE PRINTS, THE COMPARISON, THE TAG AND MAIN FORWARD | %.2f h (b871`s)' % TAG)
+  -L.append('  (6)(b)(17) THE LIST OF SAVES READ AGAIN AND THE TABLE | %.2f h (b871`s)' % AGAIN)
+  -L.append('  (9)        [L1] TO OPEN_TRAILS, read back at the papers` remote | %.2f h (b871`s)' % LEDGER)
+  +L.append('  (4)(a)     GROUP (a): ITS COMMIT, ROW, RESTORED DISPATCH AND READ | %.2f h (b872`s group (a))' % GRP_A)
+  +L.append('  (4)(b)     GROUP (b): THE SAME | %.2f h (b872`s group (b))' % GRP_B)
+  +L.append('  (5)(a)(b)  THE ROUTE CHECK AND THE FILES DIFFERING | %.2f h (b872`s)' % ROUTE)
+  +L.append('  (5)(c)(d)  THE RUN FROM SOURCE, ITS ROW, SEND, WAIT AND READ | %.2f h (b872 %.2f ; b870 %.2f ; the larger)' % (RUN, LIKE['src871']['h'], LIKE['src870']['h']))
+  +L.append('  (5)(e)(f)  THE PRINTS, THE COMPARISON, THE TAG AND MAIN FORWARD | %.2f h (b872`s)' % TAG)
+  +L.append('  (6)(b)(17) THE LIST OF SAVES READ AGAIN AND THE TABLE | %.2f h (b872`s)' % AGAIN)
+  +L.append('  (9)        [L1] TO OPEN_TRAILS, read back at the papers` remote | %.2f h (b872`s)' % LEDGER)
+  @@ -145,1 +145,1 @@
+  -L.append('  (4)(c)(d)  THE GROUPS THAT RIDE, while the hour allows, NOT IN THE SUM: %.2f h (the seat`s estimate; b871`s group (c) with its mend took %.2f h) ; THE ROOM FOR THEM BEFORE THE RUN`S SEND %.2f h' % (
+  +L.append('  (4)(c)(d)  THE GROUPS THAT RIDE, while the hour allows, NOT IN THE SUM: %.2f h (the seat`s estimate; b872`s group (c) with its mend took %.2f h) ; THE ROOM FOR THEM BEFORE THE RUN`S SEND %.2f h' % (
+  @@ -148,1 +148,1 @@
+  -L.append('## THE CEILING AND THE HOURS ((R482)(3)(a), (b), (c)): 9 hours of the clock from the opening row, the two waits apart, a pause at the author`s word outside it')
+  +L.append('## THE CEILING AND THE HOURS ((R483)(3)(a), (b), (c)): 9 hours of the clock from the opening row, the two waits apart, a pause at the author`s word outside it')
+  @@ -172,1 +172,1 @@
+  -    with open(os.path.join(D, 'b872_price.txt'), 'x', encoding='utf-8', newline='\n') as fh:
+  +    with open(os.path.join(D, 'b873_price.txt'), 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -174,1 +174,1 @@
+  -    with open(os.path.join(D, 'b872_price.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  +    with open(os.path.join(D, 'b873_price.json'), 'x', encoding='utf-8', newline='\n') as fh:
+  @@ -176,1 +176,1 @@
+  -    print('WRITTEN data/b872_price.txt and data/b872_price.json')
+  +    print('WRITTEN data/b873_price.txt and data/b873_price.json')
+
+### ### **CARRIED tools/b873_price.py ; LINES 179 ; CHANGED BY THE SUBSTITUTION 38 ; REPAIR SPANS AT b872 0 ; THE SEAT READS THE SPANS, NOT THE WHOLE.**
