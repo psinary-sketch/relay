@@ -569,6 +569,12 @@ W_WORDS = (('relay/data/b873_relay_push-b873-preroot_push_out.txt', '(R484)(1): 
            ('relay/tools/standing/VERSION', '(R484)(2)(jd): the standing version moved by the kernel route`s commit'),
            ('PLACE-papers/OPEN_TRAILS.md', '(R484)(9): this act`s [L1], appended after the read of (6)(b), read back at the papers` remote; no dated line rewritten'),
            ('SIDE-explicit-formula/SIDEExplicitFormula/', '(R484)(3)(g), (4): the new Lean files of the list of (3)(g) alone, each group its own commit on the act`s branch cut from e3c0ed39; no file standing at v0.67 edited'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean', '(R484)(3)(g), (4)(a): the new file of group (a), its row added when it is named, for its mends'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/PoleShape.lean', '(R484)(3)(g), (4)(b): the new file of group (b), likewise'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean', '(R484)(3)(g), (4)(c): the new file of group (c), likewise'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean', '(R484)(3)(g), (4)(d): the new file of group (d), likewise'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/Transform.lean', '(R484)(3)(g), (4)(e): the new file of group (e), likewise'),
+           ('SIDE-explicit-formula/SIDEExplicitFormula/Schema/ZQ/LastStep/Assembled.lean', '(R484)(3)(g), (4)(f): the new file of group (f), likewise'),
            ('SIDE-explicit-formula/print_targets.txt', '(R484)(2)(jd), (4)(h): the print list, each new theorem a line of it, added in its group`s commit'),
            ('SIDE-explicit-formula/SIDEExplicitFormula.lean', '(R484)(2)(jd): the list of imports, where the seat finds a line of it is needed'),
            ('SIDE-explicit-formula/refs/tags/v0.68', '(R484)(5)(f), [W63]: the tag v0.68 at the commit of the run of (5)(c), on the author`s word, and main brought forward to it; no other tag'))
