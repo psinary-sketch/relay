@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""b874, (R484)(2)(ja), (4), (5)(f), (15): THE PLANTED CONTROL OF THE KERNEL ROUTE FOR b874 (key ROUTE), in the frame of
+"""b874, (R484)(2)(jd), (4), (5)(f), (15): THE PLANTED CONTROL OF THE KERNEL ROUTE FOR b874 (key ROUTE), in the frame of
 tools/b810_repair_controls.py (its frame carried whole: git, snapshot, probe, version_of, two_revisions, main), carried from b873's and set
 at b874 step zero: its ROUTE probe of commit.py's pure tables and refusals set to b874, its branch push-b874-line and the one kernel
 SIDE-explicit-formula; the kernels of commit.py's KERNELS as v1.40.30 left them (eight) and the step route's kernels of
 tools/standing/fold/record.tpl read equal; the openings b810, b832, b841, b855 and b873 made read unmoved; the `tag` write (TAG_ACTS)
-refused for b874 at every kernel, the one tag v0.67 being cut with main's forward move by tools/push_gated.sh as b832 cut v0.63; an act
-not opened (b869, and b874 the act after) read refused. Set again at b874 step zero before its first run (events): the version the route's
-commit takes v1.40.34, the act read as not opened b874 in the place of b874, and the tag v0.67. The control is committed before its first run. It reads the fault at the commit before the repair
+refused for b874 at every kernel, the one tag v0.68 being cut with main's forward move by tools/push_gated.sh as b832 cut v0.63; an act
+not opened (b869, and b875 the act after) read refused. Set again at b874 step zero before its first run (events): the carry had shifted
+b873's names onto b874's, reading b874 as the act not opened, the version v1.40.34 and the tag v0.67; set back to the version the route's
+commit takes v1.40.35, the act read as not opened b875, and the tag v0.68. The control is committed before its first run. It reads the fault at the commit before the repair
 and reads clean at the repair's commit, both printed. Read-only over the relay: each revision's files are taken by `git show <rev>:<path>`
 into a scratch folder of the system's temporary directory (removed after), and each revision is probed in its own interpreter
 (`python -I`); the probe executes the standing tool's pure tables and functions apart, runs no git command and prints one JSON line. AFTER
@@ -88,7 +89,7 @@ def two_revisions(paths, before, after, code, prefix):
 
 # ================================================================================ [ROUTE] THE KERNEL ROUTE FOR b874
 ROUTE_PATHS = ('tools/standing/commit.py', 'tools/standing/fold/record.tpl', 'tools/standing/VERSION')
-ROUTE_VERSION = 'v1.40.34'   # ### set at b874 step zero: the version the route's commit takes (VERSION reads v1.40.33 before it)
+ROUTE_VERSION = 'v1.40.35'   # ### set at b874 step zero: the version the route's commit takes (VERSION reads v1.40.34 before it)
 ROUTE_PROBE = r'''
 import ast, json, os, re, sys
 snap = sys.argv[1]
@@ -122,7 +123,7 @@ out = dict(
     open_ef=[none(ns['repo_refusal'](EF, 'b874')), none(ns['ff_refusal'](EF, 'b874'))],
     others=[none(ns['repo_refusal'](k, 'b874')) for k in OTHERS] + [none(ns['ff_refusal'](k, 'b874')) for k in OTHERS],
     pushto=[none(ns['pushto_refusal'](k, 'b874')) for k in K],
-    tag=None if tr is None else [none(tr(k, 'b874', ['v0.67', 'deadbeef'])) for k in K] + [none(tr(EF, 'b874', ['v0.64', '80f6d356']))],
+    tag=None if tr is None else [none(tr(k, 'b874', ['v0.68', 'deadbeef'])) for k in K] + [none(tr(EF, 'b874', ['v0.64', '80f6d356']))],
     nocommit=[none(nc(EF, 'b874', v)) for v in ('add', 'restore', 'merge', 'commit')],
     planted=[none(with_kernels(planted, lambda: ns['repo_refusal'](PLANT, 'b874'))), none(with_kernels(planted, lambda: ns['ff_refusal'](PLANT, 'b874'))),
              none(ns['repo_refusal'](PLANT, 'b874'))],
@@ -132,7 +133,7 @@ out = dict(
     b855=[none(ns['repo_refusal'](k, 'b855')) for k in ('SIDE-kernel', 'SIDE-cosmo', 'SIDE-trivium', 'SIDE-grh-transfer')]
          + [none(ns['ff_refusal'](k, 'b855')) for k in ('SIDE-kernel', 'SIDE-grh-transfer')]
          + ([] if tr is None else [none(tr('SIDE-cosmo', 'b855', ['v0.3.2', 'x'])), none(tr('SIDE-trivium', 'b855', ['v0.1.3', 'x']))]),
-    other=[none(ns['repo_refusal'](EF, a)) for a in ('b869', 'b874')] + [none(ns['ff_refusal'](EF, a)) for a in ('b869', 'b874')],
+    other=[none(ns['repo_refusal'](EF, a)) for a in ('b869', 'b875')] + [none(ns['ff_refusal'](EF, a)) for a in ('b869', 'b875')],
     b873=[none(ns['repo_refusal'](EF, 'b873')), none(ns['ff_refusal'](EF, 'b873'))],
     branch=[none(ns['kernel_branch_refusal']('b874', 'push-b874-line')), none(ns['merge_branch_refusal']('b874', 'push-b874-line')),
             none(ns['kernel_branch_refusal']('b874', 'main')), none(ns['merge_branch_refusal']('b874', 'main')),
@@ -154,11 +155,11 @@ def control_route(before, after):
     SIDE-explicit-formula for b874 (no act's row), so the branch, the commits of (4) and the move of (5)(f) are refused before anything is
     read. CLEAN: SIDE-explicit-formula opened for b874 in KERNEL_ACTS and FF_ACTS and every other kernel refused there; the push to a named
     branch refused at every kernel; a tag refused for b874 at every kernel; the add, the restore, the merge and the commit not refused by
-    nocommit_refusal; a planted kernel refused; b810's, b832's, b841's, b855's and b873's openings unmoved; b869 and b874 refused;
+    nocommit_refusal; a planted kernel refused; b810's, b832's, b841's, b855's and b873's openings unmoved; b869 and b875 refused;
     push-b874-line admitted as the act's branch and as HEAD, main, push-b829-psi and push-b832-source refused; no conflicted merge named; the
     removal at a remote refused for the act's branch, push-b829-psi and push-b810-source; the only rows added b874's, in KERNEL_ACTS and FF_ACTS
-    (the tag v0.67 cut with main's forward move by tools/push_gated.sh, as b832 cut v0.63, so TAG_ACTS takes no row); the kernels eight and
-    the step route's the same eight; VERSION v1.40.34. Set at b874 step zero."""
+    (the tag v0.68 cut with main's forward move by tools/push_gated.sh, as b832 cut v0.63, so TAG_ACTS takes no row); the kernels eight and
+    the step route's the same eight; VERSION v1.40.35. Set at b874 step zero."""
     L, res = [], {}
     for name, rev, got, j, ver in two_revisions(ROUTE_PATHS, before, after, ROUTE_PROBE, 'b874route_'):
         if 'error' in j:
@@ -174,7 +175,7 @@ def control_route(before, after):
             sq(j['pushto']), 'tag_refusal ABSENT' if j['tag'] is None else sq(j['tag'])))
         L.append('    (nocommit) SIDE-explicit-formula for b874, add restore merge commit: %s ; (planted) a planted kernel: repo %s, ff %s, without the plant %s' % (
             (sq(j['nocommit']),) + tuple(nn(v) for v in j['planted'])))
-        L.append('    (earlier)  b810 %s ; b832 %s ; b841 %s ; b855 %s ; b873 %s ; (other) b869 and b874, repo then ff: %s' % (
+        L.append('    (earlier)  b810 %s ; b832 %s ; b841 %s ; b855 %s ; b873 %s ; (other) b869 and b875, repo then ff: %s' % (
             sq(j['b810']), sq(j['b832']), sq(j['b841']), sq(j['b855']), sq(j['b873']), sq(j['other'])))
         L.append('    (branch)   push-b874-line as branch %s, as HEAD %s ; main as branch %s, as HEAD %s ; push-b829-psi as HEAD %s ; push-b832-source as branch %s' % tuple(nn(v) for v in j['branch']))
         L.append('    (named)    print_targets.txt in a conflicted merge: %s ; (holds) rdelete push-b874-line %s, push-b829-psi %s, push-b810-source %s' % (
