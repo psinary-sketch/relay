@@ -16,8 +16,9 @@ A read that is refused is printed UNREAD and not tried again. b824's planted con
 or account is printed or written: each repository is named by its role.
 
 CHANGED FROM b832's: the act's name, and the kernel's main and v0.63 as above. compare(), remote(), controls() and read() as b824's.
-SET AT b874 COMPONENT 4 ((R484)(5)(f), (15)): the tag v0.67 at e3c0ed39 where it is cut (absent where not), v0.66 unmoved at 244b880b with
-its object, main against the read-back of this act's push of it (else 244b880b, as b873 left it), and the branch push-b874-line against
+SET AT b874's CLOSE (defects (e)): the words "SET AT b874 COMPONENT 4" stood here carried from b873, with b873's v0.67, v0.66 and 244b880b beneath them,
+unset at this act before its dry read. Now: the tag v0.68 at 0f648568 where it is cut (absent where not), v0.67 unmoved at e3c0ed39 with
+its object, main against the read-back of this act's push of it (else e3c0ed39, as b873 left it), and the branch push-b874-line against
 the read-back of its last push; the lines above that name v0.63, 4a5ce557, ec8ac850 and push-b829-psi are b832's as carried.
 
 Run at the close after the record's pushes. The bank is written once: `read --bank` refuses where data/b874_remote_heads.txt stands.
@@ -95,10 +96,10 @@ def last_row(act, repo_key, dd=D):
 
 
 EF, EF_PATH = 'SIDE-explicit-formula', 'D:/SIDE-explicit-formula'
-NEW_TAG = 'v0.67'          # ### MENDED AT b874 component 4, (R484)(5)(f): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
-TIP = 'e3c0ed39'  # ### the commit to be tagged, the head of push-b874-line (group (b)), by its prefix
-PREV_TAG, PREV_AT, PREV_OBJ = 'v0.66', '244b880bca4c0b0111c63b4d91dfca9a84d6dae3', '437feffdf2b8ca16f7a751802cf81a4725a7ce37'   # ### v0.66 unmoved (read in the clone at b874 component 4)
-MAIN_BEFORE = '244b880b'   # ### the kernel's main at this act's opening, as b873 left it (v0.66)
+NEW_TAG = 'v0.68'          # ### SET AT b874's close, (R484)(5)(f): the tag at TIP where all read as asked; wanted at the remote as the clone holds it, ABSENT where the clone holds none
+TIP = '0f648568'  # ### the commit to be tagged, the head of push-b874-line (groups (a) to (d)), by its prefix
+PREV_TAG, PREV_AT, PREV_OBJ = 'v0.67', 'e3c0ed392506b5e1ae1212a1f6770fcfefc7e51e', '40c97bd3790aab717315bfe1737604ac1fb1256c'   # ### v0.67 unmoved (read at the remote at b874 06:31Z)
+MAIN_BEFORE = 'e3c0ed39'   # ### the kernel's main at this act's opening, as b873 left it (v0.67)
 BRANCH = 'push-b874-line'   # ### the act's branch of the kernel, the branch of the build
 BRANCH_RB = re.compile(r'^push_gated: branch push-b874-line read back at the remote: ([0-9a-f]{7,40})\s*$', re.M)
 OTHERS = (('SIDE-kernel', 'D:/SIDE-kernel'), ('SIDE-lv-conservation', 'D:/SIDE-lv-conservation'))
@@ -141,7 +142,7 @@ def wanted():
     mcap, mrb = last_capture(ACT, EF)
     bcap, brb = last_branch(ACT, EF)
     refs = [('refs/heads/main', 'commit', mrb or sha_or_none(EF_PATH, MAIN_BEFORE), sha_or_none(EF_PATH, 'refs/heads/main'),
-             ('the read-back of %s' % mcap) if mrb else '244b880b, main as b873 left it: no push of main at this act'),
+             ('the read-back of %s' % mcap) if mrb else 'e3c0ed39, main as b873 left it: no push of main at this act'),
             ('refs/heads/%s' % BRANCH, 'commit', brb or sha_or_none(EF_PATH, 'refs/heads/%s' % BRANCH), sha_or_none(EF_PATH, 'refs/heads/%s' % BRANCH),
              ('the read-back of %s, the branch kept' % bcap) if brb else 'the clone`s, not pushed at this act, the branch kept')]
     tobj = sha_or_none(EF_PATH, 'refs/tags/%s' % NEW_TAG)
