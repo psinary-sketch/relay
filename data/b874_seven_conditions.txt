@@ -1,0 +1,30 @@
+b874 -- THE TABLE OF THE SEVEN FIELDS, (R484): each field of the archive's PoleData at the pin beside this kernel's LastStepConditions, and at the control
+
+### The archive's text: data/b874_archive_statements.txt :10 to :19 (LandauZeroFreeCriterion.lean :15 at the pin 3c2640f of the public mirror, the same at its head).
+### This kernel's: SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean at 0f648568 (push-b874-line), lines :32 to :40. THE READING is the seat's hand-read,
+### word for word; "notation aside" names the two spellings that differ and mean one object: Ioi and cexp at the pin (the archive's files open Set and
+### write cexp for Complex.exp) against Set.Ioi and Complex.exp here. AT THE CONTROL: the statement compiled at g = gRampQ, Φ = PhiQ, Z = zqPosZeros, read
+### by the restored builds of dispatches 3 and 5 (runs 53236255380, 53240873418), each on the standard three axioms; NOT BUILT where its group was not begun.
+
+  field     | the archive at the pin                                   | this kernel             | reading                 | at the control
+  meas      | Measurable g                                             | Conditions.lean :33     | SAME                    | COMPILED: gRampQ_measurable, Ramp.lean :118
+  growth    | ∃ C, ∀ u ≥ 0, |g u| ≤ C · e^{2u}                         | Conditions.lean :34     | SAME                    | COMPILED: gRampQ_growth, Ramp.lean :160
+  laplace   | ∀ s, 2 < Re s → Φ s = ∫_{u>0} g(u) e^{−su}               | Conditions.lean :35     | SAME, notation aside    | NOT BUILT: group (e), the transform's identity, not begun
+  pos       | ∀ ρ ∈ Z, 0 < Re ρ                                        | Conditions.lean :36     | SAME                    | COMPILED: zqPosZeros_pos, PoleSide.lean :78
+  diff      | Φ differentiable on {Re s > 0} \ Z                       | Conditions.lean :37     | SAME                    | COMPILED: PhiQ_diff, PoleSide.lean :81
+  iso       | ∀ z, 0 < Re z → eventually in 𝓝[≠] z, w ∉ Z              | Conditions.lean :38     | SAME                    | COMPILED: zqPosZeros_iso, PoleSide.lean :91
+  pole      | ∀ ρ ∈ Z, a simple pole c/(s − ρ) + analytic, c ≠ 0,      | Conditions.lean :39-40  | SAME                    | COMPILED: PhiQ_pole, PoleSide.lean :109
+            |   c real and positive where ρ is real                    |                         |                         |
+  the four of the side of the poles together: zq_poleSide, PoleSide.lean :134 (pos, diff, iso, pole in the words of the fields)
+
+  beside    | the archive at the pin                                   | this kernel             | reading                 |
+  WindowHypU| data/b874_archive_statements.txt :23 to :27              | WindowBound, :43        | SAME                    | (the bound is stated; at the control it is the statement of [T](6)(ii), NOT BUILT)
+  the step  | landau_window, :31 to :32: PoleData → 0 < θ → θ < 1      | ArchiveLastStep, :51    | SAME, its hypotheses in | a proposition, neither proved nor assumed; no statement of the act takes it
+            |   → 0 < δ → WindowHypU → ∀ ρ ∈ Z, Re ρ ≤ θ               |                         |   the archive's order   |   as a premise at this commit ([T](6)(ii) NOT BUILT)
+
+### WHAT THE TABLE DOES NOT SAY: the six fields compiled at the control are compiled for the three objects one by one; the third, which ties g to Φ, is not
+### built, so the seven are not assembled and LastStepConditions gRampQ PhiQ zqPosZeros is not a theorem at this commit ([T](6)(i) NOT BUILT). The controls of
+### [T](7): (i) lastStepConditions_zero and (ii) windowBound_mono, Conditions.lean :56, :66; (iii) zqPosZeros_right_of_line, PoleSide.lean :143; (iv)
+### rampQ_lt_two, Ramp.lean :78; each COMPILED.
+
+### ### **THE SEVEN FIELDS: SAME 7 OF 7 (ONE NOTATION ASIDE) ; THE WINDOW BOUND SAME ; THE STEP SAME ; AT THE CONTROL COMPILED 6, NOT BUILT 1 (laplace) ; NOT ASSEMBLED.**
