@@ -70,14 +70,26 @@ def git(*a):
 
 
 def cut(src, i):
-    """the declaration at line i (1-based) of src to its first `:=`, the lines joined; (text, last line)."""
+    """the declaration at line i (1-based) of src to its first `:=`, the lines joined; (text, last line). MENDED AT b874 component 6 before
+    its first write: a structure is read whole to its last field (its first blank line), and a declaration in the `where` form is cut at
+    its `where` (the carried copy ran both into the next declaration)."""
     s = []
+    struct = bool(re.search(r'(^|\s)structure\s', src[i - 1]))
     for k in range(i - 1, len(src)):
+        if struct:
+            if not src[k].strip():
+                break
+            s.append(src[k])
+            continue
         s.append(src[k])
-        if ':=' in src[k]:
+        if ':=' in src[k] or re.search(r'\swhere\s*$', src[k]):
             break
     t = NL.join(s)
-    return (t[:t.index(':=')].rstrip() if ':=' in t else t.rstrip()), i + len(s) - 1
+    if struct:
+        return t.rstrip(), i + len(s) - 1
+    if ':=' in t:
+        return t[:t.index(':=')].rstrip(), i + len(s) - 1
+    return re.sub(r'\s+where\s*$', '', t.rstrip()), i + len(s) - 1
 
 
 def docstring(src, i):
@@ -214,9 +226,9 @@ def build(rev, tag=None):
         p, i, _k, src = cr[0]
         ds = [d for (pp, s_, ds_) in R if pp == p for d in ds_]
         calls = body_calls(src, ds, CRITERION, known | set(EXTERNAL))
-    L += ['', '## (iv) THE NAMES THE STATEMENT OF (K1)`S PROOF BODY CALLS (%s, read from the file, comments stripped), of the build and of the kernel' % CRITERION]
+    L += ['', '## (iv) THE NAMES THE PROOF BODY OF THE STATEMENT OF THE FOUR CONDITIONS CALLS (%s, read from the file, comments stripped), of the build and of the kernel ; THE SEVEN IN ONE STATEMENT: NOT BUILT, its file not standing' % CRITERION]
     if calls is None:
-        L.append('  THE STATEMENT OF (K1) NOT FOUND ONCE')
+        L.append('  THE STATEMENT OF THE FOUR CONDITIONS NOT FOUND ONCE')
     else:
         for nm in calls:
             if nm in where:
@@ -252,6 +264,9 @@ def controls():
     out.append(('its docstring found above an attribute', docstring(src, 4) == ['/-- the doc', '  of x. -/']))
     out.append(('its four binders read, the colon of a binder not taken', binders(st, 'foo') == ['(a : Nat)', '{b : Nat}', '[Inst b]', '(h : a = b)']))
     out.append(('a statement with no binder reads none', binders('theorem baz : 1 = 1', 'baz') == []))
+    sx = ['structure S (g : Nat) : Prop where', '  a : g = g', '  b : True', '', '/-- next -/', 'def W : Nat := 1', 'theorem z : S 0 where', '  a := rfl']
+    out.append(('a structure read whole to its last field, the next declaration not taken', cut(sx, 1) == ('structure S (g : Nat) : Prop where\n  a : g = g\n  b : True', 3)))
+    out.append(('a theorem in the where form cut at its where', cut(sx, 7) == ('theorem z : S 0', 7)))
     out.append(('no docstring where none stands', docstring(src, 7) == []))
     ds = [(4, '', 'theorem', 'foo'), (7, '', 'def', 'bar')]
     src2 = ['theorem crit : P := by', '  -- uses bar in a comment', '  exact foo.trans bar_x', 'def bar_x : Nat := 1']
