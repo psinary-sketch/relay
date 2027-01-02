@@ -68,6 +68,9 @@ RX_MAINRB = r'(?m)^push_gated: main read back at the remote: ([0-9a-f]{40})\s*$'
 RX_SAVES = (r'(?m)^### ### \*\*THE SAVES: ENTRIES (\d+), ([\d.]+) MB ; THE SAVE UNDER MAIN AT ([0-9a-f]{8}): (FOUND|NOT THERE) ; '
             r'UNDER MAIN AT MAIN`S HEAD ([0-9a-f]{8}): (FOUND|NOT THERE) ; NOTHING DELETED, NO SETTING CHANGED\.\*\*$')
 RX_DECL = r'(?m)^  (?:theorem|def|structure) (\S+) -- (\S+) :(\d+)-:\d+$'
+# ### set at b874 component 6 after the table tool's run stopped on it: the table tool reads its foot from here, as b873's did (b873_ledgerlines.py :62)
+FOOT_TABLE = "### ### **THE TABLE READER: ROWS {rows} ; BESIDE {beside} {verdict}.**"
+RX_TABLE = r'### ### \*\*THE TABLE READER: ROWS (\d+) ; BESIDE (data/b\d{3}_deposited_beside_inside\.txt) (EQUAL|DIFFERS[^*]*)\.\*\*'
 # ### the statements each sentence names, with the file and line the bank gives; the seven compiled at the control by number (the fields' order)
 CITED = ('LastStepConditions', 'WindowBound', 'ArchiveLastStep', 'entire_pole_shape', 'zq_poleSide', 'zqPosZeros')
 CITED_D = ('rampQ', 'GRampQ', 'gRampQ', 'gRampQ_measurable', 'gRampQ_growth')
