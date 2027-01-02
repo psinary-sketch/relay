@@ -2356,7 +2356,12 @@ NEW_LEAN_FILES_B873 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Drops/EvenTests.lean', '(4)(b)', 'SIDEExplicitFormula/Schema/Converse.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Drops/EvenWitness.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/Drops/EvenTests.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/Drops/NoWindow.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/Drops/CfgCount.lean'))   # ### b873 step zero: (R483)(3)(g), the list banked as data/b873_new_files.txt before any is written in the kernel (each with the file it imports); a group not begun leaves its file unwritten; kept beside at b874 (its groups (a) and (b) built and tagged v0.67 at e3c0ed39, (c) and (d) not begun)
-NEW_LEAN_FILES = ()   # ### b874 step zero: (R484)(3)(g): the list of the new Lean files, each with its path, its group and the files it imports, is set here by its own commit at step zero, banked before any is written; empty at the opening row
+NEW_LEAN_FILES = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean', '(4)(a)', 'Mathlib'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/PoleShape.lean', '(4)(b)', 'Mathlib'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean', '(4)(c)', 'SIDEExplicitFormula/Schema/ZQ/Zeros.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean', '(4)(d)', 'SIDEExplicitFormula/Schema/ZQ/LogDeriv.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Transform.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean'),
+                  ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Assembled.lean', '(4)(f)', 'SIDEExplicitFormula/Schema/ZQ/LastStep/Transform.lean'))   # ### b874 step zero: (R484)(3)(g), the navigator's proposal taken as given, the list banked as data/b874_new_files.txt before any is written in the kernel (each with the files it imports); a group not begun leaves its file unwritten
 NEW_LEAN_FILES_B801 = (('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXi.lean', '(4)(a)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamWide.lean', '(4)(a)', 'SIDEExplicitFormula/Chi/GammaWide.lean'),
                   ('D:/SIDE-explicit-formula', 'SIDEExplicitFormula/Schema/ZQ/EF/FamXiControl.lean', '(4)(e)', 'SIDEExplicitFormula/Schema/ZQ/EF/Xi.lean'),

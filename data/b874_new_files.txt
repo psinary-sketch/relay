@@ -1,0 +1,19 @@
+b874 -- THE NEW LEAN FILES, (R484)(3)(g), named in one list at step zero and banked before any is written in the kernel
+
+### The navigator's proposal taken as given: a new folder Schema/ZQ/LastStep of SIDE-explicit-formula (absent at e3c0ed39, data/b874_route_read.txt),
+### six files, each with its path, its group and the files it imports. Each path is under SIDEExplicitFormula/; no file of the kernel holds one at
+### e3c0ed39. No file that stands at v0.67 imports a new file. The library takes each file under its folder by the globs of lakefile.toml, so a new
+### file needs no line of a list; it is built because its theorems are lines of the print list (print_targets.txt). A group not begun leaves its
+### file unwritten. Nothing of the archive is imported by any of them.
+
+  (4)(a) Schema/ZQ/LastStep/Conditions.lean   imports Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+  (4)(b) Schema/ZQ/LastStep/PoleShape.lean    imports Mathlib.Analysis.Complex.RemovableSingularity, Mathlib.Analysis.Analytic.Order (the library alone; no file of the control)
+  (4)(c) Schema/ZQ/LastStep/PoleSide.lean     imports Schema/ZQ/LastStep/Conditions.lean, Schema/ZQ/LastStep/PoleShape.lean, Schema/ZQ/Zeros.lean, Schema/ZQ/RealAxis.lean, Schema/ZQ/OffZero/RightOfLine.lean
+  (4)(d) Schema/ZQ/LastStep/Ramp.lean         imports Schema/ZQ/LastStep/PoleSide.lean, Schema/ZQ/LogDeriv.lean
+  (4)(e) Schema/ZQ/LastStep/Transform.lean    imports Schema/ZQ/LastStep/Ramp.lean
+  (4)(f) Schema/ZQ/LastStep/Assembled.lean    imports Schema/ZQ/LastStep/Transform.lean
+
+### THE NAMES ((3)(h), (4)(h)): the declarations stand in the namespace SIDEExplicitFormula.Schema.ZQ.LastStep. [T](1)'s names are taken as given
+### (LastStepConditions, WindowBound, ArchiveLastStep), as are [T](3)'s and [T](4)'s zqPosZeros, PhiQ, kappaQ and rampQ. [T](4)'s gQ and GQ are named
+### gRampQ and GRampQ here, because the name gQ stands at e3c0ed39 as a definition of another matter (Schema/ZQ/Count.lean :102) and the act's names are
+### chosen apart from what stands. No declaration takes the name PoleData (the module Window/PoleData.lean) or the name of a declaration of the archive.
