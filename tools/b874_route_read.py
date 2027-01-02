@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
 """tools/b874_route_read.py -- (R484)(3)(h): THE ROUTE READ OF b874, EACH OBJECT OF [T](0) CHECKED AT ITS FILE AND LINE.
 
-Carried from tools/b873_route_read.py (data/b874_carry_route_read.txt) and set at b874 step zero: its commit v0.66's 244b880b and its list of
-objects [T](0) of (R484) as the texts give it (data/b874_texts.txt :2, the ferry's :61), no object of b873's left. For each object it reads the file at that
-commit in SIDE-explicit-formula (git show, read only) and finds each line at which the name is declared (def, theorem, lemma, structure,
-abbrev, class, instance, inductive or a field `name :` of a structure, the namespace's prefix dropped). It prints AT where a declaration
-stands at the line cited, AT ANOTHER LINE with both numbers where it stands elsewhere, and NOT FOUND where none stands; (3)(h) "where an
-object stands at another line or reads otherwise, the seat prints both and goes by the file". NO LINE'S TEXT IS PRINTED, so that no numeral
-of Schema/ZQ/OffZero/Box.lean or of any file of that folder is printed ((R484)(15)). Its planted controls: a name planted at a line not its
-own read AT ANOTHER LINE, a name absent read NOT FOUND, and a known declaration read AT. A line [T](0) cites for a READ of a field (its name
-written "~name") is read for the name as a word on that line alone: READ AT THE LINE, or NOT READ THERE with the lines of the file where it is.
-Beside the objects, the search of (3)(h): the names of the new declarations of the groups read absent at that commit by git grep -w, their
-count printed, the folder Schema/Drops read absent, and the files of the tree that hold a finite sum over a set (the form of the count).
+Carried from tools/b873_route_read.py (data/b874_carry_route_read.txt) and WRITTEN AGAIN for this act at step zero: its commit v0.67's
+e3c0ed39, main's head; its list of objects [T](0) of (R484) as the ferry gives it (data/b874_ferry.txt :61), no object of b873's left. For
+each object it reads the file at that commit in SIDE-explicit-formula (git show, read only) and finds each line at which the name is
+declared (def, theorem, lemma, structure, abbrev, class, instance, inductive, the namespace's prefix dropped). It prints AT where a
+declaration stands at the line cited, AT ANOTHER LINE with both numbers where it stands elsewhere, and NOT FOUND where none stands; (3)(h)
+"where an object stands at another line or reads otherwise, the seat prints both and goes by the file". NO LINE'S TEXT IS PRINTED, so that
+no numeral of Schema/ZQ/OffZero/ is printed ((R484)(15)). Its planted controls: a name planted at a line not its own read AT ANOTHER LINE,
+a name absent read NOT FOUND, a known declaration read AT, a prefix not read as its name.
+Beside the objects: the files (3)(h) names to be read, each with its line count and its count of declarations (read whole by the seat's
+Read tool in the session, the numerals of OffZero/ masked in what is printed, which here is nothing); THE SEARCH OF THE TREE of (3)(h):
+the names of [T](0)'s last paragraph and of the act's proposed declarations read absent at that commit by git grep -w, the folder
+Schema/ZQ/LastStep read absent, and the files that hold a divided slope, an order of an analytic function or an integral over (0, ∞) of
+a complex exponential; and the library's statements the leads of [T](8) name, each at its file and line at the library's pin.
 
   python -X utf8 -u tools/b874_route_read.py dry      prints the reading, writes nothing
   python -X utf8 -u tools/b874_route_read.py write    writes data/b874_route_read.txt (new)
@@ -25,48 +27,43 @@ T = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(T)
 BANK = os.path.join(ROOT, 'data', 'b874_route_read.txt')
 EF = 'D:/SIDE-explicit-formula'
-AT = '244b880b'
+ML = EF + '/.lake/packages/mathlib'
+AT = 'e3c0ed39'
 S = 'SIDEExplicitFormula/'
 NL = '\n'
-# ### [T](0) of (R484) as the texts give it (data/b874_texts.txt :2), file by file; a path opening "=" is the repository's own (Zeta23's);
-# ### a name opening "~" is a field READ at the line cited, not declared there; a name None is a line cited with no name (the end of a proof)
+# ### [T](0) of (R484) (data/b874_ferry.txt :61), file by file, each path under SIDEExplicitFormula/
 OBJECTS = (
-    ('=Zeta23/Defs.lean', (('paperFT', 60), ('gammaOf', 121), ('reflect', 124), ('ZeroConfig', 136), ('one_le_mult', 141), ('strip', 142),
-                           ('reflect_mem', 143), ('mult_reflect', 144), ('finite_window', 146), ('window', 153), ('N', 162))),
-    ('RestBound.lean', (('HCount', 44), ('~finite_window', 194), ('~strip', 311))),
-    ('Schema/Config.lean', (('WeilConfig', 24), ('ef', 28), ('count', 31), ('target_iff', 34), ('h2_sign_cfg', 41), ('online', 44),
-                            ('zeroSide_cfg_eq', 47), ('online_imp_h2_sign_cfg', 52), (None, 74))),
-    ('Schema/Converse.lean', (('dominant_summable_cfg', 28), ('~one_le_mult', 170), ('h2_sign_cfg_imp_online', 237), ('h2_sign_cfg_iff_online', 260))),
-    ('Schema/Detector.lean', (('detectorBase', 40), ('base_nonzero_at_width', 44), ('not_h2_sign_cfg_of_offline', 120))),
-    ('H2Sign.lean', (('classK', 24),)),
-    ('=Zeta23/ExplicitFormula.lean', (('weilTest', 68), ('paperFT_weilTest', 205), ('weilTest_contDiff', 254), ('weilTest_hasCompactSupport', 261))),
-    ('PowerWindow.lean', (('classK_of_real_even', 52), ('off_finite_above', 331), ('~finite_window', 336), ('~strip', 339), ('plateau_dominant', 385))),
-    ('PowerLimit.lean', (('~reflect_mem', 234), ('~strip', 813), ('weighted_summable', 934))),
-    ('Product.lean', (('~reflect_mem', 39), ('~mult_reflect', 49))),
-    ('=Zeta23/WeilEF/VerticalLine.lean', (('differentiable_paperFT', 513),)),
-    ('DecayBound.lean', (('paperFT_decay', 63),)),
-    ('SaltCheckSimplicity.lean', (('toyCfg', 84), ('toy_online', 92))),
-    ('Schema/DetectorDrops.lean', (('classK_zero', 44), ('WeilConfigNoEF', 52), ('drop_ef_witness', 68), ('WeilConfigNoTarget', 89),
-                                   ('toWeilConfig', 96), ('drop_target_iff_holds', 106), ('classK_noK2', 113), ('classK_noK3', 118),
-                                   ('drop_K2_holds', 139), ('drop_K3_holds', 148), ('classK_noK4', 159), ('drop_K4_witness', 173))),
-    ('Schema/Instances.lean', (('zetaWeilConfig', 25),)),
-    ('Schema/ZQ/Zeros.lean', (('zqZeroConfig', 319),)))
-# ### (3)(h) "THE SEAT SEARCHES THE TREE BEFORE IT WRITES A DEFINITION": the new names of the groups as drafted (groups (a) and (b)) and the
-# ### names the ruling proposes for (c) and (d), each to read absent at AT
-NEW_NAMES = ('cfgCount', 'hcount_iff_cfgCount', 'WeilConfigNoOneLe', 'toNoOneLe', 'toNoOneLe_carrier', 'toNoOneLe_mult', 'toNoOneLe_rhs',
-             'reflect_real', 'cfgCount_zero', 'pairCarrier', 'mem_pairCarrier', 'pairCarrier_finite', 'quarter_mem', 'noOneLeWitness',
-             'noOneLeWitness_not_one_le_mult', 'drop_one_le_mult_witness', 'classK_noK1', 'classK_sub_noK1', 'WeilConfigAllTests', 'efAll',
-             'drop_K1_holds_allTests', 'allTests_classK_iff_online', 'WeilConfigNoWindow')
-DROPS = 'SIDEExplicitFormula/Schema/Drops'
+    ('Schema/ZQ/Continuation.lean', (('qBase_ne', 33), ('zqFn', 122), ('zqFn_agrees', 138), ('zqFn_holomorphic', 147), ('zqFn_real', 206))),
+    ('Schema/EpsteinZQ.lean', (('qBase', 72), ('LambdaQZeros', 92))),
+    ('Schema/ZQ/Zeros.lean', (('zq_analyticOnNhd', 27), ('zq_conj', 65), ('aE', 98), ('aE_differentiable', 104), ('aE_eq', 121), ('aE_one', 125),
+                              ('aE_zero_finite', 132), ('mem_C', 145), ('C_re_gt', 173), ('zq_order_ne_top', 222), ('zq_analyticAt', 233),
+                              ('zqZeroConfig', 319))),
+    ('Schema/ZQ/LogDeriv.lean', (('cQ', 63), ('cQ_conv', 84), ('uQ_summable', 266), ('cC', 273), ('cC_summable', 307),
+                                 ('zq_ne_zero_of_three_halves_le', 341), ('zq_logDeriv', 396))),
+    ('Schema/ZQ/RealAxis.lean', (('zq_ne_zero_of_real_one_lt', 23),)),
+    ('Schema/ZQ/OffZero/RightOfLine.lean', (('zq_zero_right_of_line', 36),)),
+    ('Schema/ZQ/Mechanism/CoeffSign.lean', (('cQ_six', 247), ('cQ_forty_eight', 281), ('cQ_not_nonneg', 291))))
+# ### (3)(h): the files the seat reads before it writes
+READS = ('Schema/ZQ/Zeros.lean', 'Schema/ZQ/LogDeriv.lean', 'Schema/ZQ/RealAxis.lean', 'Schema/ZQ/Continuation.lean',
+         'Schema/ZQ/OffZero/RightOfLine.lean', 'Schema/ZQ/EF/Landau.lean', 'Schema/ZQ/EF/Contour.lean')
+# ### (3)(h) THE SEARCH OF THE TREE: the names of [T](0)'s last paragraph, and the names the act proposes for its groups
+NEW_NAMES = ('PoleData', 'WindowHypU', 'LastStepConditions', 'WindowBound', 'ArchiveLastStep', 'zqPosZeros', 'rampQ', 'gQ', 'PhiQ',
+             'kappaQ', 'poleShape', 'entire_pole_shape', 'zq_poleSide', 'rampQ_measurable', 'rampQ_growth', 'rampQ_laplace',
+             'lastStep_conditions', 'zq_lastStep')
+LASTSTEP = 'SIDEExplicitFormula/Schema/ZQ/LastStep'
+TREE_FORMS = (('a divided slope (dslope)', r'\bdslope\b'), ('the order of an analytic function (analyticOrderAt)', r'\banalyticOrderAt\b'),
+              ('an integral over (0, oo) of a complex exponential (Ioi with cexp or Complex.exp)', r'Ioi.*(cexp|Complex\.exp)'),
+              ('the floor of a real in a sum bound (Nat.floor or the floor sign)', r'(Nat\.floor|⌊[^⌋]*⌋₊).*cQ|cQ.*(Nat\.floor|⌊[^⌋]*⌋₊)'))
+# ### [T](8)'s leads: the library's statements, each by its last name, searched at the library's pin
+LIB = (('(i) the order', 'analyticOrderAt'), ('(i) the order as a natural', 'analyticOrderAt_eq_natCast'), ('(i) the order finite', 'analyticOrderAt_ne_top'),
+       ('(i) the factor at a zero', 'exists_eventuallyEq_pow_smul_nonzero_iff'), ('(ii) the divided slope', 'dslope'),
+       ('(ii) the slope off the point', 'dslope_of_ne'), ('(iii) eventually 0 or eventually not 0', 'eventually_eq_zero_or_eventually_ne_zero'),
+       ('(vii) the transform of an exponential', 'integral_exp_mul_complex_Ioi'), ('(viii) the integral of a sum', 'integral_tsum'))
 KW = r'(?:def|theorem|lemma|structure|abbrev|class|instance|inductive|axiom|opaque)'
 
 
-def path(f):
-    return f[1:] if f.startswith('=') else S + f
-
-
 def show(f):
-    r = subprocess.run(['git', '-C', EF, 'show', '%s:%s' % (AT, path(f))], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    r = subprocess.run(['git', '-C', EF, 'show', '%s:%s' % (AT, S + f)], capture_output=True, text=True, encoding='utf-8', errors='replace')
     return r.stdout.replace('\r', '').split(NL) if r.returncode == 0 else None
 
 
@@ -76,24 +73,26 @@ def grep_count(name):
     return sum(int(l.rsplit(':', 1)[1]) for l in r.stdout.split(NL) if l.strip())
 
 
+def grep_files(pat):
+    r = subprocess.run(['git', '-C', EF, 'grep', '-l', '-E', pat, AT, '--', 'SIDEExplicitFormula'], capture_output=True, text=True,
+                       encoding='utf-8', errors='replace')
+    return sorted(l.split(':', 1)[1] for l in r.stdout.split(NL) if l.strip())
+
+
+def lib_decl(name):
+    pat = r'^\s*(@\[[^]]*\]\s*)?((noncomputable|protected|private|nonrec)\s+)*(def|theorem|lemma)\s+([A-Za-z_.]+\.)?' + re.escape(name) + r'([^A-Za-z0-9_.]|$)'
+    r = subprocess.run(['git', '-C', ML, 'grep', '-n', '-E', pat, 'HEAD', '--', 'Mathlib'], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return [':'.join(l.split(':')[1:3]) for l in r.stdout.split(NL) if l.strip()]
+
+
 def decl_lines(src, name):
-    """the lines (1-based) at which name is declared in src, pure: a keyword then the name (any namespace prefix dropped), or a field."""
     pat = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected|scoped)\s+)*' + KW + r'\s+(?:[\w.]+\.)?' + re.escape(name) + r'(?![\w.\'])')
-    fld = re.compile(r'^\s+' + re.escape(name) + r'\s*:')
-    return [i for i, l in enumerate(src, 1) if pat.match(l) or fld.match(l)]
+    return [i for i, l in enumerate(src, 1) if pat.match(l)]
 
 
 def word(src, name, line):
     if src is None:
         return 'FILE NOT FOUND'
-    if name is None:
-        return 'A LINE CITED WITH NO NAME: the file holds %d lines, the line %s' % (len(src), 'STANDS' if line <= len(src) else 'PAST THE END')
-    if name.startswith('~'):
-        wd = re.compile(r'(?<![\w.])(?:[\w]+\.)*' + re.escape(name[1:]) + r'(?![\w\'])')
-        hit = [i for i, l in enumerate(src, 1) if wd.search(l)]
-        if line in hit:
-            return 'READ AT THE LINE'
-        return 'NOT READ THERE: the name stands as a word at %s' % (', '.join(':%d' % x for x in hit[:12]) or 'no line')
     at = decl_lines(src, name)
     if line in at:
         return 'AT'
@@ -108,54 +107,55 @@ def controls():
             ('a name planted at a line not its own read AT ANOTHER LINE', word(src, 'baz', 2).startswith('AT ANOTHER LINE')),
             ('a name absent read NOT FOUND', word(src, 'qux', 2) == 'NOT FOUND'),
             ('a prefix of a name not read as the name', word(src, 'foo', 2) == 'NOT FOUND'),
-            ('a field of a structure read AT', word(src, 'carrier', 6) == 'AT'),
-            ('a field read at its line read READ AT THE LINE', word(src + ['  exact Z.carrier x'], '~carrier', 7) == 'READ AT THE LINE'),
-            ('a field planted at a line that does not read it read NOT READ THERE', word(src, '~carrier', 2).startswith('NOT READ THERE')),
-            ('the tree search finds a name that stands (psiA, a positive control)', grep_count('psiA') > 0)]
+            ('the tree search finds a name that stands (zqFn, a positive control)', grep_count('zqFn') > 0),
+            ('the library search finds a statement that stands (dslope_of_ne, a positive control)', len(lib_decl('dslope_of_ne')) == 1)]
 
 
 def main(argv):
     if argv not in (['dry'], ['write']):
         sys.exit(__doc__)
     ctl = controls()
-    L = ['b874 -- THE ROUTE READ OF (R484)(3)(h): EACH OBJECT OF [T](0) AT ITS FILE AND LINE IN SIDE-explicit-formula AT %s (v0.66, main`s head), by tools/b874_route_read.py' % AT, '',
-         '### git show, read only; no line`s text printed (no numeral of Schema/ZQ/OffZero/ and none of the toy point printed, (R484)(15)); the file governs where the line differs.',
-         '### The seat`s reads before it writes ((3)(h)), made in the session before this bank by the Read tool and the search tool at the kernel`s clone, at',
-         '### main`s head: Schema/DetectorDrops.lean whole; Schema/Config.lean whole; Zeta23/Defs.lean at :118 to :177; RestBound.lean at :44, and the fields',
-         '### of the zero configuration across the tree, by the search tool; Schema/Converse.lean whole; SaltCheckSimplicity.lean at :82 to :93, no numeral',
-         '### of its point printed; Zeta23/ExplicitFormula.lean at :64 to :73 and :200 to :265; H2Sign.lean at :24, by the search tool.',
-         '### THE SEARCH OF THE TREE (3)(h) for a count over a carrier and a multiplicity, a structure that lacks a field of the zero configuration and a',
-         '### test class with evenness removed: the new names below, each read by git grep -w; the folder Schema/Drops; and the files that hold a finite',
-         '### sum over a set, the form of the count.', '',
+    mlhead = subprocess.run(['git', '-C', ML, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    L = ['b874 -- THE ROUTE READ OF (R484)(3)(h): EACH OBJECT OF [T](0) AT ITS FILE AND LINE IN SIDE-explicit-formula AT %s (v0.67, main`s head), by tools/b874_route_read.py' % AT, '',
+         '### git show, read only; no line`s text printed (no numeral of Schema/ZQ/OffZero/ printed, (R484)(15)); the file governs where the line differs.',
+         '### The seat`s reads before it writes ((3)(h)): the files below, read by the Read tool in the session at the kernel`s clone at main`s head before',
+         '### group (a) is written; the library`s statements of [T](8) read at the library`s pin %s.' % mlhead[:8], '',
          '## THE CONTROLS']
     L += ['  %s: %s' % (w, 'AS WANTED' if o else 'NOT AS WANTED') for w, o in ctl]
     L += ['', '## THE OBJECTS: name | file | cited line | reading']
-    n = {'AT': 0, 'OTHER': 0, 'NOT': 0, 'LINE': 0, 'READ': 0, 'NOTREAD': 0}
+    n = {'AT': 0, 'OTHER': 0, 'NOT': 0}
     for f, objs in OBJECTS:
         src = show(f)
         for name, line in objs:
             w = word(src, name, line)
-            k = ('AT' if w == 'AT' else 'OTHER' if w.startswith('AT ANOTHER') else 'LINE' if w.startswith('A LINE') else
-                 'READ' if w == 'READ AT THE LINE' else 'NOTREAD' if w.startswith('NOT READ THERE') else 'NOT')
-            n[k] += 1
-            L.append('  %s | %s | :%d | %s' % (name or '(a line)', path(f), line, w))
+            n['AT' if w == 'AT' else 'OTHER' if w.startswith('AT ANOTHER') else 'NOT'] += 1
+            L.append('  %s | %s | :%d | %s' % (name, S + f, line, w))
     tot = sum(n.values())
+    L += ['', '## THE FILES (3)(h) NAMES TO BE READ: file | lines | declarations']
+    for f in READS:
+        src = show(f)
+        L.append('  %s | %s | %s' % (S + f, len(src) if src else 'FILE NOT FOUND', len(decl_lines_any(src)) if src else '-'))
     hits = [(nm, grep_count(nm)) for nm in NEW_NAMES]
     stand = [(nm, c) for nm, c in hits if c]
-    tr = subprocess.run(['git', '-C', EF, 'ls-tree', '-d', '--name-only', AT, DROPS], capture_output=True, text=True, encoding='utf-8')
-    drops = 'STANDS' if tr.stdout.strip() else 'ABSENT'
-    fs = subprocess.run(['git', '-C', EF, 'grep', '-l', '∑ᶠ', AT, '--', 'SIDEExplicitFormula', 'Zeta23'], capture_output=True, text=True,
-                        encoding='utf-8', errors='replace')
-    fsum = sorted(l.split(':', 1)[1] for l in fs.stdout.split(NL) if l.strip())
-    L += ['', '## THE SEARCH OF THE TREE AT %s FOR THE NEW NAMES OF THE GROUPS (git grep -w over SIDEExplicitFormula/)' % AT,
-          '  names searched %d ; names standing %d%s' % (len(hits), len(stand), (': ' + ', '.join('%s (%d)' % x for x in stand)) if stand else ''),
-          '  the folder %s at %s: %s' % (DROPS, AT, drops),
-          '  the files that hold a finite sum over a set (git grep -l of the finite sum`s sign over SIDEExplicitFormula/ and Zeta23/): %d: %s' % (
-              len(fsum), ', '.join(fsum) or 'none')]
+    tr = subprocess.run(['git', '-C', EF, 'ls-tree', '-d', '--name-only', AT, LASTSTEP], capture_output=True, text=True, encoding='utf-8')
+    lastst = 'STANDS' if tr.stdout.strip() else 'ABSENT'
+    L += ['', '## THE SEARCH OF THE TREE AT %s ((3)(h), git grep over SIDEExplicitFormula/)' % AT,
+          '  the names of [T](0)`s last paragraph and the act`s proposed names, by git grep -w: searched %d ; standing %d%s' % (
+              len(hits), len(stand), (': ' + ', '.join('%s (%d)' % x for x in stand)) if stand else ''),
+          '  the folder %s: %s' % (LASTSTEP, lastst)]
+    for w, pat in TREE_FORMS:
+        fs = grep_files(pat)
+        L.append('  the files that hold %s: %d: %s' % (w, len(fs), ', '.join(fs) or 'none'))
+    L += ['', '## THE LIBRARY`S STATEMENTS OF [T](8)`S LEADS AT THE LIBRARY`S PIN %s: lead | name | file:line of each declaration' % mlhead[:8]]
+    nlib = 0
+    for w, nm in LIB:
+        at = lib_decl(nm)
+        nlib += 1 if at else 0
+        L.append('  %s | %s | %s' % (w, nm, ', '.join(at) or 'NOT FOUND'))
     cok = sum(1 for _w, o in ctl if o)
-    L += ['', '### ### **THE ROUTE READ: OBJECTS %d ; AT %d ; AT ANOTHER LINE %d ; NOT FOUND %d ; FIELDS READ AT THE LINE %d ; NOT READ THERE %d ; LINES CITED WITH NO NAME %d ; '
-          'NEW NAMES %d, STANDING %d ; Schema/Drops %s ; CONTROLS %d OF %d AS WANTED.**'
-          % (tot, n['AT'], n['OTHER'], n['NOT'], n['READ'], n['NOTREAD'], n['LINE'], len(hits), len(stand), drops, cok, len(ctl))]
+    L += ['', '### ### **THE ROUTE READ: OBJECTS %d ; AT %d ; AT ANOTHER LINE %d ; NOT FOUND %d ; FILES TO BE READ %d ; NAMES SEARCHED %d, STANDING %d ; '
+          'Schema/ZQ/LastStep %s ; LIBRARY LEADS %d, FOUND %d ; CONTROLS %d OF %d AS WANTED.**'
+          % (tot, n['AT'], n['OTHER'], n['NOT'], len(READS), len(hits), len(stand), lastst, len(LIB), nlib, cok, len(ctl))]
     t = NL.join(L) + NL
     print(t)
     if cok != len(ctl):
@@ -164,6 +164,11 @@ def main(argv):
         with open(BANK, 'x', encoding='utf-8', newline='\n') as fh:
             fh.write(t)
         print('WRITTEN data/b874_route_read.txt', len(L), 'lines')
+
+
+def decl_lines_any(src):
+    pat = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected|scoped)\s+)*' + KW + r'\s')
+    return [i for i, l in enumerate(src, 1) if pat.match(l)]
 
 
 if __name__ == '__main__':
