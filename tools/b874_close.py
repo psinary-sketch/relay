@@ -515,7 +515,7 @@ def closing(mode):
         [':%s (%s) %s (events (%s))' % (m.group(2), m.group(3), 'HELD' if m.group(4) == 'CLOSE' else 'NOT HELD, the chain read not the next call', m.group(1)) for m in sm] +
         [':%s (%s) NOT HELD, the chain read not the next call (defects (%s))' % (m.group(2), m.group(3), m.group(1)) for m in dm]) or 'none entered') + \
         ' ; the act`s other boundaries entered in no bank, each read by the chain read (data/b874_closing.txt names none of them HELD)'
-    papers = ('USED: the ledger line in one papers commit under the record close`s phase, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
+    papers = ('USED: the ledger line in one papers commit (1611e28f, its phase component 6, as b873`s 202112ba), its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
     stops = [l for l in lines_of('b874_events.txt') if 'STOP' in l[:120] and re.match(r'^ +\(\d+\) ', l)]
     stop_w = ('USED: %s' % ' ; '.join(re.match(r'^ +\((\d+)\)', l).group(1) for l in stops)) if stops else 'NOT USED: no stop of the act met to this page'
