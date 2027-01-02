@@ -1,0 +1,162 @@
+b874 -- THE ROUTE CHECK, (R484)(5)(a), by tools/b874_route_check.py at SIDE-explicit-formula 0f648568 (the branch push-b874-line)
+
+### read only, by git show and one git grep at the commit; comments blanked before the code is read; no numeral of the box printed ((15)).
+
+## THE CONTROLS
+  (R1) a binder on zqFn read YES, one on a variable function NO: AS WANTED
+  (R2) a call of cQ_six read YES, one of cQ_le_one NO: AS WANTED
+  (R3) the file of [T](2) importing a file of the control read YES, one importing Mathlib alone NO: AS WANTED
+  (R4) the identifier ramp read YES, rampQ and a bound G NO, a planted numeral of a planted box YES: AS WANTED
+  (R5) a call of a statement zqFn = 0 read YES, one of (zqFn x).im = 0 NO: AS WANTED
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean -- 74 lines, 2 theorems
+  lastStepConditions_zero  :56  binders (none)
+  windowBound_mono  :66  binders {g₁ g₂ : ℝ → ℝ} {θ δ : ℝ} (hle : ∀ u, g₁ u ≤ g₂ u) (h : WindowBound g₂ θ δ)
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/PoleShape.lean -- 164 lines, 11 theorems
+  entire_not_eventually_zero  :39  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (z : ℂ)
+  entire_zeros_isolated  :47  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (z : ℂ)
+  nonzero_isOpen  :51  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E)
+  poleNum_differentiableOn  :54  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (k : ℂ)
+  poleNum_one  :63  binders {E : ℂ → ℂ} (k : ℂ)
+  dslope_differentiableOn  :67  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ)
+  polePhi_eq  :72  binders {E : ℂ → ℂ} (k : ℂ) {s : ℂ} (hs : s ≠ 1)
+  polePhi_analyticAt  :80  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) {ρ : ℂ} (h0 : ρ ≠ 0) (hρ : E ρ ≠ 0)
+  pole_algebra  :91  binders (n : ℕ) (hn : n ≠ 0) (ρ s G G' L k : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) (hs0 : s ≠ 0) (hs1 : s ≠ 1) (hsρ : s ≠ ρ) (hG : G ≠ 0)
+  polePhi_pole  :106  binders {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) {ρ : ℂ} (h0 : ρ ≠ 0) (hρ : E ρ = 0)
+  entire_pole_shape  :145  binders (E : ℂ → ℂ) (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ)
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean -- 151 lines, 13 theorems
+  negAE_differentiable  :41  binders (none)
+  negAE_one_ne  :43  binders (none)
+  negAE_eq  :48  binders {s : ℂ} (hs : s ≠ 1)
+  negAE_eq_zero_iff  :53  binders {s : ℂ}
+  PhiQ_eq  :59  binders {s : ℂ} (hs : s ≠ 1)
+  mem_zqPosZeros_iff  :64  binders {ρ : ℂ}
+  zqPosZeros_pos  :78  binders (none)
+  PhiQ_diff  :81  binders (none)
+  zqPosZeros_iso  :91  binders (none)
+  zqPosZeros_real_lt_one  :97  binders (none)
+  PhiQ_pole  :109  binders (none)
+  zq_poleSide  :134  binders (none)
+  zqPosZeros_right_of_line  :143  binders (none)
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean -- 186 lines, 12 theorems
+  negAE_real  :32  binders (x : ℝ)
+  negAE_one  :42  binders (none)
+  kappa_real  :47  binders (none)
+  kappaQ_eq  :65  binders (none)
+  rampQ_lt_two  :78  binders {y : ℝ} (hy : y < 2)
+  rampQ_eq_partial  :89  binders {y : ℝ} {N : ℕ} (hN : ⌊y⌋₊ + 1 ≤ N)
+  rampQ_measurable  :106  binders (none)
+  GRampQ_measurable  :114  binders (none)
+  gRampQ_measurable  :118  binders (none)
+  ramp_term_le  :122  binders {y : ℝ} (hy : 1 ≤ y) {n : ℕ} (hn : n ∈ Finset.range (⌊y⌋₊ + 1))
+  rampQ_abs_le  :149  binders {y : ℝ} (hy : 1 ≤ y)
+  gRampQ_growth  :160  binders (none)
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/Transform.lean -- NOT AT THIS COMMIT
+
+## SIDEExplicitFormula/Schema/ZQ/LastStep/Assembled.lean -- NOT AT THIS COMMIT
+
+## THE BINDER GROUPS OF THE NEW THEOREMS: 72
+  windowBound_mono :66 {g₁ g₂ : ℝ → ℝ}
+  windowBound_mono :66 {θ δ : ℝ}
+  windowBound_mono :66 (hle : ∀ u, g₁ u ≤ g₂ u)
+  windowBound_mono :66 (h : WindowBound g₂ θ δ)
+  entire_not_eventually_zero :39 {E : ℂ → ℂ}
+  entire_not_eventually_zero :39 (hE : Differentiable ℂ E)
+  entire_not_eventually_zero :39 (h1 : E 1 ≠ 0)
+  entire_not_eventually_zero :39 (z : ℂ)
+  entire_zeros_isolated :47 {E : ℂ → ℂ}
+  entire_zeros_isolated :47 (hE : Differentiable ℂ E)
+  entire_zeros_isolated :47 (h1 : E 1 ≠ 0)
+  entire_zeros_isolated :47 (z : ℂ)
+  nonzero_isOpen :51 {E : ℂ → ℂ}
+  nonzero_isOpen :51 (hE : Differentiable ℂ E)
+  poleNum_differentiableOn :54 {E : ℂ → ℂ}
+  poleNum_differentiableOn :54 (hE : Differentiable ℂ E)
+  poleNum_differentiableOn :54 (k : ℂ)
+  poleNum_one :63 {E : ℂ → ℂ}
+  poleNum_one :63 (k : ℂ)
+  dslope_differentiableOn :67 {E : ℂ → ℂ}
+  dslope_differentiableOn :67 (hE : Differentiable ℂ E)
+  dslope_differentiableOn :67 (h1 : E 1 ≠ 0)
+  dslope_differentiableOn :67 (k : ℂ)
+  polePhi_eq :72 {E : ℂ → ℂ}
+  polePhi_eq :72 (k : ℂ)
+  polePhi_eq :72 {s : ℂ}
+  polePhi_eq :72 (hs : s ≠ 1)
+  polePhi_analyticAt :80 {E : ℂ → ℂ}
+  polePhi_analyticAt :80 (hE : Differentiable ℂ E)
+  polePhi_analyticAt :80 (h1 : E 1 ≠ 0)
+  polePhi_analyticAt :80 (k : ℂ)
+  polePhi_analyticAt :80 {ρ : ℂ}
+  polePhi_analyticAt :80 (h0 : ρ ≠ 0)
+  polePhi_analyticAt :80 (hρ : E ρ ≠ 0)
+  pole_algebra :91 (n : ℕ)
+  pole_algebra :91 (hn : n ≠ 0)
+  pole_algebra :91 (ρ s G G' L k : ℂ)
+  pole_algebra :91 (h0 : ρ ≠ 0)
+  pole_algebra :91 (h1 : ρ ≠ 1)
+  pole_algebra :91 (hs0 : s ≠ 0)
+  pole_algebra :91 (hs1 : s ≠ 1)
+  pole_algebra :91 (hsρ : s ≠ ρ)
+  pole_algebra :91 (hG : G ≠ 0)
+  polePhi_pole :106 {E : ℂ → ℂ}
+  polePhi_pole :106 (hE : Differentiable ℂ E)
+  polePhi_pole :106 (h1 : E 1 ≠ 0)
+  polePhi_pole :106 (k : ℂ)
+  polePhi_pole :106 {ρ : ℂ}
+  polePhi_pole :106 (h0 : ρ ≠ 0)
+  polePhi_pole :106 (hρ : E ρ = 0)
+  entire_pole_shape :145 (E : ℂ → ℂ)
+  entire_pole_shape :145 (hE : Differentiable ℂ E)
+  entire_pole_shape :145 (h1 : E 1 ≠ 0)
+  entire_pole_shape :145 (k : ℂ)
+  negAE_eq :48 {s : ℂ}
+  negAE_eq :48 (hs : s ≠ 1)
+  negAE_eq_zero_iff :53 {s : ℂ}
+  PhiQ_eq :59 {s : ℂ}
+  PhiQ_eq :59 (hs : s ≠ 1)
+  mem_zqPosZeros_iff :64 {ρ : ℂ}
+  negAE_real :32 (x : ℝ)
+  rampQ_lt_two :78 {y : ℝ}
+  rampQ_lt_two :78 (hy : y < 2)
+  rampQ_eq_partial :89 {y : ℝ}
+  rampQ_eq_partial :89 {N : ℕ}
+  rampQ_eq_partial :89 (hN : ⌊y⌋₊ + 1 ≤ N)
+  ramp_term_le :122 {y : ℝ}
+  ramp_term_le :122 (hy : 1 ≤ y)
+  ramp_term_le :122 {n : ℕ}
+  ramp_term_le :122 (hn : n ∈ Finset.range (⌊y⌋₊ + 1))
+  rampQ_abs_le :149 {y : ℝ}
+  rampQ_abs_le :149 (hy : 1 ≤ y)
+
+## THE KERNEL`S DECLARATIONS THE NEW CODE NAMES (the kernel read at 0f648568: 1774 names; [T](0) 31 names; the box`s numerals 6, not printed): 18
+  PoleSide.lean :36 aE (Schema/ZQ/Zeros.lean :98) -- other
+  PoleSide.lean :45 aE_one (Schema/ZQ/Zeros.lean :125) -- other
+  PoleSide.lean :46 qBase_ne (Schema/ZQ/Continuation.lean :33) -- other
+  PoleSide.lean :48 zqFn (Schema/ZQ/Continuation.lean :122) -- other
+  PoleSide.lean :50 aE_eq (Schema/ZQ/Zeros.lean :121) -- other
+  PoleSide.lean :105 zq_ne_zero_of_real_one_lt (Schema/ZQ/RealAxis.lean :23) -- ABOUT THE ZEROS, allowed by (5)(a) or [T](0)
+  PoleSide.lean :144 zq_zero_right_of_line (Schema/ZQ/OffZero/RightOfLine.lean :36) -- ABOUT THE ZEROS, allowed by (5)(a) or [T](0)
+  PoleSide.lean :145 mem_C (Schema/ZQ/EF/Contour.lean :62 and 1 more) -- ABOUT THE ZEROS, allowed by (5)(a) or [T](0)
+  Ramp.lean :37 aE_one (Schema/ZQ/Zeros.lean :125) -- other
+  Ramp.lean :37 qBase_eq (Schema/ZQ/Continuation.lean :31) -- other
+  Ramp.lean :39 zqFn_real (Schema/ZQ/Continuation.lean :206) -- other
+  Ramp.lean :42 lam (Schema/ZQ/Continuation.lean :23) -- other
+  Ramp.lean :69 cQ (Schema/ZQ/LogDeriv.lean :63) -- other
+  Ramp.lean :86 cQ_le_one (Schema/ZQ/LogDeriv.lean :68) -- other
+  Ramp.lean :123 uQ (Schema/ZQ/LogDeriv.lean :102) -- other
+  Ramp.lean :126 uQ_nonneg (Schema/ZQ/LogDeriv.lean :110) -- other
+  Ramp.lean :150 uQ_summable (Schema/ZQ/LogDeriv.lean :266) -- other
+  Ramp.lean :150 vQ_summable (Schema/ZQ/LogDeriv.lean :290) -- other
+
+## (R1) A NEW THEOREM OTHER THAN THE ONE OF [T](6)(ii) BINDS A PREMISE ON ζ, AN L-FUNCTION, THE CONTROL OR THE ARCHIVE`S STEP: NO
+## (R2) A PROOF CALLS cQ_not_nonneg, cQ_six, cQ_forty_eight, A COEFFICIENT`S VALUE ABOVE 1 OR A PRODUCT RULE: NO
+## (R3) THE FILE OF [T](2) IMPORTS A FILE OF THE CONTROL OR NAMES AN OBJECT OF IT: NO
+## (R4) A NEW FILE IMPORTS, OPENS OR NAMES A DECLARATION OF THE ARCHIVE, OR WRITES A NUMERAL OF THE BOX: NO
+## (R5) A PROOF CALLS A STATEMENT ABOUT THE CONTROL`S ZEROS BEYOND THE FIVE AND [T](0)`S: NO
+
+### ### **THE ROUTE CHECK: theorems 38 in 4 files (2 not at this commit) ; (R1) NO ; (R2) NO ; (R3) NO ; (R4) NO ; (R5) NO ; AS THE EXPECTATION NAMES (N8): YES.**
