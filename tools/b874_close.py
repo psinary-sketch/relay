@@ -509,8 +509,12 @@ def closing(mode):
           '', '## THE CLAUSES OF (2), EACH WITH ITS USE OR NOT USED']
     sm = [re.search(r'\((\d+)\) THE SUMMARY at :(\d+) \((\S+)\): THE SEAT`?\'?S \[(CLOSE|CLAIM)', l) for l in lines_of('b874_events.txt')]
     sm = [m for m in sm if m]
-    summaries = 'the summaries met, each with the two calls that followed it: ' + (' ; '.join(
-        ':%s (%s) %s (events (%s))' % (m.group(2), m.group(3), 'HELD' if m.group(4) == 'CLOSE' else 'NOT HELD, the chain read not the next call', m.group(1)) for m in sm) or 'none entered')
+    dm = [re.search(r'^ +\(([a-z]+)\) .*THE CHAIN READ NOT THE NEXT CALL AFTER A SUMMARY\. The boundary at :(\d+) \((\S+)\)', l) for l in lines_of('b874_defects.txt')]
+    dm = [m for m in dm if m]
+    summaries = 'the summaries met where a bank enters one: ' + (' ; '.join(
+        [':%s (%s) %s (events (%s))' % (m.group(2), m.group(3), 'HELD' if m.group(4) == 'CLOSE' else 'NOT HELD, the chain read not the next call', m.group(1)) for m in sm] +
+        [':%s (%s) NOT HELD, the chain read not the next call (defects (%s))' % (m.group(2), m.group(3), m.group(1)) for m in dm]) or 'none entered') + \
+        ' ; the act`s other boundaries entered in no bank, each read by the chain read (data/b874_closing.txt names none of them HELD)'
     papers = ('USED: the ledger line in one papers commit under the record close`s phase, its step row committed before the push, pushed and read back (%s)' % ', '.join(caps_pp)
               if caps_pp else 'NOT USED to this page: no papers commit')
     stops = [l for l in lines_of('b874_events.txt') if 'STOP' in l[:120] and re.match(r'^ +\(\d+\) ', l)]
