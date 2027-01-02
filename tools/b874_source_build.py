@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """b874_source_build.py -- SET AT b874 STEP ZERO FOR (R484)(5)(c), (d): the `source` mode reads the run of (5)(c) at push-b874-line, the
 item `run`, the restore off and the save off, against KERNEL, exit 0, COMPLETED UNDER THE HOLD with no stop after it, no sorry, the built ref
-equal, nothing restored and no save made, b873's run from source 53085742108 at 244b880b beside it (mended at component 4 before its
-first run; step zero had set b871's run 53019243575 at 48e0b264). The text below is as carried.
+equal, nothing restored and no save made, b873's run from source 53186145517 at e3c0ed39 beside it (set at b874 component 5 before its
+first run; the carried copy held b872's run 53085742108 at 244b880b, the carry's shift). The text below is as carried.
 AT b874 (R484)(5)(c) AND (5)(e):THE READ OF THE ACT'S RUN FROM SOURCE AT MAIN THAT SAVES, b832'S RUN BESIDE IT,
 AND THE RESTORED READ APPENDED (set at b874 component 3, before its run):
   python -X utf8 -u tools/b874_source_build.py source dry|write <run>               data/b874_source_build.txt (x)
@@ -519,7 +519,7 @@ def main_trial2(a):
 # ### Set at b874 component 3, before its run: the read of this act's run from source at main and of the restored read after it, each from
 # ### its downloaded artifact as text and its read row in data/b874_dispatch_rows.json, b832's run from source 50266615026 at 4a5ce557 beside
 # ### the first ((4)(f): its parts, restarts and prints). The modes above read b810's runs and are not run at b874.
-B832_RUN, B832_DIR, B832_ROWS = 53085742108, 'D:/b873-runs', 'data/b873_dispatch_rows.json'   # ### MENDED AT b874 component 4 ((R484)(5)(d), (e)): b873's run from source at 244b880b (data/b873_closing.txt :77), the reference; the name B832_RUN kept as carried
+B832_RUN, B832_DIR, B832_ROWS = 53186145517, 'D:/b873-runs', 'data/b873_dispatch_rows.json'   # ### SET AT b874 component 5 ((R484)(5)(d), (e)): b873's run from source at e3c0ed39 (data/b873_closing.txt :71), the reference (the carried copy held b872's 53085742108 at 244b880b, the carry's shift); the name B832_RUN kept as carried
 ACT_DIR, ACT_ROWS = 'D:/b874-runs', 'data/b874_dispatch_rows.json'
 ACT_ITEM, ACT_REF = 'run', 'push-b874-line'   # ### (R484)(5)(c): the run at the commit to be tagged, the head of the act's branch, the restore off and the save off
 

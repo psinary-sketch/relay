@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""tools/b874_print_comparison.py -- SET AT b874 FOR (R484)(5)(e), MENDED AT COMPONENT 4 BEFORE ITS FIRST RUN: the reference is b873's run
-from source 53085742108 at 244b880b (data/b873_closing.txt :77, :87), the names in both to be its 2,983 each with the same list, the names
-in this run alone the act's new names (the print list at push-b874-line and not at 244b880b), each with the three standard axioms or fewer,
-none in b873's alone. (Step zero had set b871's run 53019243575 at 48e0b264 and its 2,925, which b873 compared against.) The text below is
-as carried.
+"""tools/b874_print_comparison.py -- SET AT b874 COMPONENT 5 FOR (R484)(5)(e) BEFORE ITS FIRST RUN: the reference is b873's run from source
+53186145517 at e3c0ed39 (data/b873_closing.txt :71, :77), the names in both to be its 3,005 each with the same list, the names in this run
+alone the act's new names (the print list at push-b874-line and not at e3c0ed39), each with the three standard axioms or fewer, none in
+b873's alone. (The carried copy held b872's run 53085742108 at 244b880b and its 2,983, the carry's shift.) The text below is as carried.
 (R484)(5)(d):THE AXIOMS FILE OF THIS ACT'S RUN FROM SOURCE AT MAIN SET BESIDE THE AXIOMS FILE OF b832'S
 RUN FROM SOURCE 50266615026 AT 4a5ce557, NAME BY NAME. Carried from tools/b832_print_comparison.py by (R484)(2)(ir); set at b874 component 3,
 before its run: its reference, named RESTORED in b813's code and kept so, is b832's run (data/b832_closing.txt :13); (5)(d) wants the names
@@ -39,12 +38,12 @@ NL = '\n'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SELF = 'tools/b874_print_comparison.py'
 BANK = 'data/b874_print_comparison.txt'
-RESTORED = 53085742108   # ### MENDED AT b874 component 4, (R484)(5)(e): b873's run from source at 244b880b (data/b873_closing.txt :77), the reference; the carried label "restored" kept
+RESTORED = 53186145517   # ### SET AT b874 component 5, (R484)(5)(e): b873's run from source at e3c0ed39 (data/b873_closing.txt :71), the reference; the carried label "restored" kept
 RESTORED_DIR = 'D:/b873-runs'   # ### b873's run folder
 SOURCE_DIR = 'D:/b874-runs'
-N3_NAMES = 2983   # ### (R484)(5)(e): the names in both are to be the 2,983 of b873's run, each with the same list
+N3_NAMES = 3005   # ### (R484)(5)(e): the names in both are to be the 3,005 of b873's run, each with the same list
 STANDARD = ('propext', 'Classical.choice', 'Quot.sound')
-MAIN_AT, TIP_REF = '244b880b', 'push-b874-line'   # ### the act's new names: the lines of print_targets.txt at the branch's head and not at main (244b880b, v0.66)
+MAIN_AT, TIP_REF = 'e3c0ed39', 'push-b874-line'   # ### the act's new names: the lines of print_targets.txt at the branch's head and not at main (e3c0ed39, v0.67)
 
 
 def three_names():
@@ -196,7 +195,7 @@ def main(a):
     rref = (read(os.path.join(art(RESTORED_DIR, RESTORED), 'ref.txt')) or '').split()
     c = compare(rt, st)
     h = lambda t: hashlib.sha256(t.replace('\r', '').encode('utf-8')).hexdigest()   # noqa: E731
-    L = ['b874 -- THE COMPARISON OF THE TWO PRINTS, (R484)(5)(e): THE AXIOMS FILE OF RUN %d (FROM SOURCE AT THE COMMIT TO BE TAGGED) BESIDE THAT OF RUN %d (b873`S RUN FROM SOURCE AT 244b880b), NAME BY NAME (%s)' % (
+    L = ['b874 -- THE COMPARISON OF THE TWO PRINTS, (R484)(5)(e): THE AXIOMS FILE OF RUN %d (FROM SOURCE AT THE COMMIT TO BE TAGGED) BESIDE THAT OF RUN %d (b873`S RUN FROM SOURCE AT e3c0ed39), NAME BY NAME (%s)' % (
         run, RESTORED, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), '',
          '### by tools/b874_print_comparison.py, sha256 %s, committed at relay %s before its run; both artifacts read as text from the data volume`s' % (sha[:16], commit),
          '### run folders of b873 and b874, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1)); "restored run" below names', '### b873`s run, the reference (the carried label)', '',
@@ -228,7 +227,7 @@ def main(a):
         L += ['  none in either file']
     three = three_names()
     both = [n for n in c['a'] if n in c['b']]
-    W = [('the names in both the 2,983 of b873`s run, each with the same list', len(both) == N3_NAMES and not c['differ'], 'in both %d, differing lists %d' % (len(both), len(c['differ']))),
+    W = [('the names in both the 3,005 of b873`s run, each with the same list', len(both) == N3_NAMES and not c['differ'], 'in both %d, differing lists %d' % (len(both), len(c['differ']))),
          ('the names in this run alone the act`s new names (%d, the print list at the branch and not at main)' % len(three), bool(three) and sorted(c['only_b']) == sorted(three), '%d: %s' % (len(c['only_b']), ', '.join(c['only_b']))),
          ('each new name printed with the three standard axioms or fewer', all(n in c['b'] and set(c['b'][n][0]) <= set(STANDARD) for n in three),
           ' ; '.join('%s [%s]' % (n.rsplit('.', 1)[-1], ', '.join(c['b'][n][0]) if n in c['b'] else 'ABSENT') for n in three)),
@@ -240,7 +239,7 @@ def main(a):
     L += ['  %s %s -- %s' % ('AS WANTED' if ok else 'NOT AS WANTED', nm, str(det)[:200]) for nm, ok, det in ctl]
     L += ['', '### ### **THE TWO PRINTS: names %d (b873`s run) and %d (this run), in both %d, differing %d ; (5)(e) %s ; CONTROLS %d OF %d AS WANTED.**' % (
         len(c['a']), len(c['b']), len(both), len(c['only_a']) + len(c['only_b']) + len(c['differ']),
-        ('AS WANTED: 2,983 THE SAME AND THE %d NEW' % len(three)) if all(ok for _w, ok, _v in W) else 'NOT AS WANTED', good, len(ctl))]
+        ('AS WANTED: 3,005 THE SAME AND THE %d NEW' % len(three)) if all(ok for _w, ok, _v in W) else 'NOT AS WANTED', good, len(ctl))]
     t = NL.join(L) + NL
     print(t)
     if a[2] == 'write':
