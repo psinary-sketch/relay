@@ -480,9 +480,9 @@ def closing(mode):
     bsaves = [e for e in (SR[-1][1] if len(SR) >= 2 else []) if e['ref'] == 'refs/heads/%s' % BRANCH]
     G += ['    the saves under the act`s branch: %s' % (' ; '.join('%s %d bytes, last read %s' % (e['key'][-40:][:8], e['size'], e['last']) for e in bsaves) or 'NONE IN THE LIST'),
           '  FOR THE ACT AFTER, ONE LINE ((6)(b)): %s' % (
-              ('the save under main stands at 48e0b264, %d bytes, last read %s, the list %s beside the platform`s limit of 10 GB ; main`s head%s holds new files '
-               'above that save and no edit of a file under it, so that a build restored from it builds the new files and nothing else ; the next act that writes Lean may '
-               'therefore open on that save where its list shows it standing.' % (
+              ('the save under main stands at 48e0b264, %d bytes, last read %s, the list %s beside the platform`s limit of 10 GB ; main`s head%s stands three tags above '
+               'that save, and a build restored from it rebuilds what changed above it, as this act`s first dispatch did (restored by prefix, its files before 4448) ; the '
+               'next act that writes Lean may therefore open on that save where its list shows it standing.' % (
                    main_save[0]['size'], main_save[0]['last'], (re.search(r'ENTRIES \d+, [\d.]+ MB', SR[-1][2]) or re.search('', '')).group(0), ', at the tag,' if tag_cut else ''))
               if main_save else ('THE SAVE UNDER MAIN AT 48e0b264 NOT IN THE LAST LIST: left by the platform`s own hand, no fault of the act ; the next act that writes Lean opens with a run from source at main that saves'
                                  if len(SR) >= 2 else 'NOT YET READ')),

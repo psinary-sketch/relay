@@ -1,0 +1,252 @@
+b874 -- (R484)(6)(a): THE BANK OF THE BUILD`S STATEMENTS, READ FROM THE NEW FILES OF (3)(g) AT 0f648568 (tools/b874_statements.py) ; listed 6, standing at the commit 4
+
+### THE TAG: v0.68 at 0f6485686f43a7eb8df14fc5e4fa1a93eb6acc7c (read peeled at the kernel`s clone); each line number below is one at the tag.
+### Read only, by git show at the commit, in the order the build wrote the files: 4 files, 50 declarations. Each statement is cut at its first `:=`.
+### The bank says of no statement what its grade is: the grade is the navigator`s read, written in the papers act`s keys. No figure of a zero is printed.
+
+## (ii), (iii) THE STATEMENTS A PAPER MAY CITE, EACH WHOLE WITH ITS DOCSTRING, ITS HYPOTHESES AND THE ROUTE CHECKS
+
+### THE THREE DEFINITIONS OF [T](1)
+  structure LastStepConditions -- SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean :32-:40
+    | /-- **THE SEVEN CONDITIONS** on a function `g`, its transform `Φ` and a set `Z` (the archive's `PoleData` at the pin, restated). -/
+    structure LastStepConditions (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where
+      meas : Measurable g
+      growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |g u| ≤ C * Real.exp (2 * u)
+      laplace : ∀ s : ℂ, 2 < s.re → Φ s = ∫ u in Set.Ioi (0 : ℝ), (g u : ℂ) * Complex.exp (-s * u)
+      pos : ∀ ρ ∈ Z, 0 < ρ.re
+      diff : DifferentiableOn ℂ Φ ({s : ℂ | 0 < s.re} \ Z)
+      iso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ Z
+      pole : ∀ ρ ∈ Z, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+        ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, Φ s = c / (s - ρ) + h s
+    THE HYPOTHESES AS THE FILE BINDS THEM: (g : ℝ → ℝ) ; (Φ : ℂ → ℂ) ; (Z : Set ℂ)
+  def WindowBound -- SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean :43-:43
+    | /-- **THE WINDOW BOUND** at the exponent `θ` and the width `δ` (the archive's `WindowHypU` at the pin, restated). -/
+    def WindowBound (g : ℝ → ℝ) (θ δ : ℝ) : Prop
+    THE HYPOTHESES AS THE FILE BINDS THEM: (g : ℝ → ℝ) ; (θ δ : ℝ)
+  def ArchiveLastStep -- SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean :51-:51
+    | /-- **THE ARCHIVE'S LAST STEP, AS A PROPOSITION**: the statement of the archive's `landau_window` at the pin, its hypotheses in their
+    | order. Neither proved nor assumed in this kernel. -/
+    def ArchiveLastStep : Prop
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+
+### THE POLE SHAPE OF [T](2)
+  theorem entire_pole_shape -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleShape.lean :145-:152
+    | /-- **THE POLE SHAPE OF AN ENTIRE FUNCTION THAT IS NOT ZERO AT 1** ([T](2), the statement of the archive's `poleData_abstract`). -/
+    theorem entire_pole_shape (E : ℂ → ℂ) (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) :
+        ∃ Φ : ℂ → ℂ,
+          (∀ s, s ≠ 1 → Φ s =
+            -(deriv E s / E s - s * (deriv E 1 / E 1) + k * (1 - s)) / (s * (s - 1))) ∧
+          (∀ ρ, ρ ≠ 0 → E ρ ≠ 0 → AnalyticAt ℂ Φ ρ) ∧
+          (∀ ρ, ρ ≠ 0 → ∃ m : ℕ, (m = 0 ↔ E ρ ≠ 0) ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧
+            ∀ᶠ s in 𝓝[≠] ρ, Φ s = (m : ℂ) * (-1 / (ρ * (ρ - 1))) / (s - ρ) + h s) ∧
+          (∀ z, ∀ᶠ w in 𝓝[≠] z, E w ≠ 0)
+    THE HYPOTHESES AS THE FILE BINDS THEM: (E : ℂ → ℂ) ; (hE : Differentiable ℂ E) ; (h1 : E 1 ≠ 0) ; (k : ℂ)
+
+### THE FOUR CONDITIONS IN ONE STATEMENT OF [T](3)(VII), WITH THE SET AND ITS MEMBERSHIP
+  theorem zq_poleSide -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :134-:139
+    | /-- **THE FOUR CONDITIONS ON THE SIDE OF THE POLES, AT THE CONTROL** ([T](3)(vii)), in the words of the fields `pos`, `diff`, `iso` and
+    | `pole` of `LastStepConditions` at `PhiQ` and `zqPosZeros`. -/
+    theorem zq_poleSide :
+        (∀ ρ ∈ zqPosZeros, 0 < ρ.re) ∧
+        DifferentiableOn ℂ PhiQ ({s : ℂ | 0 < s.re} \ zqPosZeros) ∧
+        (∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ zqPosZeros) ∧
+        (∀ ρ ∈ zqPosZeros, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+          ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, PhiQ s = c / (s - ρ) + h s)
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+  def zqPosZeros -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :36-:36
+    | /-- **THE SET**: the zeros of `aE` with positive real part. -/
+    def zqPosZeros : Set ℂ
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+  theorem mem_zqPosZeros_iff -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :64-:64
+    | /-- **[T](3)(i)**: the set is the zeros of Z_Q with positive real part. -/
+    theorem mem_zqPosZeros_iff {ρ : ℂ} : ρ ∈ zqPosZeros ↔ 0 < ρ.re ∧ ρ ≠ 1 ∧ zqFn ρ = 0
+    THE HYPOTHESES AS THE FILE BINDS THEM: {ρ : ℂ}
+
+### THE SMOOTHED SUM WITH ITS TWO CONDITIONS, WHERE BUILT
+  def rampQ -- SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean :69-:69
+    | /-- **THE SMOOTHED SUM** of the control's coefficients. -/
+    def rampQ (y : ℝ) : ℝ
+    THE HYPOTHESES AS THE FILE BINDS THEM: (y : ℝ)
+  def GRampQ -- SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean :72-:72
+    | /-- The smoothed sum with the archive's main term. -/
+    def GRampQ (y : ℝ) : ℝ
+    THE HYPOTHESES AS THE FILE BINDS THEM: (y : ℝ)
+  def gRampQ -- SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean :75-:75
+    | /-- In the variable `u = log y`. -/
+    def gRampQ (u : ℝ) : ℝ
+    THE HYPOTHESES AS THE FILE BINDS THEM: (u : ℝ)
+  theorem gRampQ_measurable -- SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean :118-:118
+    | /-- **[T](4)(iii), THE FIRST CONDITION** (`meas`). -/
+    theorem gRampQ_measurable : Measurable gRampQ
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+  theorem gRampQ_growth -- SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean :160-:160
+    | /-- **[T](4)(iv), THE SECOND CONDITION** (`growth`). -/
+    theorem gRampQ_growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |gRampQ u| ≤ C * Real.exp (2 * u)
+    THE HYPOTHESES AS THE FILE BINDS THEM: NONE (no binder before the statement`s colon)
+
+### THE TRANSFORM`S IDENTITY, WHERE BUILT
+  NOT BUILT: SIDEExplicitFormula/Schema/ZQ/LastStep/Transform.lean does not stand at the commit (no miss)
+
+### THE SEVEN IN ONE STATEMENT, WHERE BUILT
+  NOT BUILT: SIDEExplicitFormula/Schema/ZQ/LastStep/Assembled.lean does not stand at the commit (no miss)
+
+### THE STATEMENT ON THE BOUND, WHERE BUILT, WITH THE LINES OF ITS DOCSTRING THAT NAME ITS PREMISE
+  NOT BUILT: SIDEExplicitFormula/Schema/ZQ/LastStep/Assembled.lean does not stand at the commit (no miss)
+
+### THE READING OF THE ROUTE CHECK, BY ITS BANK AND LINE (the same for each statement above)
+  b874: relay data/b874_route_check.txt :162 -- ### ### **THE ROUTE CHECK: theorems 38 in 4 files (2 not at this commit) ; (R1) NO ; (R2) NO ; (R3) NO ; (R4) NO ; (R5) NO ; AS THE EXPECTATION NAMES (N8): YES.**
+
+## (iv) THE NAMES THE PROOF BODY OF THE STATEMENT OF THE FOUR CONDITIONS CALLS (zq_poleSide, read from the file, comments stripped), of the build and of the kernel ; THE SEVEN IN ONE STATEMENT: NOT BUILT, its file not standing
+  theorem zqPosZeros_pos -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :78 (the build)
+  theorem PhiQ_diff -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :81 (the build)
+  theorem zqPosZeros_iso -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :91 (the build)
+  theorem PhiQ_pole -- SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean :109 (the build)
+  names 4
+
+## (i) EVERY DECLARATION, EACH TO ITS `:=`, IN THE ORDER OF THE FILES AS THE BUILD WROTE THEM
+
+### SIDEExplicitFormula/Schema/ZQ/LastStep/Conditions.lean -- 74 lines, 5 declarations
+  [1] structure LastStepConditions -- :32-:40
+    structure LastStepConditions (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where
+      meas : Measurable g
+      growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |g u| ≤ C * Real.exp (2 * u)
+      laplace : ∀ s : ℂ, 2 < s.re → Φ s = ∫ u in Set.Ioi (0 : ℝ), (g u : ℂ) * Complex.exp (-s * u)
+      pos : ∀ ρ ∈ Z, 0 < ρ.re
+      diff : DifferentiableOn ℂ Φ ({s : ℂ | 0 < s.re} \ Z)
+      iso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ Z
+      pole : ∀ ρ ∈ Z, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+        ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, Φ s = c / (s - ρ) + h s
+  [2] def WindowBound -- :43-:43
+    def WindowBound (g : ℝ → ℝ) (θ δ : ℝ) : Prop
+  [3] def ArchiveLastStep -- :51-:51
+    def ArchiveLastStep : Prop
+  [4] theorem lastStepConditions_zero -- :56-:56
+    theorem lastStepConditions_zero : LastStepConditions (fun _ => 0) (fun _ => 0) ∅
+  [5] theorem windowBound_mono -- :66-:66
+    theorem windowBound_mono {g₁ g₂ : ℝ → ℝ} {θ δ : ℝ} (hle : ∀ u, g₁ u ≤ g₂ u) (h : WindowBound g₂ θ δ) : WindowBound g₁ θ δ
+
+### SIDEExplicitFormula/Schema/ZQ/LastStep/PoleShape.lean -- 164 lines, 13 declarations
+  [6] def poleNum -- :31-:31
+    def poleNum (E : ℂ → ℂ) (k : ℂ) (s : ℂ) : ℂ
+  [7] def polePhi -- :35-:35
+    def polePhi (E : ℂ → ℂ) (k : ℂ) (s : ℂ) : ℂ
+  [8] theorem entire_not_eventually_zero -- :39-:40
+    theorem entire_not_eventually_zero {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (z : ℂ) :
+        ¬ ∀ᶠ w in 𝓝 z, E w = 0
+  [9] theorem entire_zeros_isolated -- :47-:48
+    theorem entire_zeros_isolated {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (z : ℂ) :
+        ∀ᶠ w in 𝓝[≠] z, E w ≠ 0
+  [10] theorem nonzero_isOpen -- :51-:51
+    theorem nonzero_isOpen {E : ℂ → ℂ} (hE : Differentiable ℂ E) : IsOpen {s : ℂ | E s ≠ 0}
+  [11] theorem poleNum_differentiableOn -- :54-:55
+    theorem poleNum_differentiableOn {E : ℂ → ℂ} (hE : Differentiable ℂ E) (k : ℂ) :
+        DifferentiableOn ℂ (poleNum E k) {s : ℂ | E s ≠ 0}
+  [12] theorem poleNum_one -- :63-:63
+    theorem poleNum_one {E : ℂ → ℂ} (k : ℂ) : poleNum E k 1 = 0
+  [13] theorem dslope_differentiableOn -- :67-:68
+    theorem dslope_differentiableOn {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) :
+        DifferentiableOn ℂ (dslope (poleNum E k) 1) {s : ℂ | E s ≠ 0}
+  [14] theorem polePhi_eq -- :72-:73
+    theorem polePhi_eq {E : ℂ → ℂ} (k : ℂ) {s : ℂ} (hs : s ≠ 1) :
+        polePhi E k s = -(deriv E s / E s - s * (deriv E 1 / E 1) + k * (1 - s)) / (s * (s - 1))
+  [15] theorem polePhi_analyticAt -- :80-:81
+    theorem polePhi_analyticAt {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) {ρ : ℂ} (h0 : ρ ≠ 0)
+        (hρ : E ρ ≠ 0) : AnalyticAt ℂ (polePhi E k) ρ
+  [16] theorem pole_algebra -- :91-:95
+    theorem pole_algebra (n : ℕ) (hn : n ≠ 0) (ρ s G G' L k : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) (hs0 : s ≠ 0) (hs1 : s ≠ 1)
+        (hsρ : s ≠ ρ) (hG : G ≠ 0) :
+        -(((n : ℂ) * (s - ρ) ^ (n - 1) * 1 * G + (s - ρ) ^ n * G') / ((s - ρ) ^ n * G) - s * L + k * (1 - s)) / (s * (s - 1))
+          = (n : ℂ) * (-1 / (ρ * (ρ - 1))) / (s - ρ)
+            + ((n : ℂ) * (s + ρ - 1) / (ρ * (ρ - 1) * (s * (s - 1))) - (G' / G - s * L + k * (1 - s)) / (s * (s - 1)))
+  [17] theorem polePhi_pole -- :106-:108
+    theorem polePhi_pole {E : ℂ → ℂ} (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) {ρ : ℂ} (h0 : ρ ≠ 0) (hρ : E ρ = 0) :
+        ∃ m : ℕ, m ≠ 0 ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧
+          ∀ᶠ s in 𝓝[≠] ρ, polePhi E k s = (m : ℂ) * (-1 / (ρ * (ρ - 1))) / (s - ρ) + h s
+  [18] theorem entire_pole_shape -- :145-:152
+    theorem entire_pole_shape (E : ℂ → ℂ) (hE : Differentiable ℂ E) (h1 : E 1 ≠ 0) (k : ℂ) :
+        ∃ Φ : ℂ → ℂ,
+          (∀ s, s ≠ 1 → Φ s =
+            -(deriv E s / E s - s * (deriv E 1 / E 1) + k * (1 - s)) / (s * (s - 1))) ∧
+          (∀ ρ, ρ ≠ 0 → E ρ ≠ 0 → AnalyticAt ℂ Φ ρ) ∧
+          (∀ ρ, ρ ≠ 0 → ∃ m : ℕ, (m = 0 ↔ E ρ ≠ 0) ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧
+            ∀ᶠ s in 𝓝[≠] ρ, Φ s = (m : ℂ) * (-1 / (ρ * (ρ - 1))) / (s - ρ) + h s) ∧
+          (∀ z, ∀ᶠ w in 𝓝[≠] z, E w ≠ 0)
+
+### SIDEExplicitFormula/Schema/ZQ/LastStep/PoleSide.lean -- 151 lines, 16 declarations
+  [19] def zqPosZeros -- :36-:36
+    def zqPosZeros : Set ℂ
+  [20] def negAE -- :39-:39
+    def negAE (s : ℂ) : ℂ
+  [21] theorem negAE_differentiable -- :41-:41
+    theorem negAE_differentiable : Differentiable ℂ negAE
+  [22] theorem negAE_one_ne -- :43-:43
+    theorem negAE_one_ne : negAE 1 ≠ 0
+  [23] theorem negAE_eq -- :48-:48
+    theorem negAE_eq {s : ℂ} (hs : s ≠ 1) : negAE s = (s - 1) * zqFn s
+  [24] theorem negAE_eq_zero_iff -- :53-:53
+    theorem negAE_eq_zero_iff {s : ℂ} : negAE s = 0 ↔ aE s = 0
+  [25] def PhiQ -- :56-:56
+    def PhiQ : ℂ → ℂ
+  [26] theorem PhiQ_eq -- :59-:60
+    theorem PhiQ_eq {s : ℂ} (hs : s ≠ 1) :
+        PhiQ s = -(deriv negAE s / negAE s - s * (deriv negAE 1 / negAE 1) + 1 * (1 - s)) / (s * (s - 1))
+  [27] theorem mem_zqPosZeros_iff -- :64-:64
+    theorem mem_zqPosZeros_iff {ρ : ℂ} : ρ ∈ zqPosZeros ↔ 0 < ρ.re ∧ ρ ≠ 1 ∧ zqFn ρ = 0
+  [28] theorem zqPosZeros_pos -- :78-:78
+    theorem zqPosZeros_pos : ∀ ρ ∈ zqPosZeros, 0 < ρ.re
+  [29] theorem PhiQ_diff -- :81-:81
+    theorem PhiQ_diff : DifferentiableOn ℂ PhiQ ({s : ℂ | 0 < s.re} \ zqPosZeros)
+  [30] theorem zqPosZeros_iso -- :91-:91
+    theorem zqPosZeros_iso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ zqPosZeros
+  [31] theorem zqPosZeros_real_lt_one -- :97-:97
+    theorem zqPosZeros_real_lt_one : ∀ x : ℝ, (x : ℂ) ∈ zqPosZeros → 0 < x ∧ x < 1
+  [32] theorem PhiQ_pole -- :109-:110
+    theorem PhiQ_pole : ∀ ρ ∈ zqPosZeros, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+        ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, PhiQ s = c / (s - ρ) + h s
+  [33] theorem zq_poleSide -- :134-:139
+    theorem zq_poleSide :
+        (∀ ρ ∈ zqPosZeros, 0 < ρ.re) ∧
+        DifferentiableOn ℂ PhiQ ({s : ℂ | 0 < s.re} \ zqPosZeros) ∧
+        (∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ zqPosZeros) ∧
+        (∀ ρ ∈ zqPosZeros, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+          ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, PhiQ s = c / (s - ρ) + h s)
+  [34] theorem zqPosZeros_right_of_line -- :143-:143
+    theorem zqPosZeros_right_of_line : ∃ ρ ∈ zqPosZeros, 1 / 2 < ρ.re
+
+### SIDEExplicitFormula/Schema/ZQ/LastStep/Ramp.lean -- 186 lines, 16 declarations
+  [35] theorem negAE_real -- :32-:32
+    theorem negAE_real (x : ℝ) : (negAE (x : ℂ)).im = 0
+  [36] theorem negAE_one -- :42-:42
+    theorem negAE_one : negAE 1 = (lam : ℂ)
+  [37] theorem kappa_real -- :47-:47
+    theorem kappa_real : (deriv negAE 1 / negAE 1).im = 0
+  [38] def kappaQ -- :63-:63
+    def kappaQ : ℝ
+  [39] theorem kappaQ_eq -- :65-:65
+    theorem kappaQ_eq : ((kappaQ : ℝ) : ℂ) = deriv negAE 1 / negAE 1
+  [40] def rampQ -- :69-:69
+    def rampQ (y : ℝ) : ℝ
+  [41] def GRampQ -- :72-:72
+    def GRampQ (y : ℝ) : ℝ
+  [42] def gRampQ -- :75-:75
+    def gRampQ (u : ℝ) : ℝ
+  [43] theorem rampQ_lt_two -- :78-:78
+    theorem rampQ_lt_two {y : ℝ} (hy : y < 2) : rampQ y = 0
+  [44] theorem rampQ_eq_partial -- :89-:90
+    theorem rampQ_eq_partial {y : ℝ} {N : ℕ} (hN : ⌊y⌋₊ + 1 ≤ N) :
+        ∑ n ∈ Finset.range N, cQ n * max (y / n - 1) 0 = rampQ y
+  [45] theorem rampQ_measurable -- :106-:106
+    theorem rampQ_measurable : Measurable rampQ
+  [46] theorem GRampQ_measurable -- :114-:114
+    theorem GRampQ_measurable : Measurable GRampQ
+  [47] theorem gRampQ_measurable -- :118-:118
+    theorem gRampQ_measurable : Measurable gRampQ
+  [48] theorem ramp_term_le -- :122-:123
+    theorem ramp_term_le {y : ℝ} (hy : 1 ≤ y) {n : ℕ} (hn : n ∈ Finset.range (⌊y⌋₊ + 1)) :
+        |cQ n * max (y / n - 1) 0| ≤ uQ n * y ^ 2
+  [49] theorem rampQ_abs_le -- :149-:149
+    theorem rampQ_abs_le {y : ℝ} (hy : 1 ≤ y) : |rampQ y| ≤ (∑' n, uQ n) * y ^ 2
+  [50] theorem gRampQ_growth -- :160-:160
+    theorem gRampQ_growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |gRampQ u| ≤ C * Real.exp (2 * u)
+
+### ### **THE STATEMENTS BANK: FILES 4 ; DECLARATIONS 50 ; CITABLE ITEMS 7, NAMES 12, NOT FOUND 0 ; ROUTE READINGS 1 OF 1 ; THE JOINING STATEMENT`S CALLS 4 ; AT 0f648568 ; THE TAG v0.68.**
