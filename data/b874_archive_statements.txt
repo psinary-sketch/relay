@@ -1,0 +1,84 @@
+b874 -- THE ARCHIVE`S STATEMENTS AT THE MIRROR THE PAPER PINS, (R484)(3)(i), by tools/b874_archive_statements.py, read 2027-01-02T00:19:58Z
+
+### THE MIRROR: the public mirror the paper pins (The Alpöge Archive Beside Weil`s Criterion v1.24 :399), a repository on GitHub named Riemann,
+### found by the platform`s public commit search for the hash 3c2640f (the one hit whose repository and date read as a mirror of the release of
+### 20 November 2026) and cloned without a sign-in and without blobs into a scratch folder outside every repository of the programme; its owner
+### and the folder printed nowhere. Each file read as a blob at a named commit; nothing of the mirror run; no proof printed.
+### THE PIN: 3c2640f015af442db8e3c971161f893e4266f580, 2026-11-20T16:48:25+01:00 Restore README with source and snapshot details ; files in its tree 175191
+### THE MIRROR`S HEAD ON THE DAY OF THE ACT (the clone`s fetch of 2027-01-02): 3c2640f015af442db8e3c971161f893e4266f580, committed 2026-11-20T16:48:25+01:00 ; THE SAME COMMIT AS THE PIN
+
+## structure PoleData (the four): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean :15 ; the file`s sha256 at the pin d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7 ; 67 lines
+structure PoleData (g : ℝ → ℝ) (Φ : ℂ → ℂ) (Z : Set ℂ) : Prop where
+  meas : Measurable g
+  growth : ∃ C : ℝ, ∀ u : ℝ, 0 ≤ u → |g u| ≤ C * Real.exp (2 * u)
+  laplace : ∀ s : ℂ, 2 < s.re → Φ s = ∫ u in Ioi (0 : ℝ), (g u : ℂ) * cexp (-s * u)
+  pos : ∀ ρ ∈ Z, 0 < ρ.re
+  diff : DifferentiableOn ℂ Φ ({s : ℂ | 0 < s.re} \ Z)
+  iso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ Z
+  pole : ∀ ρ ∈ Z, ∃ c : ℂ, c ≠ 0 ∧ (ρ.im = 0 → 0 < c.re ∧ c.im = 0) ∧
+    ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, Φ s = c / (s - ρ) + h s
+   -- THE SAME AT THE HEAD (its line :15, the file`s sha256 d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7)
+
+## def WindowHypU (the four): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean :25 ; the file`s sha256 at the pin d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7 ; 67 lines
+def WindowHypU (g : ℝ → ℝ) (θ δ : ℝ) : Prop :=
+  ∀ η : ℝ, 0 < η → ∀ U₀ : ℝ, ∃ U : ℝ, U₀ ≤ U ∧ ∃ R : ℝ → ℝ,
+    IntegrableOn (fun u => R u * Real.exp (-θ * u)) (Icc U ((1 + δ) * U)) ∧
+    (∀ u ∈ Icc U ((1 + δ) * U), 0 ≤ R u ∧ g u ≤ R u) ∧
+    ∫ u in Icc U ((1 + δ) * U), R u * Real.exp (-θ * u) ≤ Real.exp (η * U)
+   -- THE SAME AT THE HEAD (its line :25, the file`s sha256 d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7)
+
+## theorem landau_window (the four): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean :83 ; the file`s sha256 at the pin 57f49606e6ffd8cab45672d8d4b9c7ded6c0b6b0d140821cc51b5baeb4f67ab5 ; 171 lines
+theorem landau_window {g : ℝ → ℝ} {Φ : ℂ → ℂ} {Z : Set ℂ} (hP : PoleData g Φ Z) {θ δ : ℝ}
+    (hθ : 0 < θ) (hθ1 : θ < 1) (hδ : 0 < δ) (hW : WindowHypU g θ δ) : ∀ ρ ∈ Z, ρ.re ≤ θ
+   -- THE SAME AT THE HEAD (its line :83, the file`s sha256 57f49606e6ffd8cab45672d8d4b9c7ded6c0b6b0d140821cc51b5baeb4f67ab5)
+
+## theorem poleData_abstract (the four): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean :22 ; the file`s sha256 at the pin 78fb8ae795a01ad687440b035c377a9fde71088c726d1ac862ba0fd8bb1fc3c0 ; 405 lines
+theorem poleData_abstract (g : ℂ → ℂ) (hg : Differentiable ℂ g) (h1 : g 1 ≠ 0) (k : ℂ) :
+    ∃ Φ : ℂ → ℂ,
+      (∀ s, s ≠ 1 → Φ s =
+        -(deriv g s / g s - s * (deriv g 1 / g 1) + k * (1 - s)) / (s * (s - 1))) ∧
+      (∀ ρ, ρ ≠ 0 → g ρ ≠ 0 → AnalyticAt ℂ Φ ρ) ∧
+      (∀ ρ, ρ ≠ 0 → ∃ m : ℕ, (m = 0 ↔ g ρ ≠ 0) ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧
+        ∀ᶠ s in 𝓝[≠] ρ, Φ s = (m : ℂ) * (-1 / (ρ * (ρ - 1))) / (s - ρ) + h s) ∧
+      (∀ z, ∀ᶠ w in 𝓝[≠] z, g w ≠ 0)
+   -- THE SAME AT THE HEAD (its line :22, the file`s sha256 78fb8ae795a01ad687440b035c377a9fde71088c726d1ac862ba0fd8bb1fc3c0)
+
+## theorem poleData (beside: the theorem for a family): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean :248 ; the file`s sha256 at the pin 78fb8ae795a01ad687440b035c377a9fde71088c726d1ac862ba0fd8bb1fc3c0 ; 405 lines
+theorem poleData (F : CharFamily) : ∃ Φ : ℂ → ℂ, PoleData (gm F) Φ (zeroSet F)
+   -- THE SAME AT THE HEAD (its line :248, the file`s sha256 78fb8ae795a01ad687440b035c377a9fde71088c726d1ac862ba0fd8bb1fc3c0)
+
+## def ramp (beside: the smoothed sum): src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean :10 ; the file`s sha256 at the pin ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336 ; 50 lines
+def ramp (f : ℕ → ℂ) (y : ℝ) : ℂ :=
+  ∑ n ∈ Finset.range (⌊y⌋₊ + 1), (Λ n : ℂ) * f n * ((max (y / n - 1) 0 : ℝ) : ℂ)
+   -- THE SAME AT THE HEAD (its line :10, the file`s sha256 ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336)
+
+## def Gchi (beside: the smoothed sum, its branch at the trivial character): src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean :15 ; the file`s sha256 at the pin ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336 ; 50 lines
+def Gchi {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (y : ℝ) : ℂ :=
+  if χ = 1 then
+    ramp (fun n => χ n) y - ((y * Real.log y : ℝ) : ℂ) + (((1 + Real.eulerMascheroniConstant) * y : ℝ) : ℂ)
+  else
+    ramp (fun n => χ n) y + (y : ℂ) * (deriv (DirichletCharacter.LFunction χ) 1 / DirichletCharacter.LFunction χ 1)
+   -- THE SAME AT THE HEAD (its line :15, the file`s sha256 ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336)
+
+## def G (beside: the smoothed sum for the trivial character): src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean :21 ; the file`s sha256 at the pin ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336 ; 50 lines
+def G (y : ℝ) : ℝ :=
+  (ramp (fun _ => 1) y).re - y * Real.log y + (1 + Real.eulerMascheroniConstant) * y
+   -- THE SAME AT THE HEAD (its line :21, the file`s sha256 ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336)
+
+## def Gm (beside: the smoothed sum of a family): src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean :36 ; the file`s sha256 at the pin ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336 ; 50 lines
+def Gm (F : CharFamily) (y : ℝ) : ℝ := ∑ i, F.a i * (Gchi (F.χ i) y).re
+   -- THE SAME AT THE HEAD (its line :36, the file`s sha256 ca0ca8acb80ff4ffc36896204650f9ca16167193a22c36a140402b27cfc8c336)
+
+## def gm (beside: the g of poleData): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean :9 ; the file`s sha256 at the pin d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7 ; 67 lines
+def gm (F : CharFamily) (u : ℝ) : ℝ := Gm F (Real.exp u)
+   -- THE SAME AT THE HEAD (its line :9, the file`s sha256 d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7)
+
+## def zeroSet (beside: the Z of poleData): src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean :11 ; the file`s sha256 at the pin d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7 ; 67 lines
+def zeroSet (F : CharFamily) : Set ℂ :=
+  {ρ | 0 < ρ.re ∧ ∃ i, DirichletCharacter.LFunction (F.χ i) ρ = 0 ∨
+    DirichletCharacter.LFunction (F.χ i) ((starRingEnd ℂ) ρ) = 0}
+   -- THE SAME AT THE HEAD (its line :11, the file`s sha256 d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7)
+
+## THE LICENCE: NOT FOUND -- the pattern (?i)(^|/)(licen[cs]e|copying)[^/]*$ over the 175191 paths of the pin`s tree, root and every folder, matched none; the pin`s root holds README.md, lake-manifest.json, lakefile.toml, lean-toolchain, src
+
+### ### **THE NAMES 11 ; FOUND AT THE PIN 11 ; THE SAME AT THE HEAD 11 ; THE HEAD THE PIN ; THE LICENCE NOT FOUND ; NO PROOF PRINTED, NO FILE OF THE MIRROR IN A REPOSITORY.**
