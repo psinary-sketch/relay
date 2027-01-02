@@ -1,0 +1,154 @@
+b874 -- THE COMPARISON OF THE TWO PRINTS, (R484)(5)(e): THE AXIOMS FILE OF RUN 53242494022 (FROM SOURCE AT THE COMMIT TO BE TAGGED) BESIDE THAT OF RUN 53186145517 (b873`S RUN FROM SOURCE AT e3c0ed39), NAME BY NAME (2027-01-02T06:22:04Z)
+
+### by tools/b874_print_comparison.py, sha256 d0aa552ec4378b4b, committed at relay d5ca42c8 before its run; both artifacts read as text from the data volume`s
+### run folders of b873 and b874, nothing of them run; an entry Lean wraps read whole (data/b809_misses.txt (1)); "restored run" below names
+### b873`s run, the reference (the carried label)
+
+## THE TWO FILES
+  restored run 53186145517: built e3c0ed39 at leanprover/lean4:v4.34.0-rc1 ; lines 3295 ; sha256 61f3b6b2aeee8483 ; entries 3005, of them wrapped 145, with no axiom 94 ; error lines 0 ; names printed twice 0
+  run from source 53242494022: built 0f648568 at leanprover/lean4:v4.34.0-rc1 ; lines 3359 ; sha256 b258180e6f8d7380 ; entries 3055, of them wrapped 152, with no axiom 94 ; error lines 0 ; names printed twice 0
+  the run from source`s memory log: COMPLETED UNDER THE HOLD 2027-01-02T06:15:57Z restarts 0 of cap 6 | LOW 4149
+  the files EQUAL BYTE FOR BYTE (carriage returns aside): False
+  (N3)`s figure: 3005 names ; the restored file`s entries read: 3005 ; the two EQUAL
+
+## THE COUNT
+  names in both 3005 ; only in the restored run 0 ; only in the run from source 50 ; in both with a different list 0 ; error lines 0 and 0
+
+## EACH NAME THAT DIFFERS (50)
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.LastStepConditions
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.LastStepConditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.WindowBound
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.WindowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.ArchiveLastStep
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.ArchiveLastStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.lastStepConditions_zero
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.lastStepConditions_zero' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.windowBound_mono
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.windowBound_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.entire_not_eventually_zero
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.entire_not_eventually_zero' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.entire_zeros_isolated
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.entire_zeros_isolated' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.nonzero_isOpen
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.nonzero_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_differentiableOn
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_differentiableOn' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_one
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.dslope_differentiableOn
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.dslope_differentiableOn' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_eq
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_analyticAt
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_analyticAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.pole_algebra
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.pole_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_pole
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.entire_pole_shape
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.entire_pole_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_differentiable
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one_ne
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq_zero_iff
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_eq
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.mem_zqPosZeros_iff
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.mem_zqPosZeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_pos
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_diff
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_iso
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_real_lt_one
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_real_lt_one' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_pole
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zq_poleSide
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zq_poleSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_right_of_line
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_right_of_line' depends on axioms: [propext,
+    from source:  Classical.choice,
+    from source:  Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_real
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.kappa_real
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.kappa_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ_eq
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_lt_two
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_eq_partial
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_eq_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_measurable
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ_measurable
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_measurable
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.ramp_term_le
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.ramp_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_abs_le
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ONLY IN THE RUN FROM SOURCE: SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_growth
+    from source: 'SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## THE ERROR LINES
+  none in either file
+
+## AGAINST (R484)(5)(e) (the act`s new names read from the print list: 50)
+  AS WANTED the names in both the 3,005 of b873`s run, each with the same list -- in both 3005, differing lists 0
+  AS WANTED the names in this run alone the act`s new names (50, the print list at the branch and not at main) -- 50: SIDEExplicitFormula.Schema.ZQ.LastStep.LastStepConditions, SIDEExplicitFormula.Schema.ZQ.LastStep.WindowBound, SIDEExplicitFormula.Schema.ZQ.LastStep.ArchiveLastStep, SIDEExplicitFormula.Schema.ZQ.LastStep.lastStepConditions_zero, SIDEExplicitFormula.Schema.ZQ.LastStep.windowBound_mono, SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum, SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi, SIDEExplicitFormula.Schema.ZQ.LastStep.entire_not_eventually_zero, SIDEExplicitFormula.Schema.ZQ.LastStep.entire_zeros_isolated, SIDEExplicitFormula.Schema.ZQ.LastStep.nonzero_isOpen, SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_differentiableOn, SIDEExplicitFormula.Schema.ZQ.LastStep.poleNum_one, SIDEExplicitFormula.Schema.ZQ.LastStep.dslope_differentiableOn, SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_eq, SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_analyticAt, SIDEExplicitFormula.Schema.ZQ.LastStep.pole_algebra, SIDEExplicitFormula.Schema.ZQ.LastStep.polePhi_pole, SIDEExplicitFormula.Schema.ZQ.LastStep.entire_pole_shape, SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_differentiable, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one_ne, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_eq_zero_iff, SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ, SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_eq, SIDEExplicitFormula.Schema.ZQ.LastStep.mem_zqPosZeros_iff, SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_pos, SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_diff, SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_iso, SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_real_lt_one, SIDEExplicitFormula.Schema.ZQ.LastStep.PhiQ_pole, SIDEExplicitFormula.Schema.ZQ.LastStep.zq_poleSide, SIDEExplicitFormula.Schema.ZQ.LastStep.zqPosZeros_right_of_line, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_real, SIDEExplicitFormula.Schema.ZQ.LastStep.negAE_one, SIDEExplicitFormula.Schema.ZQ.LastStep.kappa_real, SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ, SIDEExplicitFormula.Schema.ZQ.LastStep.kappaQ_eq, SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ, SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ, SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ, SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_lt_two, SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_eq_partial, SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_measurable, SIDEExplicitFormula.Schema.ZQ.LastStep.GRampQ_measurable, SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_measurable, SIDEExplicitFormula.Schema.ZQ.LastStep.ramp_term_le, SIDEExplicitFormula.Schema.ZQ.LastStep.rampQ_abs_le, SIDEExplicitFormula.Schema.ZQ.LastStep.gRampQ_growth
+  AS WANTED each new name printed with the three standard axioms or fewer -- LastStepConditions [propext, Classical.choice, Quot.sound] ; WindowBound [propext, Classical.choice, Quot.sound] ; ArchiveLastStep [propext, Classical.choice, Quot.sound] ; lastStepConditions_zero [propext, Classical.choice, Quot.sound] ; windowBound_mono [propext, Classical.choice, Quot.sound] ; poleNum [propext, Classical.choice, Quot.sound] ; polePhi [propext, Classical.choice, Quot.sound] ; entire_not_eventually_zero [propext, Classical.choice, Quot.sound] ; entire_zeros_isolated [propext, Classical.choice, Quot.sound] ; nonzero_isOpen [propext, Classical.choice, Quot.sound] ; poleNum_differentiableOn [propext, Classical.choice, Quot.sound] ; poleNum_one [propext, Classical.choice, Quot.sound] ; dslope_differentiableOn [propext, Classical.choice, Quot.sound] ; polePhi_eq [propext, Classical.choice, Quot.sound] ; polePhi_analyticAt [propext, Classical.choice, Quot.sound] ; pole_algebra [propext, Classical.choice, Quot.sound] ; polePhi_pole [propext, Classical.choice, Quot.sound] ; entire_pole_shape [propext, Classical.choice, Quot.sound] ; zqPosZeros [propext, Classical.choice, Quot.sound] ; negAE [propext, Classical.choice, Quot.sound] ; negAE_differentiable [propext, Classical.choice, Quot.sound] ; negAE_one_ne [propext, Classical.choice, Quot.sound] ; negAE_eq [propext, Classical.choice, Quot.sound] ; negAE_eq_zero_iff [propext, Classical.choice, Quot.sound] ; PhiQ [propext, Classical.choice, Quot.sound] ; PhiQ_eq [propext, Classical.choice, Quot.sound] ; mem_zqPosZeros_iff [propext, Classical.choice, Quot.sound] ; zqPosZeros_pos [propext, Classical.choice, Quot.sound] ; PhiQ_diff [propext, Classical.choice, Quot.sound] ; zqPosZeros_iso [propext, Classical.choice, Quot.sound] ; zqPosZeros_real_lt_one [propext, Classical.choice, Quot.sound] ; PhiQ_pole [propext, Classical.choice, Quot.sound] ; zq_poleSide [propext, Classical.choice, Quot.sound] ; zqPosZeros_right_of_line [propext, Classical.choice, Quot.sound] ; negAE_real [propext, Classical.choice, Quot.sound] ; negAE_one [propext, Classical.choice, Quot.sound] ; kappa_real [propext, Classical.choice, Quot.sound] ; kappaQ [propext, Classical.choice, Quot.sound] ; kappaQ_eq [propext, Classical.choice, Quot.sound] ; rampQ [propext, Classical.choice, Quot.sound] ; GRampQ [propext, Classical.choice, Quot.sound] ; gRampQ [propext, Classical.choice, Quot.sound] ; rampQ_lt_two [propext, Classical.choice, Quot.sound] ; rampQ_eq_partial [propext, Classical.choice, Quot.sound] ; rampQ_measurable [propext, Classical.choice, Quot.sound] ; GRampQ_measurable [propext, Classical.choice, Quot.sound] ; gRampQ_measurable [propext, Classical.choice, Quot.sound] ; ramp_term_le [propext, Classical.choice, Quot.sound] ; rampQ_abs_le [propext, Classical.choice, Quot.sound] ; gRampQ_growth [propext, Classical.choice, Quot.sound]
+  AS WANTED no name in b873`s run alone -- 0
+  AS WANTED no error line in this run`s file -- 0
+
+## THE CONTROLS
+  AS WANTED two equal files read AGREE -- (2, True)
+  AS WANTED a name absent from one file caught -- ['A.y']
+  AS WANTED a name whose list differs caught -- ['A.x']
+  AS WANTED a wrapped entry read whole, equal to its one-line form -- (1, ('propext', 'Classical.choice', 'Quot.sound'))
+  AS WANTED a wrapped entry differing only in a continuation line caught (a head-line reader reads both as [propext,) -- ['A.x']
+  AS WANTED an error line counted, the files not read AGREE -- ["error: unknown constant 'A.z'"]
+  AS WANTED a name printed twice caught -- ['A.x']
+  AS WANTED PLANTED: the restored file beside itself AGREE, every entry read -- (3005, 145)
+  AS WANTED PLANTED: the restored file with one name removed and one wrapped entry`s last axiom removed: both caught, nothing else -- (['SIDEExplicitFormula.Schema.liCoeffCfg'], ['SIDEExplicitFormula.Schema.norm_lt_norm_sub_one_of_re_lt_half'], [])
+
+### ### **THE TWO PRINTS: names 3005 (b873`s run) and 3055 (this run), in both 3005, differing 50 ; (5)(e) AS WANTED: 3,005 THE SAME AND THE 50 NEW ; CONTROLS 9 OF 9 AS WANTED.**
