@@ -1,0 +1,52 @@
+b874 -- THE CONTROLS OF tools/b874_controls.py, appended by its control --bank
+
+## THE CONTROLS OF tools/b874_controls.py (2027-01-02T01:28:29Z)
+  AS WANTED clean: group (a) at the act`s branch, restore on, save off -- None
+  AS WANTED clean: group (b) after (a) read -- None
+  AS WANTED clean: group (c) first sent past hour 5: the target goes on to the close`s hour -- None
+  AS WANTED clean: group (d) before hour 5 -- None
+  AS WANTED clean: group (f) before hour 5 -- None
+  AS WANTED clean: the run of (5)(c) at the act`s branch, restore off, save off -- None
+  AS WANTED clean: the opening run from source at main, restore off, save on -- None
+  AS WANTED clean: group (a) after the opening run read -- None
+  AS WANTED refused: an item not ordered -- an item (R484) does not order: 'row99' (group_a | group_b | group_c | group_d | group_e | group_f | opening_source | run)
+  AS WANTED refused: an item of b873 not ordered here -- an item (R484) does not order: 'trial_source' (group_a | group_b | group_c | group_d | group_e | group_f | opening_source | run)
+  AS WANTED refused: a group with the restore off -- the restore 'off' for the item group_a, whose restore is on ((R484)(4)(ii))
+  AS WANTED refused: a group with the save on -- the save 'on' for the item group_a, whose save is off ((R484)(4)(e), (5))
+  AS WANTED refused: the save missing -- the input save None: on or off is sent with every dispatch of b874 ((R484)(4))
+  AS WANTED refused: the save neither on nor off -- the input save 'yes': on or off is sent with every dispatch of b874 ((R484)(4))
+  AS WANTED refused: a group at main -- the branch 'main' for the item group_a, which is sent at push-b874-line ((R484)(4)(e), (5))
+  AS WANTED refused: the run of (5)(c) at main -- the branch 'main' for the item run, which is sent at push-b874-line ((R484)(4)(e), (5))
+  AS WANTED refused: the run of (5)(c) with the save on -- the save 'on' for the item run, whose save is off ((R484)(4)(e), (5))
+  AS WANTED refused: the run of (5)(c) with the restore on -- the restore 'on' for the item run, whose restore is off ((R484)(4)(ii))
+  AS WANTED refused: the opening run at the act`s branch -- the branch 'push-b874-line' for the item opening_source, which is sent at main ((R484)(4)(e), (5))
+  AS WANTED refused: the opening run with the save off -- the save 'off' for the item opening_source, whose save is on ((R484)(4)(e), (5))
+  AS WANTED refused: a second opening run -- the item opening_source sent 1 time(s) already, its cap ((R484)(4)(ii))
+  AS WANTED refused: a second run of (5)(c) -- the item run sent 1 time(s) already, its cap ((R484)(4)(ii))
+  AS WANTED refused: the run of (5)(c) after the opening run with no group -- the run of (5)(c) with no group dispatched after the opening run ((R484)(3)(e), (5))
+  AS WANTED refused: group (d) first sent past hour 5 -- the first dispatch of group_d at 2027-01-02T05:00:00Z, past the hour 2027-01-02T04:09:28Z by which that part is begun ((R484)(3)(c))
+  AS WANTED refused: group (e) first sent past hour 5 -- the first dispatch of group_e at 2027-01-02T05:00:00Z, past the hour 2027-01-02T04:09:28Z by which that part is begun ((R484)(3)(c))
+  AS WANTED refused: the run of (5)(c) first sent past hour 5 -- the first dispatch of run at 2027-01-02T05:00:00Z, past the hour 2027-01-02T04:09:28Z by which that part is begun ((R484)(3)(c))
+  AS WANTED refused: a seventeenth group dispatch, past [T](9)`s sixteen -- the groups sent 16 time(s) already, their cap of 16 ([T](9))
+  AS WANTED refused: a joined item naming a part twice -- a joined item naming a part twice: 'group_a+group_a'
+  AS WANTED refused: the restore missing in EF -- the input restore None where SIDE-explicit-formula`s workflow carries it
+  AS WANTED refused: free memory under the hold -- free 2000 MB under the hold 2560
+  AS WANTED refused: a volume under the floor -- the volume C:/ under the floor 5000 MB
+  AS WANTED refused: past the cap -- dispatch 19 past the act`s 18 ((R484)(3))
+  AS WANTED refused: a number rowed already -- dispatch 1 rowed already
+  AS WANTED refused: the kernel`s last run unread -- dispatch 1 (run 101) in SIDE-explicit-formula not yet read: one run read before the next is sent in a kernel
+  AS WANTED refused: group (a) first sent past the close`s hour -- the first dispatch of group_a at 2027-01-02T09:15:00Z, past the hour 2027-01-02T09:09:28Z by which that part is begun ((R484)(3)(c))
+  AS WANTED the self-test read AS WANTED where it is, ABSENT where empty, NOT AS WANTED where a line is taken or a name refused -- ['AS WANTED', 'ABSENT', 'NOT AS WANTED', 'NOT AS WANTED']
+  AS WANTED refused: a kernel key not of the act (SK) -- ### NOT A KERNEL OF THIS ACT: 'SK' (EF)
+  AS WANTED the row before the send: read clean where it names the send -- None
+  AS WANTED the row before the send: refused where none stands, where the commit, the branch, the targets, the item, the restore or the save differ, and where two stand -- ['no row before the send for dispatch 1 committed at', "the row before the send for dispatch 1 names sha '", 'the row before the send for dispatch 1 names at_re', 'no row before the send for dispatch 1 committed at', 'the row before the send for dispatch 1 names targe', 'the row before the send for dispatch 1 names item ', 'the row before the send for dispatch 1 names resto', 'the row before the send for dispatch 1 names save ']
+  AS WANTED the commit the remote tip of the branch: read clean, and refused at another branch`s tip -- the commit aaaaaaaa is not the remote tip of main (push it by tools/push_gated.sh --branch first)
+  AS WANTED the act`s names: those printed and not at the base -- ['A.x', 'C.z']
+  AS WANTED a target that is no module of the tree refused -- ['SIDEExplicitFormula.Nope: no file SIDEExplicitFormula/Nope.lean in the tree']
+  AS WANTED each item`s clause line read in its committed bank -- [('group_a', 17), ('group_b', 17), ('group_c', 17), ('group_d', 17), ('group_e', 17), ('group_f', 17), ('opening_source', 15), ('run', 19)]
+  AS WANTED a startup failure read NOT STARTED, and a run that succeeded or is queued not read so -- NOT STARTED
+  AS WANTED a cancelled run with no artifact read CANCELLED, NO ARTIFACT, a failed one not -- CANCELLED, NO ARTIFACT
+  AS WANTED a run queued 45 minutes with no job read HELD, one queued 10 minutes or holding a job not -- HELD IN GITHUB`S QUEUE, NO JOB
+  AS WANTED a held read lets the run be read again, a plain read does not -- None
+  AS WANTED a targets file standing is not written over: the next takes _2, then _3 -- ['b874_targets_ef_ffffffff.json', 'b874_targets_ef_ffffffff_2.json', 'b874_targets_ef_ffffffff_3.json']
+### ### **THE CONTROLS: CASES 48 ; AS WANTED 48.**
