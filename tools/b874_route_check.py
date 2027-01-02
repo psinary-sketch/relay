@@ -59,7 +59,9 @@ BOX = 'SIDEExplicitFormula/Schema/ZQ/OffZero/Box.lean'
 OUT = os.path.join(D, 'b874_route_check.txt')
 BOUND_THEOREM = 'lastStep_bound_fails'   # ### [T](6)(ii), excepted from (R1) where it is built (group (f))
 CONTROL_NEW = ('zqPosZeros', 'negAE', 'PhiQ', 'kappaQ', 'rampQ', 'GRampQ', 'gRampQ')
-OUTSIDE = ('riemannZeta', 'LFunction', 'DirichletCharacter.LFunction', 'ArchiveLastStep')
+OUTSIDE = ('riemannZeta', 'LFunction', 'DirichletCharacter.LFunction', 'ArchiveLastStep', 'zetaFn', 'psiLam', 'famC', 'famR', 'c23', 'paperFT')
+CONTROL_FILES = ('SIDEExplicitFormula/Schema/ZQ/', 'SIDEExplicitFormula/Schema/EpsteinZQ.lean')   # ### the control's own files: its objects
+LOCAL_INTRO = re.compile(r'(?:\bhave|\bset|\blet|\bobtain|\brintro|\bintro|\bfun|\bwith)\s*([^:=]*)')
 FORBIDDEN = ('cQ_not_nonneg', 'cQ_six', 'cQ_forty_eight')
 ALLOWED_ZEROS = ('zq_ne_zero_of_real_one_lt', 'zq_ne_zero_of_three_halves_le', 'zq_zero_right_of_line', 'mem_C', 'aE_zero_finite')
 ARCHIVE = ('PoleData', 'WindowHypU', 'landau_window', 'poleData_abstract', 'poleData', 'ramp', 'Gchi', 'G', 'Gm', 'gm', 'zeroSet')
@@ -88,7 +90,7 @@ def kernel_decls(sha):
     out = {}
     for l in txt.split('\n'):
         parts = l.split(':', 3)
-        if len(parts) < 4 or '/LastStep/' in parts[1]:
+        if len(parts) < 4 or '/LastStep/' in parts[1] or not any(x in parts[1] for x in CONTROL_FILES):
             continue
         m = DECL.match(parts[3])
         if m:
@@ -150,13 +152,23 @@ def read_new(text):
 
 
 def idents(code):
-    """[(line, identifier)] of the code, pure."""
+    """[(line, identifier)] of the code, a field access (a dotted name opening with a lower-case part) and a name the code introduces
+    locally (after have, set, let, obtain, rintro, intro, fun or with, up to its `:` or `=`) aside, pure."""
+    local = set()
+    for l in code.split('\n'):
+        for m in LOCAL_INTRO.finditer(l):
+            local |= set(ID.findall(m.group(1)))
     out = []
     for i, l in enumerate(code.split('\n'), 1):
         if re.match(r'\s*(namespace|end|open|import)\b', l):
             continue
         for m in ID.finditer(l):
-            out.append((i, m.group(1)))
+            tok = m.group(1)
+            if '.' in tok and tok[0].islower():
+                continue
+            if tok in local:
+                continue
+            out.append((i, tok))
     return out
 
 
@@ -181,8 +193,8 @@ def scan(files, decls, stmt_of, box_nums, t0):
                 if ':' not in body:
                     continue
                 ty = body.split(':', 1)[1]
-                toks = set(x.rsplit('.', 1)[-1] for x in ID.findall(ty)) | set(ID.findall(ty))
-                hit = sorted((toks & (kern | set(CONTROL_NEW))) | (toks & set(OUTSIDE)))
+                toks = set(x.rsplit('.', 1)[-1] for x in ID.findall(ty) if not x[0].islower() or '.' not in x) | set(ID.findall(ty))
+                hit = sorted(((toks & (kern | set(CONTROL_NEW))) | (toks & set(OUTSIDE))) - set(binder_names(groups)))
                 hyps.append('%s :%d %s%s' % (name, line, ' '.join(g.split()), (' -- NAMES ' + ', '.join(hit)) if hit else ''))
                 if hit and name != BOUND_THEOREM:
                     r1.append('%s %s :%d %s' % (f, name, line, ', '.join(hit)))
@@ -207,6 +219,9 @@ def scan(files, decls, stmt_of, box_nums, t0):
                 enc = [r for r in rows if r[1] <= i <= r[3]]
                 if not (enc and short in binder_names(enc[0][2])):
                     r4.append('%s :%d names %s' % (f, i, short))
+            enc = [r for r in rows if r[1] <= i <= r[3]]
+            if enc and short in binder_names(enc[0][2]):
+                continue
             if short in kern and (p, short) not in seen:
                 seen.add((p, short))
                 st, place = stmt_of(short)
