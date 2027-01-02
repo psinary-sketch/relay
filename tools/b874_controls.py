@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 """tools/b874_controls.py -- (R484)(4)(e), (5)(b), (5)(e), [T](3): THE DISPATCHES OF b874 IN SIDE-explicit-formula ALONE, AND THEIR READ.
-Carried from b873's dispatch tool by (R484)(2)(ix) (scratch fcarry871.py, data/b874_carry_controls.txt), then set at b874 step zero to
-this act's six items of (R484)(3)(e), (4) and (5)(c), each with the line of its clause in the committed ferry data/b874_ferry.txt, the
-workflow's fifth input save sent with each, the branch each is sent at, the cap of the worklist (MAX_DISPATCHES 14), the cap of [T](8)
-on the groups (twelve), the hours of (R484)(3)(c) from the opening row 65dbd033 (16:02:45Z), and the act's names read against the
+Carried from b873's dispatch tool by the fold (data/b874_carry_controls.txt), then set at b874 step zero by (R484)(2)(jd) to this act's
+eight items of (R484)(3)(e), (4) and (5)(c), each with the line of its clause in the committed ferry data/b874_ferry.txt, the workflow's
+fifth input save sent with each, the branch each is sent at, the cap of the worklist (MAX_DISPATCHES 18), the cap of [T](9) on the
+groups (sixteen), the hours of (R484)(3)(c) from the opening row 1327b1a1 (2027-01-01T23:09:28Z), and the act's names read against the
 kernel's base (data/b874_kernel_bases.json). Any other pairing of an item with its restore, its save or its branch is refused before
 anything is sent. No kernel beyond SIDE-explicit-formula ((R484)(15)).
 
 THE ITEMS, each with its clause's line in data/b874_ferry.txt (the licence: the earliest relay commit whose bank carries it,
 tools/standing/dispatchrows.py):
-  group_a, group_b       EF (4)(a), (b), at the act's branch, the restore on, the save off; first sent by the close's hour (the target)
-  group_c, group_d       EF (4)(c), (d), likewise; first sent by hour 4
+  group_a, group_b, group_c   EF (4)(a), (b), (c), at the act's branch, the restore on, the save off; first sent by the close's hour (the target)
+  group_d, group_e, group_f   EF (4)(d), (e), (f), likewise; first sent by hour 5
   opening_source         EF (3)(e), at main, the restore off, the save on, once, only where the save under main is not there
-  run                    EF (5)(c), at the act's branch (the commit to be tagged), the restore off, the save off, once, by hour 4
+  run                    EF (5)(c), at the act's branch (the commit to be tagged), the restore off, the save off, once, by hour 5
   a joined item "a+b" names parts of one kernel, each once; the row carries the first part's licence and each part's in licences.
-THE CAP (the worklist's MAX_DISPATCHES 14): the dispatches numbered 1, 2, ... across the act; [T](10): the groups twelve at most.
+THE CAP (the worklist's MAX_DISPATCHES 18): the dispatches numbered 1, 2, ... across the act; [T](9): the groups sixteen at most.
 THE LANE: one run, and no other dispatch to the same runner while it runs; each run read before the next is sent ((4)).
 THE HOUR ((R484)(3)(c)): a part's first dispatch no later than its hour in LAST_BEGUN; a part begun before it goes on.
 THE COMMIT: the remote tip of the branch named by --at, read by one ls-remote; the workflow that runs is that branch's.
@@ -71,22 +71,24 @@ KEYS = {'EF': 'SIDE-explicit-formula'}
 WORKFLOW = 'build-module.yml'
 WF = '.github/workflows/build-module.yml'
 RESTORE_KERNELS = ('EF',)  # ### the input restore stands in SIDE-explicit-formula's workflow alone
-OPENING = '2027-01-01T16:02:45Z'       # ### the opening row, relay 65dbd033 (step 1), set at b874 step zero ((R484)(2)(ja))
-SOURCE_BY = '2027-01-01T20:02:45Z'     # ### (R484)(3)(c): the run from source of (5)(c) begun by hour 4 (or the price table's hour where sooner); moved only by a wait set apart of (3)(a), where an opening run is sent, in a commit of its own (b873 events (11), (18))
-CLOSE_BY = '2027-01-02T01:02:45Z'      # ### (R484)(3)(a), (c): the ceiling's hour, 9 hours from the opening row; moved only by a wait set apart, and by no other figure
-BR = 'push-b874-line'                  # ### (R484)(4): the act's branch, cut from main's head 244b880b, the commit of v0.66, in the form of the branches before it
-LAST_BEGUN = {'group_a': CLOSE_BY, 'group_b': CLOSE_BY,   # ### (3)(c): the target goes on to the hour the close must begin
-              'group_c': SOURCE_BY, 'group_d': SOURCE_BY,   # ### the two that ride, while the hour has not come
+OPENING = '2027-01-01T23:09:28Z'       # ### the opening row, relay 1327b1a1 (step 1), set at b874 step zero ((R484)(2)(jd))
+SOURCE_BY = '2027-01-02T04:09:28Z'     # ### (R484)(3)(c): the run from source of (5)(c) begun by hour 5 (the price table's hour, data/b874_price.txt); no opening run, so no wait set apart
+CLOSE_BY = '2027-01-02T09:09:28Z'      # ### (R484)(3)(a), (c): the ceiling's hour, 10 hours from the opening row; moved only by a wait set apart, and by no other figure
+BR = 'push-b874-line'                  # ### (R484)(4): the act's branch, cut from main's head e3c0ed39, the commit of v0.67, in the form of the branches before it
+LAST_BEGUN = {'group_a': CLOSE_BY, 'group_b': CLOSE_BY, 'group_c': CLOSE_BY,   # ### (3)(c): the target goes on to the hour the close must begin
+              'group_d': SOURCE_BY, 'group_e': SOURCE_BY, 'group_f': SOURCE_BY,   # ### the three that ride, while the hour has not come
               'opening_source': SOURCE_BY, 'run': SOURCE_BY}
 FERRY = 'data/b874_ferry.txt'
-ITEMS = {'group_a': ('EF', FERRY, '(a) THE COUNT OVER CARRIER AND MULTIPLICITY, AND THE ROW one_le_mult: [T](1), in a new file'),
-         'group_b': ('EF', FERRY, '(b) THE ROW (K1) WHERE THE EXPLICIT FORMULA IS GIVEN AT EVERY TEST: [T](2), likewise'),
-         'group_c': ('EF', FERRY, '(c) THE ROW (K1) WHERE THE EXPLICIT FORMULA BINDS EVEN TESTS, A WITNESS: [T](3), likewise'),
-         'group_d': ('EF', FERRY, '(d) THE ROW finite_window, A WITNESS: [T](4), likewise'),
+ITEMS = {'group_a': ('EF', FERRY, "(a) THE SEVEN CONDITIONS, THE WINDOW BOUND AND THE ARCHIVE'S LAST STEP, STATED: [T](1), in a new file"),
+         'group_b': ('EF', FERRY, '(b) THE POLE SHAPE OF AN ENTIRE FUNCTION THAT IS NOT ZERO AT 1: [T](2), likewise'),
+         'group_c': ('EF', FERRY, '(c) THE FOUR CONDITIONS ON THE SIDE OF THE POLES, AT THE CONTROL: [T](3), likewise'),
+         'group_d': ('EF', FERRY, '(d) THE SMOOTHED SUM AT THE CONTROL, ITS MEASURABILITY AND ITS GROWTH: [T](4), likewise'),
+         'group_e': ('EF', FERRY, "(e) THE TRANSFORM'S IDENTITY AT THE CONTROL: [T](5), likewise"),
+         'group_f': ('EF', FERRY, "(f) THE SEVEN ASSEMBLED, AND THE BOUND'S FAILURE ON THE ARCHIVE'S STEP: [T](6), likewise"),
          'opening_source': ('EF', FERRY, 'NOT THERE, OR THE LIST REFUSED: THE OPENING RUN FROM SOURCE: one dispatch at main'),
          'run': ('EF', FERRY, '(c) THE RUN: one dispatch at the commit to be tagged with the restore off and the save off')}
-GROUPS = ('group_a', 'group_b', 'group_c', 'group_d')
-GROUP_CAP = 12                         # ### [T](8): the groups with their mends and the dispatch after a forward commit of (4)(g), twelve at most
+GROUPS = ('group_a', 'group_b', 'group_c', 'group_d', 'group_e', 'group_f')
+GROUP_CAP = 16                         # ### [T](9): the groups with their mends and the dispatch after a forward commit of (4)(i), sixteen at most
 ITEM_RESTORE = dict([(g, 'on') for g in GROUPS] + [('opening_source', 'off'), ('run', 'off')])
 ITEM_SAVE = dict([(g, 'off') for g in GROUPS] + [('opening_source', 'on'), ('run', 'off')])
 ITEM_AT = dict([(g, BR) for g in GROUPS] + [('opening_source', 'main'), ('run', BR)])
@@ -200,7 +202,7 @@ def _b874_refusal(item, rows, save, branch, sha, target):
     disp = [r for r in rows if r.get('kind') == 'dispatch']
     ng = sum(1 for r in disp if any(q in GROUPS for q in _parts(r.get('item'))))
     if any(p in GROUPS for p in parts) and ng >= GROUP_CAP:
-        return 'the groups sent %d time(s) already, their cap of %d ([T](10))' % (ng, GROUP_CAP)
+        return 'the groups sent %d time(s) already, their cap of %d ([T](9))' % (ng, GROUP_CAP)
     if 'run' in parts and any('opening_source' in _parts(r.get('item')) for r in disp) and not any(
             q in GROUPS for r in disp for q in _parts(r.get('item'))):
         return 'the run of (5)(c) with no group dispatched after the opening run ((R484)(3)(e), (5))'
@@ -713,9 +715,9 @@ def controls():
     def put(name, ok, det):
         out.append((name, bool(ok), det))
 
-    rd, dk = (4000, '2027-01-01T17:00:00Z'), {'C:/': 16000, 'D:/': 600000}
-    early, late = '2027-01-01T17:00:00Z', '2027-01-01T20:37:00Z'   # ### before hour 4, and past it with the close not yet due (set at b874 step zero from the opening row 16:02:45Z; moved with SOURCE_BY by a wait set apart)
-    WB, sa, sb, tg0 = BR, 'a' * 40, 'b' * 40, 'SIDEExplicitFormula.Schema.Drops.CfgCount'
+    rd, dk = (4000, '2027-01-02T02:00:00Z'), {'C:/': 16000, 'D:/': 600000}
+    early, late = '2027-01-02T02:00:00Z', '2027-01-02T05:00:00Z'   # ### before hour 5, and past it with the close not yet due (set at b874 step zero from the opening row 23:09:28Z)
+    WB, sa, sb, tg0 = BR, 'a' * 40, 'b' * 40, 'SIDEExplicitFormula.Schema.ZQ.LastStep.Conditions'
     d1 = dict(kind='dispatch', kernel=KEYS['EF'], item='group_a', n=1, run=101, sha=sa, target=tg0)
     r1 = dict(kind='read', kernel=KEYS['EF'], n=1, run=101)
     d2 = dict(kind='dispatch', kernel=KEYS['EF'], item='group_b', n=2, run=102, sha=sb, target=tg0)
@@ -725,14 +727,15 @@ def controls():
     dr = dict(kind='dispatch', kernel=KEYS['EF'], item='run', n=3, run=103, sha=sb, target='M.all')
     rr3 = dict(kind='read', kernel=KEYS['EF'], n=3, run=103)
     g12 = []
-    for i in range(1, 13):
+    for i in range(1, GROUP_CAP + 1):
         g12 += [dict(kind='dispatch', kernel=KEYS['EF'], item='group_a', n=i, run=200 + i, sha=sa, target=tg0),
                 dict(kind='read', kernel=KEYS['EF'], n=i, run=200 + i)]
     # ### (name, args): (k, item, n, rows, read, dk, now, restore, save, branch, sha, target)
     cleans = (('group (a) at the act`s branch, restore on, save off', ('EF', 'group_a', 1, [], rd, dk, early, 'on', 'off', WB, sa, tg0)),
               ('group (b) after (a) read', ('EF', 'group_b', 2, [d1, r1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
-              ('group (b) first sent past hour 4: the target goes on to the close`s hour', ('EF', 'group_b', 2, [d1, r1], rd, dk, late, 'on', 'off', WB, sb, tg0)),
-              ('group (c) before hour 4', ('EF', 'group_c', 3, [d1, r1, d2, r2], rd, dk, early, 'on', 'off', WB, sb, tg0)),
+              ('group (c) first sent past hour 5: the target goes on to the close`s hour', ('EF', 'group_c', 3, [d1, r1, d2, r2], rd, dk, late, 'on', 'off', WB, sb, tg0)),
+              ('group (d) before hour 5', ('EF', 'group_d', 3, [d1, r1, d2, r2], rd, dk, early, 'on', 'off', WB, sb, tg0)),
+              ('group (f) before hour 5', ('EF', 'group_f', 3, [d1, r1, d2, r2], rd, dk, early, 'on', 'off', WB, sb, tg0)),
               ('the run of (5)(c) at the act`s branch, restore off, save off', ('EF', 'run', 3, [d1, r1, d2, r2], rd, dk, early, 'off', 'off', WB, sb, 'M.all')),
               ('the opening run from source at main, restore off, save on', ('EF', 'opening_source', 1, [], rd, dk, early, 'off', 'on', 'main', sa, 'M.all')),
               ('group (a) after the opening run read', ('EF', 'group_a', 2, [d0, r0], rd, dk, early, 'on', 'off', WB, sa, tg0)))
@@ -760,9 +763,10 @@ def controls():
                     ('a second opening run', ('EF', 'opening_source', 2, [d0, r0], rd, dk, early, 'off', 'on', 'main', sa, 'M.all')),
                     ('a second run of (5)(c)', ('EF', 'run', 4, [d1, r1, d2, r2, dr, rr3], rd, dk, early, 'off', 'off', WB, sb, 'M.all')),
                     ('the run of (5)(c) after the opening run with no group', ('EF', 'run', 2, [d0, r0], rd, dk, early, 'off', 'off', WB, sb, 'M.all')),
-                    ('group (c) first sent past hour 4', ('EF', 'group_c', 3, [d1, r1, d2, r2], rd, dk, late, 'on', 'off', WB, sb, tg0)),
-                    ('the run of (5)(c) first sent past hour 4', ('EF', 'run', 3, [d1, r1, d2, r2], rd, dk, late, 'off', 'off', WB, sb, 'M.all')),
-                    ('a thirteenth group dispatch, past [T](8)`s twelve', ('EF', 'group_a', 13, g12, rd, dk, early, 'on', 'off', WB, sa, tg0)),
+                    ('group (d) first sent past hour 5', ('EF', 'group_d', 3, [d1, r1, d2, r2], rd, dk, late, 'on', 'off', WB, sb, tg0)),
+                    ('group (e) first sent past hour 5', ('EF', 'group_e', 3, [d1, r1, d2, r2], rd, dk, late, 'on', 'off', WB, sb, tg0)),
+                    ('the run of (5)(c) first sent past hour 5', ('EF', 'run', 3, [d1, r1, d2, r2], rd, dk, late, 'off', 'off', WB, sb, 'M.all')),
+                    ('a seventeenth group dispatch, past [T](9)`s sixteen', ('EF', 'group_a', GROUP_CAP + 1, g12, rd, dk, early, 'on', 'off', WB, sa, tg0)),
                     ('a joined item naming a part twice', rep(a1='group_a+group_a')),
                     ('the restore missing in EF', rep(a7=None)),
                     ('free memory under the hold', rep(a4=(2000, early))),
@@ -770,7 +774,7 @@ def controls():
                     ('past the cap', rep(a2=K.MAX_DISPATCHES + 1)),
                     ('a number rowed already', ('EF', 'group_b', 1, [d1, r1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
                     ('the kernel`s last run unread', ('EF', 'group_b', 2, [d1], rd, dk, early, 'on', 'off', WB, sb, tg0)),
-                    ('group (a) first sent past the close`s hour', rep(a6='2027-01-02T01:07:45Z'))):
+                    ('group (a) first sent past the close`s hour', rep(a6='2027-01-02T09:15:00Z'))):
         w = dispatch_refusal(*a[:6], now=a[6], restore=a[7], save=a[8], branch=a[9], sha=a[10], target=a[11])
         put('refused: ' + name, w is not None, w)
     sts = selftest_read('\n'.join(['to be taken A: TAKEN, AS WANTED'] * 3 + ['to be refused %d: REFUSED, AS WANTED' % i for i in range(5)]
