@@ -183,6 +183,16 @@ def own(case):
         return [], None
     S = rd('b874_statements.txt') or ''
     decl = dict((n, (f.rsplit('/', 1)[-1], ln)) for n, f, ln in re.findall(RX_DECL, S))
+    # ### widened at b874 component 6: the fourth to the seventh condition stand only in section (i), '  [n] <kw> <name> -- :a-:b' under '### <file> -- '
+    cur = None
+    for l in S.split('\n'):
+        m = re.match(r'^### (SIDEExplicitFormula/\S+\.lean) -- \d+ lines', l)
+        if m:
+            cur = m.group(1)
+            continue
+        m = re.match(r'^  \[\d+\] (?:theorem|def|structure) (\S+) -- :(\d+)-:\d+$', l)
+        if m and cur:
+            decl.setdefault(m.group(1), (cur.rsplit('/', 1)[-1], m.group(2)))
     allc = CITED + CITED_D + tuple(n for _i, _f, n in AT_CONTROL)
     case(all(n in decl for n in allc), 'the %d cited statements found in the bank of statements (%d of %d)' % (len(allc), sum(1 for n in allc if n in decl), len(allc)))
     nm = lambda ns: ' ; '.join('`%s` (%s :%s)' % (n, decl[n][0], decl[n][1]) for n in ns if n in decl)   # noqa: E731
